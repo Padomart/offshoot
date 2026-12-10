@@ -7,6 +7,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"time"
@@ -28,6 +30,7 @@ import (
 //	hide, show, tray (pop up the tray menu)
 //	shot=name       write the window's content to $OFFSHOOT_SHOTS/name.png
 //	exec=name       run $OFFSHOOT_EXEC name trayX trayY trayW trayH (a real capture)
+//	mem, mem=gc     print the Go runtime's memory (after freeing what it can)
 //	log             print the state as the header and tray see it
 //	quit
 func startScript(a *App) {
@@ -129,6 +132,15 @@ func (a *App) script(spec string) {
 				if a.tray != nil && a.tray.t != nil {
 					go a.tray.t.PopUpMenu()
 				}
+			case "mem": // the Go runtime's share of the process's memory; mem=gc frees what it can first
+				if arg == "gc" {
+					debug.FreeOSMemory()
+				}
+				var m runtime.MemStats
+				runtime.ReadMemStats(&m)
+				mb := func(n uint64) string { return fmt.Sprintf("%.1f", float64(n)/(1<<20)) }
+				logf("mem: go sys=%s heapInuse=%s heapIdle=%s heapReleased=%s stacks=%s gcSys=%s otherSys=%s goroutines=%d (MiB)",
+					mb(m.Sys), mb(m.HeapInuse), mb(m.HeapIdle), mb(m.HeapReleased), mb(m.StackSys), mb(m.GCSys), mb(m.OtherSys+m.MSpanSys+m.MCacheSys+m.BuckHashSys), runtime.NumGoroutine())
 			case "log":
 				st := a.state.Peek()
 				h := model.MakeHeader(st, time.Now())
