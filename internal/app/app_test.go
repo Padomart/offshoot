@@ -256,6 +256,9 @@ func TestDownloadSelected(t *testing.T) {
 			}
 		}
 	}
+	if n := len(a.sel.PeekKeys()); n != 0 || tt.HasText("Download 2 files") {
+		t.Errorf("saved files still selected: %d", n)
+	}
 	if st := a.state.Peek(); st.Link != osmo.LinkMedia {
 		t.Errorf("the session was not kept for the view: %+v", st)
 	}

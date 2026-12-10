@@ -157,10 +157,11 @@ func problemView(p func() model.Problem, tone model.Tone, withTitle bool) {
 			if withTitle {
 				ui.Text(func() string { return p().Title }).Style(strong, s.TextColor(toneColor(tone)))
 			}
-			ui.Text(func() string { return p().Detail }).Style(small)
 			ui.Show(func() bool { return p().Hint != "" }, func() {
-				ui.Text(func() string { return L.HintLine(p().Hint) }).Style(muted)
+				ui.Text(func() string { return L.HintLine(p().Hint) }).Style(small)
 			})
+			// What the core said: for the record, under the plain words.
+			ui.Text(func() string { return p().Detail }).Style(muted, s.FontSize(12))
 		})
 	})
 }

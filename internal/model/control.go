@@ -144,7 +144,7 @@ func controlNotice(in ControlInput) (Line, bool) {
 	// Closed.
 	switch {
 	case in.InUse != "":
-		return Line{L.ErrInUse(), Bad}, true
+		return Line{L.ErrInUse(), Muted}, true // the banner above says the rest
 	case st.Camera == nil:
 		return Line{L.ReasonNoCamera(), Muted}, true
 	}

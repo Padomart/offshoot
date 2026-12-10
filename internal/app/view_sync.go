@@ -21,7 +21,7 @@ func (a *App) syncPane() {
 			reason(can.Get, func() string { return "" })
 		})
 		ui.Text(func() string { return L.DestinationShort(a.dest.Get()) }).Style(muted, s.MaxLines(1))
-		transferCard(tr.Get)
+		ui.Show(func() bool { return tr.Get().Active || !end.Get().Shown }, func() { transferCard(tr.Get) })
 		ui.Show(func() bool { return end.Get().Shown && !tr.Get().Active }, func() {
 			endCard(end.Get, func() { a.syncNow(true) })
 		})

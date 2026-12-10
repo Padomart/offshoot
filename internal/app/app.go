@@ -257,6 +257,11 @@ func (a *App) finish(d opDone) {
 	case pullDone:
 		o.Summary = res.sum
 		a.files.Set(res.rows)
+		for _, r := range res.rows { // what was saved leaves the selection
+			if r.Done && a.sel.PeekHas(r.Path) {
+				a.sel.Delete(r.Path)
+			}
+		}
 	case []fileRow:
 		o.Files = len(res)
 		a.files.Set(res)
