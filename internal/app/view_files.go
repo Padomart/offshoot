@@ -37,19 +37,19 @@ func (a *App) filesPane() {
 	}, nil)
 	ui.Column().Style(pane).Children(func() {
 		ui.Row().Style(row).Children(func() {
-			ui.Button(func() string {
+			button(func() string {
 				if a.listed.Get() {
 					return L.FilesReload()
 				}
 				return L.FilesConnect()
 			}).Disabled(a.busy).OnClick(a.listFiles)
-			ui.PrimaryButton(func() string { return L.FilesDownload(a.sel.Len()) }).
+			primaryButton(func() string { return L.FilesDownload(a.sel.Len()) }).
 				Disabled(func() bool { return a.busy.Get() || a.sel.Len() == 0 }).OnClick(a.download)
-			ui.Button(L.Cancel()).Disabled(func() bool {
+			button(L.Cancel()).Disabled(func() bool {
 				return !a.busy.Get() || a.op == nil || !model.IsMedia(a.op.kind) && a.op.kind != osmo.OpPull
 			}).OnClick(a.cancel)
 			ui.Spacer()
-			ui.Button(L.FilesRelease()).Disabled(func() bool {
+			button(L.FilesRelease()).Disabled(func() bool {
 				return a.busy.Get() || a.state.Get().Link != osmo.LinkMedia
 			}).OnClick(a.release)
 		})

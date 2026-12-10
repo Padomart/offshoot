@@ -61,13 +61,13 @@ func (a *App) controlPane() {
 		})
 		lineText(func() model.Line { return ctl.Get().Notice }, small)
 		ui.Row().Style(row).Children(func() {
-			ui.PrimaryButton(func() string { return ctl.Get().Shutter.Label }).
+			primaryButton(func() string { return ctl.Get().Shutter.Label }).
 				Disabled(func() bool { return !ctl.Get().Shutter.Enabled }).OnClick(a.shutter)
 			ui.Show(a.ctlPending, func() { ui.Spinner() })
 			reason(func() model.Button { return ctl.Get().Shutter }, notice)
 			ui.Spacer()
 			ui.Show(func() bool { return ctl.Get().Connect }, func() {
-				ui.Button(L.ControlConnect()).Disabled(func() bool { return a.inUse.Get() != "" && a.busy.Get() }).OnClick(a.openControl)
+				button(L.ControlConnect()).Disabled(func() bool { return a.inUse.Get() != "" && a.busy.Get() }).OnClick(a.openControl)
 			})
 		})
 		ui.Column().Style(s.Gap(6)).Children(func() {

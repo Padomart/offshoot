@@ -16,8 +16,8 @@ func (a *App) syncPane() {
 	end := ui.NewMemoFunc(func() model.End { return model.MakeEnd(a.syncEnd.Get(), a.state.Get()) }, nil)
 	ui.Column().Style(pane).Children(func() {
 		ui.Row().Style(row).Children(func() {
-			ui.PrimaryButton(L.SyncNow()).Disabled(func() bool { return !can.Get().Enabled }).OnClick(func() { a.syncNow(false) })
-			ui.Button(L.Cancel()).Disabled(func() bool { return !a.syncing() }).OnClick(a.cancel)
+			primaryButton(L.SyncNow()).Disabled(func() bool { return !can.Get().Enabled }).OnClick(func() { a.syncNow(false) })
+			button(L.Cancel()).Disabled(func() bool { return !a.syncing() }).OnClick(a.cancel)
 			reason(can.Get, func() string { return "" })
 		})
 		ui.Text(func() string { return L.DestinationShort(a.dest.Get()) }).Style(muted, s.MaxLines(1))
@@ -73,7 +73,7 @@ func endCard(end func() model.End, all func()) {
 		problemView(func() model.Problem { return end().Problem }, model.Neutral, false)
 		ui.Show(func() bool { return end().OfferAll }, func() {
 			ui.Row().Style(row).Children(func() {
-				ui.PrimaryButton(L.SyncAll()).OnClick(all)
+				primaryButton(L.SyncAll()).OnClick(all)
 				ui.Text(L.SyncAllHint()).Style(muted)
 			})
 		})

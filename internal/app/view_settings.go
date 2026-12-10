@@ -139,7 +139,7 @@ func (a *App) settingsPane() {
 			ui.Text(L.SetDest()).Style(strong)
 			ui.Row().Style(row).Children(func() {
 				ui.Text(a.dest).Style(small, oneLine)
-				ui.Button(L.SetChoose()).OnClick(a.chooseDest)
+				button(L.SetChoose()).OnClick(a.chooseDest)
 			})
 			ui.Text(L.SetDestShared()).Style(muted)
 		})

@@ -23,6 +23,13 @@ var (
 	noWrap  = s.Of(s.NoWrap(true))
 	oneLine = s.Of(s.MaxLines(1), s.Grow(1), s.Width(0)) // cut with "…" where the row has no room
 	reasonS = s.Of(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+
+	// A disabled button must read as disabled in both themes, not as a dimmer
+	// accent: a primary one turns into a plain outlined button (its border
+	// inside the padding, so it keeps its size), with muted text, and the
+	// pointer says it can't be clicked.
+	notAllowed = s.Disabled(s.Cursor(s.CursorNotAllowed), s.TextColor(s.Palette.TextMuted))
+	primaryS   = s.Of(notAllowed, s.Disabled(s.Background(s.Palette.Surface), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Padding(5, 13)))
 )
 
 // toneColor colors text by its tone.
@@ -138,7 +145,7 @@ func (a *App) inUseBanner() {
 			ui.Row().Style(row).Children(func() {
 				ui.Text(L.ErrInUse()).Style(strong)
 				ui.Spacer()
-				ui.Button(L.TryAgain()).Disabled(a.busy).OnClick(func() {
+				button(L.TryAgain()).Disabled(a.busy).OnClick(func() {
 					if f := a.retry; f != nil {
 						f()
 					}
@@ -176,3 +183,10 @@ func reason(b func() model.Button, notice func() string) ui.Element {
 		return ""
 	}).Style(reasonS, noWrap)
 }
+
+// primaryButton and button are MyGo's, with the disabled look above.
+func primaryButton[V ui.StringValue](label V) ui.Element {
+	return ui.PrimaryButton(label).Style(primaryS)
+}
+
+func button[V ui.StringValue](label V) ui.Element { return ui.Button(label).Style(notAllowed) }

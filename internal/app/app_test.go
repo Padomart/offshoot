@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/Padomart/offshoot/internal/demo"
@@ -127,6 +128,13 @@ func TestControlSuspendedBySync(t *testing.T) {
 	}
 	if el, ok := tt.AccessByRole(ui.RoleButton, "Start recording"); !ok || !el.Disabled {
 		t.Errorf("the shutter is not disabled while suspended: %+v", el)
+	}
+	if err := tt.Hover("Start recording"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if c := tt.Cursor(); c != s.CursorNotAllowed {
+		t.Errorf("cursor over the disabled shutter: %v", c)
 	}
 	waitFor(t, tt, "the resume", func() bool { return a.idle() && a.state.Peek().Control == osmo.ControlLive })
 	if el, ok := tt.AccessByRole(ui.RoleButton, "Start recording"); !ok || el.Disabled {
