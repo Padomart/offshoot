@@ -46,9 +46,11 @@ type App struct {
 	prefs      prefs.Prefs
 	client     *osmo.Client
 	events     chan osmo.Event
-	gen        int // the client's generation: a pump of an older one is ignored
-	win        *mygo.Window
-	ui         *ui.Context // the window's, once its view is made
+	gen        int            // the client's generation: a pump of an older one is ignored
+	win        *mygo.Window   // nil while closed; main thread only
+	lastBounds mygo.Rectangle // where the last window was
+	mq         *mainQueue     // nil in tests
+	ui         *ui.Context    // the window's, once its view is made
 	tray       *tray
 	op         *running
 	ctl        *osmo.Control

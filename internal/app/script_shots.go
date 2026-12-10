@@ -81,7 +81,13 @@ func (a *App) script(spec string) {
 			continue
 		case "shot":
 			time.Sleep(300 * time.Millisecond) // let a frame land
-			png, err := a.win.CapturePage()
+			var w *mygo.Window
+			on(func() { w = a.win })
+			if w == nil {
+				logf("shot %s: no window", arg)
+				continue
+			}
+			png, err := w.CapturePage()
 			if err == nil {
 				err = os.WriteFile(filepath.Join(os.Getenv("OFFSHOOT_SHOTS"), arg+".png"), png, 0o644)
 			}
@@ -125,7 +131,7 @@ func (a *App) script(spec string) {
 					a.setMode(m)
 				}
 			case "hide":
-				a.win.Hide()
+				a.closeWindow()
 			case "show":
 				a.showWindow()
 			case "tray":
