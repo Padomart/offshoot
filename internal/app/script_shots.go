@@ -5,6 +5,7 @@ package app
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -26,6 +27,7 @@ import (
 //	shutter, mode=photo
 //	hide, show, tray (pop up the tray menu)
 //	shot=name       write the window's content to $OFFSHOOT_SHOTS/name.png
+//	exec=name       run $OFFSHOOT_EXEC name trayX trayY trayW trayH (a real capture)
 //	log             print the state as the header and tray see it
 //	quit
 func startScript(a *App) {
@@ -63,6 +65,16 @@ func (a *App) script(spec string) {
 				}
 				time.Sleep(50 * time.Millisecond)
 			}
+			continue
+		case "exec":
+			time.Sleep(300 * time.Millisecond)
+			var b mygo.Rectangle
+			if a.tray != nil && a.tray.t != nil {
+				b = a.tray.t.Bounds()
+			}
+			out, err := exec.Command(os.Getenv("OFFSHOOT_EXEC"), arg,
+				fmt.Sprint(int(b.X)), fmt.Sprint(int(b.Y)), fmt.Sprint(int(b.Width)), fmt.Sprint(int(b.Height))).CombinedOutput()
+			logf("exec %s: %v %s", arg, err, strings.TrimSpace(string(out)))
 			continue
 		case "shot":
 			time.Sleep(300 * time.Millisecond) // let a frame land

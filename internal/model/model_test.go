@@ -81,7 +81,7 @@ func TestHeaderIdleWithOldStatus(t *testing.T) {
 
 func TestHeaderNoCamera(t *testing.T) {
 	h := MakeHeader(osmo.State{}, now)
-	if h.Name != "No camera paired yet" || h.Battery != -1 || h.BatteryText != "Battery unknown" || h.LastSync != "Last sync: never" {
+	if h.Name != "No camera paired yet" || h.Battery != -1 || h.BatteryText != "unknown" || h.LastSync != "Last sync: never" {
 		t.Errorf("%+v", h)
 	}
 }

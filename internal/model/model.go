@@ -100,7 +100,7 @@ type Header struct {
 
 // MakeHeader maps the state to the header.
 func MakeHeader(st osmo.State, now time.Time) Header {
-	h := Header{Battery: -1, BatteryText: L.BatteryUnknown(), Progress: -1}
+	h := Header{Battery: -1, BatteryText: L.BatteryUnknownValue(), Progress: -1}
 	if st.Camera == nil {
 		h.Name = L.NoCamera()
 	} else {

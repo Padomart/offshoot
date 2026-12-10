@@ -165,6 +165,22 @@ func (msgs Messages) BatteryUnknown() string {
 	return Catalog.Format(msgs.locale, "batteryUnknown", nil)
 }
 
+// BatteryUnknownValue says "unknown"
+// in the language the app shows.
+//
+// Battery level not known; shown next to the "Battery" label.
+func BatteryUnknownValue() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryUnknownValue() })
+}
+
+// BatteryUnknownValue says "unknown"
+// in the language of msgs.
+//
+// Battery level not known; shown next to the "Battery" label.
+func (msgs Messages) BatteryUnknownValue() string {
+	return Catalog.Format(msgs.locale, "batteryUnknownValue", nil)
+}
+
 // BatteryPercent says "{percent}%"
 // in the language the app shows.
 func BatteryPercent(percent int) string {

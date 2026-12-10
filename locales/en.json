@@ -11,6 +11,10 @@
   "unnamedCamera": "Camera",
   "battery": "Battery",
   "batteryUnknown": "Battery unknown",
+  "batteryUnknownValue": "unknown",
+  "@batteryUnknownValue": {
+    "description": "Battery level not known; shown next to the \"Battery\" label."
+  },
   "batteryPercent": "{percent}%",
   "@batteryPercent": {
     "placeholders": {
