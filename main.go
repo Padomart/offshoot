@@ -66,6 +66,12 @@ func main() {
 		cfg.Options = osmo.Options{Transport: d.Transport, ConfigDir: d.ConfigDir}
 		cfg.PrefsDir = d.PrefsDir
 	} else {
+		// One Offshoot at a time: a second launch (the Start menu, a
+		// desktop entry, a double click) opens the first one's window.
+		// A demo runs beside it, on its own simulated camera.
+		if !mygo.App.RequestSingleInstanceLock() {
+			return
+		}
 		dir, err := mygo.App.Path(mygo.PathUserData)
 		if err != nil {
 			log.Fatal(err)

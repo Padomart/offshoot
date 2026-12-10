@@ -42,6 +42,7 @@ func Run(cfg Config) error {
 	})
 	// The app lives in the tray: closing the window does not quit it.
 	mygo.App.OnWindowAllClosed(func() {})
+	mygo.App.OnSecondInstance(func([]string, string) { a.showWindow() })
 	mygo.App.OnActivate(func(hasVisibleWindows bool) {
 		if !hasVisibleWindows {
 			a.showWindow()
