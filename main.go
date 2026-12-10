@@ -20,7 +20,8 @@ import (
 	L "github.com/Padomart/offshoot/locales"
 )
 
-// version is set at release builds (-ldflags "-X main.version=...").
+// version is the app's outside a packaged build, which takes mygo.json's
+// version (mygo build -version from the release tag).
 var version = "0.1.0-dev"
 
 // coreModule is the core, and coreVersion its version in go.mod (checked by a
@@ -46,6 +47,9 @@ func main() {
 	log.SetPrefix("offshoot: ")
 
 	mygo.App.SetName(L.AppName())
+	if mygo.App.IsPackaged() {
+		version = mygo.App.Version()
+	}
 	cfg := app.Config{
 		Version:        version,
 		CoreVersion:    coreVersionOf(),

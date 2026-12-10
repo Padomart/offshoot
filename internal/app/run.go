@@ -79,6 +79,7 @@ func (a *App) openWindow() {
 		o.Position = &mygo.Point{X: b.X, Y: b.Y}
 	}
 	w := mygo.NewWindow(o)
+	setWindowIcon(w)
 	w.OnClose(func(*mygo.CloseEvent) {
 		x, y := w.Position()
 		wd, ht := w.Size()

@@ -30,6 +30,8 @@ import (
 //	hide, show, tray (pop up the tray menu)
 //	shot=name       write the window's content to $OFFSHOOT_SHOTS/name.png
 //	exec=name       run $OFFSHOOT_EXEC name trayX trayY trayW trayH (a real capture)
+//	menubar=1|0     menu bar only on or off, as the setting does
+//	atlogin=1|0     start at login on or off, as the setting does
 //	mem, mem=gc     print the Go runtime's memory (after freeing what it can)
 //	log             print the state as the header and tray see it
 //	quit
@@ -138,6 +140,14 @@ func (a *App) script(spec string) {
 				if a.tray != nil && a.tray.t != nil {
 					go a.tray.t.PopUpMenu()
 				}
+			case "menubar": // menu bar only, as the setting does
+				a.menuBar.Set(arg == "1")
+				a.setMenuBarOnly()
+				logf("menubar: %v err=%q", a.menuBar.Peek(), a.settingErr.Peek())
+			case "atlogin": // start at login, as the setting does (also in demo mode)
+				a.atLogin.Set(arg == "1")
+				a.setAtLogin()
+				logf("atlogin: asked=%v registered=%v packaged=%v err=%q", arg == "1", mygo.App.OpenAtLogin(), mygo.App.IsPackaged(), a.settingErr.Peek())
 			case "mem": // the Go runtime's share of the process's memory; mem=gc frees what it can first
 				if arg == "gc" {
 					debug.FreeOSMemory()

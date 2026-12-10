@@ -2,6 +2,21 @@
   "name": "Offshoot",
   "identifier": "dev.padomart.offshoot",
   "version": "0.1.0",
+  "copyright": "© 2026 Artur Dzhankulanov",
+  "license": "MIT",
+  "icon": "assets/icon.png",
   "out": "build",
-  "i18n": { "dir": "locales", "source": "en" }
+  "i18n": { "dir": "locales", "source": "en" },
+  "macos": {
+    "minimumSystemVersion": "13.0",
+    "infoPlist": {
+      "NSBluetoothAlwaysUsageDescription": "Offshoot connects to your camera over Bluetooth to wake it, pair with it and control it.",
+      "LSApplicationCategoryType": "public.app-category.photography"
+    }
+  },
+  "linux": {
+    "webview": false,
+    "comment": "Wireless footage transfer and remote control for the DJI Osmo Action 5 Pro (unofficial)",
+    "categories": ["AudioVideo", "Video", "Utility"]
+  }
 }

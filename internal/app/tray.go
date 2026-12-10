@@ -1,11 +1,6 @@
 package app
 
 import (
-	"bytes"
-	"image"
-	"image/color"
-	"image/draw"
-	"image/png"
 	"log"
 	"time"
 
@@ -42,7 +37,7 @@ func newTray(a *App) *tray {
 	})
 	tr.status, tr.sync = menu.ItemByID("status"), menu.ItemByID("sync")
 	t, err := mygo.NewTray(mygo.TrayOptions{
-		ID: "offshoot", Icon: trayIcon(), IconIsTemplate: true, ToolTip: L.AppName(), Menu: menu,
+		ID: "offshoot", Icon: trayPNG, IconIsTemplate: true, ToolTip: L.AppName(), Menu: menu,
 	})
 	if err != nil {
 		log.Println("tray:", err)
@@ -77,29 +72,4 @@ func (tr *tray) destroy() {
 		tr.t.Destroy()
 		tr.t = nil
 	}
-}
-
-// trayIcon draws a camera, black on transparent, for macOS to tint.
-func trayIcon() []byte {
-	img := image.NewNRGBA(image.Rect(0, 0, 32, 32))
-	ink := color.NRGBA{A: 255}
-	fill := func(x0, y0, x1, y1 int) {
-		draw.Draw(img, image.Rect(x0, y0, x1, y1), image.NewUniform(ink), image.Point{}, draw.Src)
-	}
-	fill(3, 9, 29, 11)         // top
-	fill(3, 25, 29, 27)        // bottom
-	fill(3, 11, 5, 25)         // left
-	fill(27, 11, 29, 25)       // right
-	fill(20, 6, 27, 9)         // shutter
-	for y := 12; y < 25; y++ { // lens
-		for x := 9; x < 24; x++ {
-			dx, dy := float64(x-16)+0.5, float64(y-18)+0.5
-			if d := dx*dx + dy*dy; d < 30 && d > 12 {
-				img.Set(x, y, ink)
-			}
-		}
-	}
-	var b bytes.Buffer
-	_ = png.Encode(&b, img)
-	return b.Bytes()
 }
