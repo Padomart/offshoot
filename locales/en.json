@@ -1,0 +1,536 @@
+{
+  "@@locale": "en",
+  "appName": "Offshoot",
+  "tabSync": "Sync",
+  "tabFiles": "Files",
+  "tabCamera": "Camera",
+  "tabSettings": "Settings",
+  "tabAbout": "About",
+  "demoNote": "Demo mode: a simulated camera. No Bluetooth, your Wi-Fi is not touched, files go to a temporary folder.",
+  "noCamera": "No camera paired yet",
+  "unnamedCamera": "Camera",
+  "battery": "Battery",
+  "batteryUnknown": "Battery unknown",
+  "batteryPercent": "{percent}%",
+  "@batteryPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "batteryLine": "Battery {percent}%",
+  "@batteryLine": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "asOf": "as of {age}",
+  "@asOf": {
+    "description": "How old the battery reading is, e.g. 'as of 5 minutes ago'.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "ageJustNow": "just now",
+  "ageMinutes": "{n, plural, one {# minute ago} other {# minutes ago}}",
+  "@ageMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ageHours": "{n, plural, one {# hour ago} other {# hours ago}}",
+  "@ageHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ageDays": "{n, plural, one {# day ago} other {# days ago}}",
+  "@ageDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lastSyncNever": "Last sync: never",
+  "lastSyncAt": "Last sync: {when, date, medium} {when, time, short} ({age})",
+  "@lastSyncAt": {
+    "placeholders": {
+      "when": {
+        "type": "DateTime"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNone": "Not connected",
+  "linkControl": "Bluetooth control link",
+  "linkMedia": "Wi-Fi session",
+  "linkOther": "Link: {name}",
+  "@linkOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wifiUsual": "Wi-Fi: your network",
+  "wifiJoining": "Wi-Fi: joining the camera's network…",
+  "wifiCamera": "Wi-Fi: on the camera's network, no internet",
+  "wifiRestoring": "Wi-Fi: restoring your network…",
+  "wifiUnknown": "Wi-Fi: not restored, pick your network by hand",
+  "wifiOther": "Wi-Fi: {name}",
+  "@wifiOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "opIdle": "Idle",
+  "opLine": "{kind}: {phase}",
+  "@opLine": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "operationProgress": "Progress",
+  "opKindSync": "Sync",
+  "opKindList": "Listing files",
+  "opKindPull": "Download",
+  "opKindConnect": "Connecting",
+  "opKindControl": "Camera control",
+  "opKindScan": "Scan",
+  "opKindPair": "Pairing",
+  "opKindStatus": "Status",
+  "opKindBattery": "Battery",
+  "opKindProbe": "Probe",
+  "opKindDisconnect": "Disconnecting",
+  "opKindOther": "{name}",
+  "@opKindOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phaseApproval": "waiting for you to confirm on the camera",
+  "phaseStarting": "starting…",
+  "phaseFinding": "looking for the camera over Bluetooth…",
+  "phasePairing": "waking the camera…",
+  "phaseJoiningWifi": "joining the camera's Wi-Fi…",
+  "phaseOpeningDatalink": "opening the camera's datalink…",
+  "phaseConnected": "connected",
+  "phaseListing": "reading the file list…",
+  "phaseListingPage": "reading the file list (page {page})…",
+  "@phaseListingPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "phaseDownloading": "downloading",
+  "phaseRestoringWifi": "restoring your Wi-Fi…",
+  "phaseSuspendingControl": "pausing camera control…",
+  "phaseResumingControl": "resuming camera control…",
+  "phaseConnectingRemote": "connecting to the camera…",
+  "phaseLive": "live",
+  "phaseCommand": "sending a command…",
+  "phaseOther": "{name}",
+  "@phaseOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalTitle": "Confirm on the camera",
+  "approvalCodeLabel": "Code on the camera",
+  "approvalBodyCode": "The camera asks on its screen whether to accept this computer. Accept it if it shows the same code.",
+  "approvalBody": "The camera asks on its screen whether to pair with this computer. Accept it there.",
+  "approvalFor": "For: {op}",
+  "@approvalFor": {
+    "placeholders": {
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalLeft": "{time} left",
+  "@approvalLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalExpired": "Time is up; still waiting for the camera's answer…",
+  "errInUse": "In use by another osmo-sync",
+  "inUseBody": "{detail}. Close the osmo-sync command or its terminal UI, then try again.",
+  "@inUseBody": {
+    "description": "The detail is the core's message, e.g. 'another osmo-sync (PID 812) is using the camera'.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgain": "Try again",
+  "syncNow": "Sync now",
+  "cancel": "Cancel",
+  "destinationShort": "To {path}",
+  "@destinationShort": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "overall": "Overall",
+  "currentFile": "Current file",
+  "transferIdle": "Nothing running",
+  "bytesOf": "{done} of {total}",
+  "@bytesOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "fileOf": "File {index} of {count}",
+  "@fileOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speed": "{rate}/s",
+  "@speed": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingNew": "Nothing new to download",
+  "saved": "{count, plural, one {Saved # file ({bytes})} other {Saved # files ({bytes})}}",
+  "@saved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "bytes": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyThere": "{n, plural, one {# file was already there} other {# files were already there}}",
+  "@alreadyThere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filesFailed": "{n, plural, one {# file did not finish ({names}); it resumes next time} other {# files did not finish ({names}); they resume next time}}",
+  "@filesFailed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "canceled": "Canceled. Partial files resume next time.",
+  "wifiRestored": "Wi-Fi restored",
+  "wifiNotRestored": "Wi-Fi was not restored: {err}",
+  "@wifiNotRestored": {
+    "placeholders": {
+      "err": {
+        "type": "String"
+      }
+    }
+  },
+  "syncAll": "Download everything",
+  "syncAllHint": "The first sync with this camera takes every file not downloaded yet.",
+  "hintLine": "What to do: {hint}",
+  "@hintLine": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonOpRunning": "Another transfer is running",
+  "reasonSessionOpen": "The Files view holds the camera's Wi-Fi",
+  "reasonRecording": "The camera is recording",
+  "errBusy": "Another operation is running",
+  "errCameraNotFound": "Camera not found",
+  "errSeveralCameras": "Several cameras found",
+  "errBluetoothOff": "Bluetooth is off",
+  "errBluetoothDenied": "Bluetooth access was denied",
+  "errPairingTimeout": "The camera was not confirmed in time",
+  "errPairingRejected": "Pairing was declined on the camera",
+  "errRemoteRejected": "The camera declined this computer",
+  "errNoReply": "The camera did not answer",
+  "errCameraBusy": "The camera is busy",
+  "errCameraAsleep": "The camera is asleep",
+  "errWifiJoin": "Could not join the camera's Wi-Fi",
+  "errWifiRestore": "Could not restore your Wi-Fi",
+  "errNoHistory": "No earlier sync with this camera",
+  "errNotEnoughSpace": "Not enough disk space",
+  "errIncomplete": "Some files did not finish",
+  "errCanceled": "Canceled",
+  "errControlSuspended": "Camera control is paused",
+  "errDisconnected": "The camera disconnected",
+  "errGeneric": "Something went wrong",
+  "filesConnect": "Connect and list files",
+  "filesReload": "Reload list",
+  "filesDownload": "{n, plural, =0 {Download selected} one {Download # file} other {Download # files}}",
+  "@filesDownload": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filesRelease": "Disconnect",
+  "filesIntro": "Listing joins the camera's Wi-Fi: this computer has no internet until you leave this view or press Disconnect.",
+  "filesListed": "{n, plural, one {# file on the camera} other {# files on the camera}}. The camera's Wi-Fi stays connected while this view is open.",
+  "@filesListed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filesTable": "Files on the camera",
+  "colName": "Name",
+  "colType": "Type",
+  "colSize": "Size",
+  "colDate": "Taken",
+  "colSaved": "Saved",
+  "kindPhoto": "Photo",
+  "kindVideo": "Video",
+  "kindPanorama": "Panorama",
+  "kindOther": "Other",
+  "downloaded": "Downloaded",
+  "dateUnknown": "Unknown",
+  "taken": "{t, date, medium} {t, time, short}",
+  "@taken": {
+    "placeholders": {
+      "t": {
+        "type": "DateTime"
+      }
+    }
+  },
+  "controlLive": "Live",
+  "controlNotLive": "Not live",
+  "controlConnect": "Connect",
+  "controlFootnote": "Control uses Bluetooth. It pauses while a sync or the Files view uses the camera's Wi-Fi, and resumes afterwards. Leaving this view never stops a recording.",
+  "recTimer": "● REC {time}",
+  "@recTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recTimerLabel": "Recording time",
+  "notRecording": "Not recording",
+  "modeLabel": "Mode",
+  "modeWithParams": "{mode} · {params}",
+  "@modeWithParams": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "params": {
+        "type": "String"
+      }
+    }
+  },
+  "freeAndLeft": "{free} free · {left}",
+  "@freeAndLeft": {
+    "placeholders": {
+      "free": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeen": "Last seen {age}",
+  "@lastSeen": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "modeVideo": "Video",
+  "modePhoto": "Photo",
+  "modeSlowMotion": "Slow motion",
+  "modeTimelapse": "Timelapse",
+  "modeHyperlapse": "Hyperlapse",
+  "modeSuperNight": "Low light",
+  "modeLive": "Live stream",
+  "modeUvc": "Webcam",
+  "modeTracking": "Tracking",
+  "modeOther": "{name}",
+  "@modeOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "camStateScreenOff": "screen off",
+  "camStateIdle": "idle",
+  "camStatePlayback": "playback",
+  "camStateCapturing": "capturing",
+  "camStatePreRecording": "pre-recording",
+  "camStateOther": "{name}",
+  "@camStateOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shutterPhoto": "Take photo",
+  "shutterStart": "Start recording",
+  "shutterStop": "Stop recording",
+  "shutterGeneric": "Shutter",
+  "reasonApproval": "Confirm on the camera's screen to continue",
+  "reasonOpening": "Connecting to the camera…",
+  "reasonResuming": "Reconnecting after the transfer…",
+  "reasonSuspendedFor": "Paused while {op} uses the camera's Wi-Fi",
+  "@reasonSuspendedFor": {
+    "placeholders": {
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonSuspendedSession": "Paused while the Files view holds the camera's Wi-Fi",
+  "reasonSuspended": "Paused",
+  "reasonNoCamera": "No camera paired yet: run a sync first",
+  "reasonClosed": "Camera control is not connected",
+  "reasonNoStatus": "Waiting for the camera's status",
+  "reasonSending": "Sending…",
+  "reasonAsleep": "The camera is asleep",
+  "reasonStopToChangeMode": "Stop recording to change the mode",
+  "reasonCameraBusy": "The camera is busy",
+  "reasonTooHot": "The camera is too hot to record",
+  "reasonNoStorage": "No space left on the camera",
+  "traySyncNow": "Sync now",
+  "trayOpen": "Open window",
+  "trayQuit": "Quit Offshoot",
+  "trayInUse": "In use by another osmo-sync",
+  "trayApproval": "Confirm on the camera",
+  "trayWifiUnknown": "Wi-Fi not restored",
+  "trayProgress": "{op}: {percent}%",
+  "@trayProgress": {
+    "placeholders": {
+      "op": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "trayBusy": "{op}: {phase}",
+  "@trayBusy": {
+    "placeholders": {
+      "op": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "trayRecording": "The camera is recording",
+  "setDest": "Destination folder",
+  "setChoose": "Choose…",
+  "setDestShared": "Shared with the osmo-sync command: it downloads here too.",
+  "setCamera": "Camera",
+  "cameraAuto": "Automatic (the first Osmo Action 5 Pro found)",
+  "cameraChoice": "{name} ({id})",
+  "@cameraChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setCameraHint": "Cameras paired with osmo-sync on this computer.",
+  "cameraBusy": "Close camera control and wait for transfers to end to change the camera.",
+  "setMenuBar": "Menu bar only (no Dock icon)",
+  "setMenuBarHint": "Offshoot keeps running in the menu bar when its window is closed.",
+  "setLogin": "Start at login",
+  "setLoginDemo": "Start at login is not available in demo mode.",
+  "loginFailed": "Could not change start at login: {err}",
+  "@loginFailed": {
+    "placeholders": {
+      "err": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTagline": "Wireless footage transfer and remote control for the DJI Osmo Action 5 Pro.",
+  "aboutUnofficial": "Unofficial, not affiliated with DJI.",
+  "aboutCoreTitle": "Built on osmo-sync",
+  "aboutCore": "Offshoot uses osmo-sync {version}, the open-source core that talks to the camera.",
+  "@aboutCore": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutCoreLink": "osmo-sync on GitHub",
+  "aboutLicenses": "osmo-sync and the libraries it uses are listed with their licenses in its THIRD_PARTY_LICENSES file.",
+  "aboutLicensesLink": "Third-party licenses",
+  "aboutLicense": "Offshoot is free software under the MIT License.",
+  "aboutSource": "Offshoot on GitHub"
+}
