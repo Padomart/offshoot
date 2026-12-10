@@ -10,7 +10,33 @@ MyGo is a pre-1.0 framework, so the version is pinned on purpose: a beta upgrade
 
 ## Status
 
-Milestone G1. Offshoot is built and tested against the simulated camera (`osmotest`, from the core). The check against a real camera is pending, so expect rough edges. See [Known gaps](#known-gaps).
+Milestone G1 is done: built and tested against the simulated camera (`osmotest`, from the core) and checked on an Osmo Action 5 Pro with macOS, except the first-pairing approval flow. Milestone G2 (installable builds for macOS, Windows and Linux) is in progress; Windows and Linux are not tested on hardware yet. The manual test lists are in [docs/TESTING.md](docs/TESTING.md). See also [Known gaps](#known-gaps).
+
+## Install
+
+Downloads come from the GitHub release. For now the releases are drafts in a private repository, so only people with access to the repository can see them.
+
+- macOS: the `.dmg` or the `.zip` (universal, Apple silicon and Intel).
+- Windows: the installer (`-setup.exe`) or the portable `.zip`, for x64 (amd64) or arm64.
+- Linux: the `.tar.gz` (unpack it and run `install.sh`), the `.deb` or the `.rpm`, for amd64 or arm64.
+
+Requirements:
+
+- macOS 13 or later.
+- Windows 10 or 11 with a Bluetooth LE adapter.
+- Linux with GTK 4.14 or later (Ubuntu 24.04 or later, Fedora 40 or later), BlueZ and NetworkManager.
+
+### Opening an unsigned build
+
+The builds are not signed or notarized yet, so the system warns about them.
+
+- macOS: open the app once. It is blocked. Go to System Settings → Privacy & Security, scroll to the message about Offshoot, click Open Anyway and confirm. From a terminal you can instead run `xattr -dr com.apple.quarantine /Applications/Offshoot.app`.
+- Windows: SmartScreen shows "Windows protected your PC". Click More info, then Run anyway.
+
+### Permissions
+
+- macOS: on first use, macOS asks to let Offshoot use Bluetooth. Allow it. If you dismissed the question, turn it on in System Settings → Privacy & Security → Bluetooth. Location is not needed.
+- Linux: the core uses BlueZ over D-Bus and `nmcli`. The logged-in desktop user normally has access to both.
 
 ## Features (G1)
 
@@ -65,11 +91,18 @@ Tests:
 go test ./...
 ```
 
-Packaging uses the MyGo CLI, which is a pinned Go tool of this module. `mygo build` defaults to `CGO_ENABLED=0`, so on macOS the variable must be set:
+Packaging uses the MyGo CLI, which is a pinned Go tool of this module. `mygo build` defaults to `CGO_ENABLED=0`, so on macOS the variable must be set. The output goes to `build/<os>-<arch>/`:
 
 ```sh
-CGO_ENABLED=1 go tool mygo build
+# macOS: universal app and dmg
+CGO_ENABLED=1 go tool mygo build -platform darwin/universal
+
+# Windows and Linux: exe and installer, tar.gz, deb and rpm
+CGO_ENABLED=0 go tool mygo build -platform windows/amd64,windows/arm64
+CGO_ENABLED=0 go tool mygo build -platform linux/amd64,linux/arm64
 ```
+
+Pushing a tag that starts with `v` runs the release workflow (`.github/workflows/release.yml`). It tests, builds for all three systems and creates a draft GitHub release with the files and a `checksums.txt` (SHA-256).
 
 ### Developing against a local core
 

@@ -1,0 +1,135 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GOWORK: "off" # build against the pinned core, never a local checkout
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - run: go vet ./...
+      - run: go test ./...
+
+  macos:
+    needs: test
+    runs-on: macos-latest
+    env:
+      CGO_ENABLED: "1" # CoreBluetooth backend needs cgo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build the universal app and dmg (ad-hoc signed, not notarized)
+        run: go tool mygo build -platform darwin/universal -version "${GITHUB_REF_NAME}"
+      - name: Collect release files
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          # ditto keeps the bundle's symlinks and signature intact, unlike zip
+          ditto -c -k --keepParent build/darwin-universal/Offshoot.app "dist/Offshoot-${VER}-macos-universal.zip"
+          cp "build/darwin-universal/offshoot-${VER}.dmg" "dist/Offshoot-${VER}-macos-universal.dmg"
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos
+          path: dist/
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    env:
+      CGO_ENABLED: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build the exe and the NSIS installer for both architectures
+        run: go tool mygo build -platform windows/amd64,windows/arm64 -version "${GITHUB_REF_NAME}"
+      - name: Collect release files
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          for arch in amd64 arm64; do
+            out="build/windows-${arch}"
+            setup="${out}/offshoot-setup-${VER}-${arch}.exe"
+            if [ ! -f "$setup" ]; then
+              echo "Installer missing: $setup"
+              ls -R build
+              exit 1
+            fi
+            cp "$setup" "dist/Offshoot-${VER}-windows-${arch}-setup.exe"
+            # portable zip: the exe plus the license and readme
+            stage="$(mktemp -d)"
+            cp "${out}/Offshoot.exe" LICENSE README.md "$stage/"
+            (cd "$stage" && 7z a -tzip "${GITHUB_WORKSPACE}/dist/Offshoot-${VER}-windows-${arch}.zip" Offshoot.exe LICENSE README.md)
+          done
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: dist/
+
+  linux:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build tar.gz, deb and rpm for both architectures
+        run: go tool mygo build -platform linux/amd64,linux/arm64 -version "${GITHUB_REF_NAME}"
+      - name: Collect release files
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          for arch in amd64 arm64; do
+            out="build/linux-${arch}"
+            cp "${out}/offshoot-${VER}-linux-${arch}.tar.gz" "dist/Offshoot-${VER}-linux-${arch}.tar.gz"
+            # deb and rpm keep MyGo's names (the formats expect them); globs because
+            # MyGo writes a pre-release "-" as "~" in these, e.g. 0.0.0~test
+            cp "${out}"/offshoot_*_"${arch}".deb dist/
+            cp "${out}"/offshoot-*-1.*.rpm dist/
+          done
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-linux
+          path: dist/
+
+  release:
+    needs: [macos, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum * > checksums.txt && cat checksums.txt
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --title "Offshoot $GITHUB_REF_NAME" --generate-notes
