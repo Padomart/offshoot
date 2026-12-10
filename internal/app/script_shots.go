@@ -1,0 +1,163 @@
+//go:build shots
+
+package app
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/Padomart/osmo-sync/pkg/osmo"
+	"github.com/egoist/mygo"
+
+	"github.com/Padomart/offshoot/internal/model"
+)
+
+// startScript runs the steps of OFFSHOOT_SCRIPT, a test hook that drives the
+// window without synthetic input, for screenshots and checks on the demo camera:
+//
+//	wait=1.5        sleep
+//	until=live      wait (up to a minute) for: idle, live, downloading, approval, recording, inuse
+//	tab=2           select a tab
+//	sync, syncall, list, select=3, download, cancel, release, connect, retry
+//	shutter, mode=photo
+//	hide, show, tray (pop up the tray menu)
+//	shot=name       write the window's content to $OFFSHOOT_SHOTS/name.png
+//	log             print the state as the header and tray see it
+//	quit
+func startScript(a *App) {
+	spec := os.Getenv("OFFSHOOT_SCRIPT")
+	if spec == "" {
+		return
+	}
+	go a.script(spec)
+}
+
+func (a *App) script(spec string) {
+	logf := func(format string, args ...any) {
+		fmt.Fprintf(os.Stderr, "script %s: "+format+"\n", append([]any{time.Now().Format("15:04:05.000")}, args...)...)
+	}
+	on := func(fn func()) {
+		done := make(chan struct{})
+		a.post(func() { defer close(done); fn() })
+		<-done
+	}
+	for _, step := range strings.Split(spec, ",") {
+		name, arg, _ := strings.Cut(strings.TrimSpace(step), "=")
+		switch name {
+		case "wait":
+			f, _ := strconv.ParseFloat(arg, 64)
+			time.Sleep(time.Duration(f * float64(time.Second)))
+			continue
+		case "until":
+			deadline := time.Now().Add(time.Minute)
+			for {
+				var ok bool
+				on(func() { ok = a.reached(arg) })
+				if ok || time.Now().After(deadline) {
+					logf("until %s: %v", arg, ok)
+					break
+				}
+				time.Sleep(50 * time.Millisecond)
+			}
+			continue
+		case "shot":
+			time.Sleep(300 * time.Millisecond) // let a frame land
+			png, err := a.win.CapturePage()
+			if err == nil {
+				err = os.WriteFile(filepath.Join(os.Getenv("OFFSHOOT_SHOTS"), arg+".png"), png, 0o644)
+			}
+			logf("shot %s: %v", arg, err)
+			continue
+		}
+		on(func() {
+			switch name {
+			case "tab":
+				n, _ := strconv.Atoi(arg)
+				a.tab.Set(n)
+			case "sync":
+				a.syncNow(false)
+			case "syncall":
+				a.syncNow(true)
+			case "list":
+				a.listFiles()
+			case "select":
+				n, _ := strconv.Atoi(arg)
+				for i, r := range a.files.Peek() {
+					if i < n && !r.Done {
+						a.sel.Add(r.Path)
+					}
+				}
+			case "download":
+				a.download()
+			case "cancel":
+				a.cancel()
+			case "release":
+				a.release()
+			case "connect":
+				a.openControl()
+			case "retry":
+				if a.retry != nil {
+					a.retry()
+				}
+			case "shutter":
+				a.shutter()
+			case "mode":
+				if m, err := osmo.ParseMode(arg); err == nil {
+					a.setMode(m)
+				}
+			case "hide":
+				a.win.Hide()
+			case "show":
+				a.showWindow()
+			case "tray":
+				if a.tray != nil && a.tray.t != nil {
+					go a.tray.t.PopUpMenu()
+				}
+			case "log":
+				st := a.state.Peek()
+				h := model.MakeHeader(st, time.Now())
+				logf("v%d link=%s wifi=%s control=%s op=%q battery=%s %s tray=%q inUse=%q",
+					st.Version, st.Link, st.WiFi, st.Control, h.Op.Text, h.BatteryText, h.BatteryAge,
+					model.TrayStatus(st, a.inUse.Peek(), time.Now()), a.inUse.Peek())
+			case "quit":
+				go mygo.App.Quit()
+				go func() { // what quitting does, until the process ends
+					for range time.Tick(150 * time.Millisecond) {
+						a.post(func() {
+							st := a.state.Peek()
+							logf("quitting: v%d link=%s wifi=%s control=%s op=%v", st.Version, st.Link, st.WiFi, st.Control, st.Op != nil)
+						})
+					}
+				}()
+			default:
+				logf("unknown step %q", name)
+			}
+		})
+	}
+}
+
+// reached reports whether the app is in the named condition.
+func (a *App) reached(what string) bool {
+	st := a.state.Peek()
+	switch what {
+	case "idle":
+		return !a.busy.Peek() && (st.Op == nil || st.Op.Kind == osmo.OpControl && st.Op.Phase == osmo.PhaseLive)
+	case "live":
+		return st.Control == osmo.ControlLive && st.Status != nil && !a.ctlPending.Peek()
+	case "downloading":
+		return st.Op != nil && st.Op.Phase == osmo.PhaseDownloading && st.Op.Progress != nil && st.Op.Progress.BytesDone > 0
+	case "approval":
+		return st.Op != nil && st.Op.Approval != nil
+	case "recording":
+		return st.Status != nil && st.Status.Recording
+	case "inuse":
+		return a.inUse.Peek() != ""
+	case "listed":
+		return a.listed.Peek() && !a.busy.Peek()
+	}
+	return false
+}

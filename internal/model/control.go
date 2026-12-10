@@ -69,7 +69,7 @@ func MakeControl(in ControlInput) Control {
 				c.RecTime += in.Now.Sub(s.Seen)
 			}
 		}
-		if !s.Live {
+		if !StatusLive(st) {
 			c.StatusAge = L.LastSeen(Age(s.Seen, in.Now))
 		}
 	}
@@ -230,7 +230,7 @@ func TrayStatus(st osmo.State, inUse string, now time.Time) string {
 		}
 		return L.TrayBusy(OpKindName(op.Kind), PhaseName(op))
 	}
-	if s := st.Status; s != nil && s.Recording && (s.Live || now.Sub(s.Seen) <= time.Minute) {
+	if s := st.Status; s != nil && s.Recording && (StatusLive(st) || now.Sub(s.Seen) <= time.Minute) {
 		return L.TrayRecording()
 	}
 	if st.Camera == nil {

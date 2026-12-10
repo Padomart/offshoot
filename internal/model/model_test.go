@@ -153,6 +153,10 @@ func TestEndSuccess(t *testing.T) {
 	if len(e.Lines) != 1 || e.Lines[0] != "3 files were already there" {
 		t.Errorf("lines %q", e.Lines)
 	}
+	inUse := fmt.Errorf("camera is busy: another osmo-sync (PID 3) is using the camera: %w", osmo.ErrInUse)
+	if e := MakeEnd(&Outcome{Kind: osmo.OpSync, Err: inUse}, osmo.State{}); e.Shown {
+		t.Errorf("a sync refused as in use shows an end: %+v", e)
+	}
 	if e := MakeEnd(&Outcome{Kind: osmo.OpSync}, osmo.State{}); e.Title.Text != "Nothing new to download" || e.WiFi.Text != "" {
 		t.Errorf("nothing new, Wi-Fi untouched: %+v", e)
 	}
@@ -193,7 +197,7 @@ func TestDescribeInUse(t *testing.T) {
 		t.Fatal("not in use")
 	}
 	p := Describe(fmt.Errorf("sync: %w", err))
-	if p.Title != "In use by another osmo-sync" || !strings.HasPrefix(p.Detail, "another osmo-sync (PID 812)") {
+	if p.Title != "In use by another osmo-sync" || !strings.HasPrefix(p.Detail, "Another osmo-sync (PID 812)") {
 		t.Errorf("%+v", p)
 	}
 }
@@ -211,7 +215,7 @@ func TestCanSync(t *testing.T) {
 	if b := CanSync(rec, false, now); b.Enabled || b.Reason != "The camera is recording" {
 		t.Errorf("recording: %+v", b)
 	}
-	old := idle
+	old := osmo.State{Camera: cam(), Control: osmo.ControlClosed}
 	old.Status = &osmo.KnownStatus{CameraStatus: osmo.CameraStatus{Recording: true}, Seen: now.Add(-10 * time.Minute)}
 	if b := CanSync(old, false, now); !b.Enabled {
 		t.Errorf("a recording seen 10 minutes ago does not block: %+v", b)

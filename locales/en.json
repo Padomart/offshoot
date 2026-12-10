@@ -286,7 +286,7 @@
       }
     }
   },
-  "reasonOpRunning": "Another transfer is running",
+  "reasonOpRunning": "A transfer is running",
   "reasonSessionOpen": "The Files view holds the camera's Wi-Fi",
   "reasonRecording": "The camera is recording",
   "errBusy": "Another operation is running",

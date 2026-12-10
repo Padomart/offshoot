@@ -190,3 +190,21 @@ func TestModeNamesCoverSwitchable(t *testing.T) {
 		}
 	}
 }
+
+// After a media operation the control link resumes; the core does not report an
+// unchanged status again, so Status.Live stays false while the link is live.
+func TestStatusLiveAfterResume(t *testing.T) {
+	st := liveState(video)
+	st.Status.Live = false
+	st.Status.Seen = now.Add(-3 * time.Minute)
+	if c := MakeControl(ControlInput{State: st, Now: now}); c.StatusAge != "" || !c.Shutter.Enabled {
+		t.Errorf("resumed link: %+v", c)
+	}
+	if h := MakeHeader(st, now); h.BatteryAge != "" {
+		t.Errorf("header: %q", h.BatteryAge)
+	}
+	st.Control = osmo.ControlClosed
+	if h := MakeHeader(st, now); h.BatteryAge != "as of 3 minutes ago" {
+		t.Errorf("closed link: %q", h.BatteryAge)
+	}
+}

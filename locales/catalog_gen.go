@@ -1135,13 +1135,13 @@ func (msgs Messages) HintLine(hint string) string {
 	return Catalog.Format(msgs.locale, "hintLine", map[string]any{"hint": hint})
 }
 
-// ReasonOpRunning says "Another transfer is running"
+// ReasonOpRunning says "A transfer is running"
 // in the language the app shows.
 func ReasonOpRunning() string {
 	return i18n.Say(func(l string) string { return In(l).ReasonOpRunning() })
 }
 
-// ReasonOpRunning says "Another transfer is running"
+// ReasonOpRunning says "A transfer is running"
 // in the language of msgs.
 func (msgs Messages) ReasonOpRunning() string {
 	return Catalog.Format(msgs.locale, "reasonOpRunning", nil)

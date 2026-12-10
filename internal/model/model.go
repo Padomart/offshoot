@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
 
@@ -112,7 +113,7 @@ func MakeHeader(st osmo.State, now time.Time) Header {
 	if s := st.Status; s != nil {
 		h.Battery = s.Battery
 		h.BatteryText = L.BatteryPercent(s.Battery)
-		if !s.Live {
+		if !StatusLive(st) {
 			h.BatteryAge = L.AsOf(Age(s.Seen, now))
 		}
 	}
@@ -121,6 +122,14 @@ func MakeHeader(st osmo.State, now time.Time) Header {
 	h.Op, h.Progress = OpLine(st.Op)
 	h.LastSync = LastSync(st, now)
 	return h
+}
+
+// StatusLive reports whether the state's camera status is current: seen live,
+// or kept by a live control link, which reports every change. (osmo-sync
+// v0.3.0 does not report an unchanged status when a control link resumes after
+// a media operation, so Status.Live stays false then; see CORE_GAPS.md.)
+func StatusLive(st osmo.State) bool {
+	return st.Status != nil && (st.Status.Live || st.Control == osmo.ControlLive)
 }
 
 // LastSync says when the camera was last synced.
@@ -385,12 +394,15 @@ func Describe(err error) Problem {
 }
 
 // InUseDetail is what an ErrInUse says about the other process, without the
-// "camera is busy: " the core puts first ("another osmo-sync (PID 812) is using
+// "camera is busy: " the core puts first ("Another osmo-sync (PID 812) is using
 // the camera").
 func InUseDetail(err error) string {
 	msg := err.Error()
 	if _, rest, ok := strings.Cut(msg, "camera is busy: "); ok && rest != "" {
 		msg = rest
+	}
+	if r, n := utf8.DecodeRuneInString(msg); n > 0 {
+		msg = string(unicode.ToUpper(r)) + msg[n:]
 	}
 	return msg
 }
@@ -424,8 +436,8 @@ type End struct {
 // MakeEnd maps the outcome of the last sync or download, with the current state
 // (whose Wi-Fi state says whether restoring failed, also after the fact).
 func MakeEnd(o *Outcome, st osmo.State) End {
-	if o == nil {
-		return End{}
+	if o == nil || IsInUse(o.Err) {
+		return End{} // the in-use notice says it, and nothing happened
 	}
 	e := End{Shown: true}
 	switch {
@@ -495,7 +507,7 @@ func CanSync(st osmo.State, busy bool, now time.Time) Button {
 // records (the core refuses media operations then).
 func recordingNow(st osmo.State, now time.Time) bool {
 	s := st.Status
-	return s != nil && s.Recording && (s.Live || now.Sub(s.Seen) <= time.Minute)
+	return s != nil && s.Recording && (StatusLive(st) || now.Sub(s.Seen) <= time.Minute)
 }
 
 // ModeName names a camera mode for people.
