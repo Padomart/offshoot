@@ -3,12 +3,23 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # A build without a release, e.g. to try the Intel fallback: gh workflow run
+  # release.yml -f macos=intel. Its files are the run's artifacts.
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "macOS runner: auto (arm64, Intel if that fails) or intel"
+        default: auto
+        type: choice
+        options: [auto, intel]
 
 permissions:
   contents: write
 
 env:
   GOWORK: "off" # build against the pinned core, never a local checkout
+  # The version: the tag, or a placeholder for a manual build.
+  TAG: ${{ github.event_name == 'push' && github.ref_name || 'v0.0.0-manual' }}
 
 jobs:
   test:
@@ -22,8 +33,12 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
 
+  # macOS runners are often short (arm64 above all): a job that gets none is
+  # cancelled after 15-20 minutes ("not acquired"). macos-intel then makes the
+  # same universal build on an Intel runner (clang builds the arm64 half).
   macos:
     needs: test
+    if: inputs.macos != 'intel'
     runs-on: macos-latest
     env:
       CGO_ENABLED: "1" # CoreBluetooth backend needs cgo
@@ -34,10 +49,10 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Build the universal app and dmg (ad-hoc signed, not notarized)
-        run: go tool mygo build -platform darwin/universal -version "${GITHUB_REF_NAME}"
+        run: go tool mygo build -platform darwin/universal -version "${TAG}"
       - name: Collect release files
         run: |
-          VER="${GITHUB_REF_NAME#v}"
+          VER="${TAG#v}"
           mkdir -p dist
           # ditto keeps the bundle's symlinks and signature intact, unlike zip
           ditto -c -k --keepParent build/darwin-universal/Offshoot.app "dist/Offshoot-${VER}-macos-universal.zip"
@@ -46,6 +61,35 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: dist-macos
+          path: dist/
+
+  macos-intel:
+    needs: [test, macos]
+    # always(): a cancelled macos job would otherwise skip this one. It runs
+    # only when the arm64 build did not succeed (or was not asked for).
+    if: always() && needs.test.result == 'success' && needs.macos.result != 'success'
+    runs-on: macos-15-intel
+    env:
+      CGO_ENABLED: "1" # CoreBluetooth backend needs cgo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build the universal app and dmg (ad-hoc signed, not notarized)
+        run: go tool mygo build -platform darwin/universal -version "${TAG}"
+      - name: Collect release files
+        run: |
+          VER="${TAG#v}"
+          mkdir -p dist
+          # ditto keeps the bundle's symlinks and signature intact, unlike zip
+          ditto -c -k --keepParent build/darwin-universal/Offshoot.app "dist/Offshoot-${VER}-macos-universal.zip"
+          cp "build/darwin-universal/offshoot-${VER}.dmg" "dist/Offshoot-${VER}-macos-universal.dmg"
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos-intel
           path: dist/
 
   windows:
@@ -63,10 +107,10 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Build the exe and the NSIS installer for both architectures
-        run: go tool mygo build -platform windows/amd64,windows/arm64 -version "${GITHUB_REF_NAME}"
+        run: go tool mygo build -platform windows/amd64,windows/arm64 -version "${TAG}"
       - name: Collect release files
         run: |
-          VER="${GITHUB_REF_NAME#v}"
+          VER="${TAG#v}"
           mkdir -p dist
           for arch in amd64 arm64; do
             out="build/windows-${arch}"
@@ -100,10 +144,10 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Build tar.gz, deb and rpm for both architectures
-        run: go tool mygo build -platform linux/amd64,linux/arm64 -version "${GITHUB_REF_NAME}"
+        run: go tool mygo build -platform linux/amd64,linux/arm64 -version "${TAG}"
       - name: Collect release files
         run: |
-          VER="${GITHUB_REF_NAME#v}"
+          VER="${TAG#v}"
           mkdir -p dist
           for arch in amd64 arm64; do
             out="build/linux-${arch}"
@@ -120,7 +164,12 @@ jobs:
           path: dist/
 
   release:
-    needs: [macos, windows, linux]
+    needs: [macos, macos-intel, windows, linux]
+    # One of the two macOS builds is enough.
+    if: >-
+      always() && github.event_name == 'push' &&
+      needs.windows.result == 'success' && needs.linux.result == 'success' &&
+      (needs.macos.result == 'success' || needs.macos-intel.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
