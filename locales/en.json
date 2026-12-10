@@ -520,7 +520,7 @@
   "aboutTagline": "Wireless footage transfer and remote control for the DJI Osmo Action 5 Pro.",
   "aboutUnofficial": "Unofficial, not affiliated with DJI.",
   "aboutCoreTitle": "Built on osmo-sync",
-  "aboutCore": "Offshoot uses osmo-sync {version}, the open-source core that talks to the camera.",
+  "aboutCore": "Offshoot is built on osmo-sync {version}, the open-source core that talks to the camera over Bluetooth and Wi-Fi.",
   "@aboutCore": {
     "placeholders": {
       "version": {
@@ -529,7 +529,7 @@
     }
   },
   "aboutCoreLink": "osmo-sync on GitHub",
-  "aboutLicenses": "osmo-sync and the libraries it uses are listed with their licenses in its THIRD_PARTY_LICENSES file.",
+  "aboutLicenses": "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file.",
   "aboutLicensesLink": "Third-party licenses",
   "aboutLicense": "Offshoot is free software under the MIT License.",
   "aboutSource": "Offshoot on GitHub"

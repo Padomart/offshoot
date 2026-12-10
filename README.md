@@ -1,0 +1,115 @@
+# Offshoot
+
+Offshoot is a desktop app (macOS, Windows, Linux) for wireless footage transfer and remote control of the DJI Osmo Action 5 Pro.
+
+Unofficial, not affiliated with DJI.
+
+It is built with the [MyGo](https://github.com/egoist/mygo) native UI framework, pinned at exactly `v1.0.0-beta.10`, on the [osmo-sync](https://github.com/Padomart/osmo-sync) core, pinned at `v0.3.0`. osmo-sync is the open-source library and CLI/TUI that talks to the camera over Bluetooth LE and the camera's Wi-Fi.
+
+MyGo is a pre-1.0 framework, so the version is pinned on purpose: a beta upgrade can change the API and is done deliberately, not by a routine `go get -u`.
+
+## Status
+
+Milestone G1. Offshoot is built and tested against the simulated camera (`osmotest`, from the core). The check against a real camera is pending, so expect rough edges. See [Known gaps](#known-gaps).
+
+## Features (G1)
+
+- **Main window** driven by the core's client state: camera, battery (with its age when the reading is not live), Bluetooth link and Wi-Fi state, the current operation, and the last sync.
+- **Sync**: progress, speed and cancel, and a clear end state: either "Wi-Fi restored" or the error with a hint on what to do.
+- **Files**: list what is on the camera and download a multi-selection. The camera's Wi-Fi is held while the view is open and released when you leave it.
+- **Camera control**: live/not-live state, REC timer, battery, the shutter, and six modes. A disabled button says why it is disabled.
+- **Approval**: when the camera asks you to accept this computer, the app shows the code (when there is one) and a countdown.
+- **Tray / menu bar** with a status line, Sync now, Open window and Quit. On macOS there is a menu-bar-only mode (no Dock icon).
+- **Settings**: destination folder, camera choice, menu-bar-only mode, start at login.
+- **Light and dark** follow the system.
+- **"In use by another osmo-sync"** is shown as a notice when the osmo-sync CLI or TUI holds the camera.
+
+## Important: Wi-Fi
+
+While syncing or browsing files, this computer joins the camera's Wi-Fi and has no internet until your network is restored. Offshoot restores it when the operation ends, on cancel, and on quit. If restoring fails, the app says so and you pick your network by hand.
+
+## Sharing with the osmo-sync command
+
+Offshoot uses the same pairing and history as the `osmo-sync` command:
+
+- Pairing, sync history and the destination folder live in osmo-sync's `config.json` (in the `osmo-sync` folder of the user config directory). They are shared: the CLI downloads to the same folder, and a sync in one continues from where the other stopped.
+- Offshoot's own settings (camera choice, menu-bar-only) are in `settings.json` in the app's data directory.
+- Only one osmo-sync process (the app, the CLI or the TUI) can use the camera at a time. The others are told the camera is in use.
+
+## Build and run
+
+Requirements:
+
+- Go 1.27.3 or later.
+- macOS: cgo enabled (Xcode Command Line Tools), for the core's Bluetooth backend.
+- Linux and Windows: build with `CGO_ENABLED=0`.
+
+Run with the simulated camera (no Bluetooth, your Wi-Fi is untouched, files go to a temporary folder that is deleted at exit):
+
+```sh
+go run . --demo
+```
+
+Demo flags:
+
+| Flag | Effect |
+| ---- | ------ |
+| `-demo-scale` | Multiply the camera's delays by this number (1 is real time). |
+| `-demo-approval 15s` | The camera waits this long for you to accept this computer as a remote. |
+| `-demo-deny` | The camera declines the remote connection. |
+| `-demo-busy 20s` | Another osmo-sync holds the camera for this long. |
+
+Tests:
+
+```sh
+go test ./...
+```
+
+Packaging uses the MyGo CLI, which is a pinned Go tool of this module. `mygo build` defaults to `CGO_ENABLED=0`, so on macOS the variable must be set:
+
+```sh
+CGO_ENABLED=1 go tool mygo build
+```
+
+### Developing against a local core
+
+To work against a checkout of the core, create a `go.work` next to `go.mod`:
+
+```
+go 1.27.3
+
+use .
+use ../dji
+```
+
+(or `go work init . ../dji`). `go.work` is in `.gitignore` and is never committed.
+
+## Screenshots
+
+More in [docs/screenshots](docs/screenshots/).
+
+![Sync in progress](docs/screenshots/sync-progress-light.png)
+
+![Camera control while recording](docs/screenshots/control-recording-dark.png)
+
+## Translations
+
+UI strings are in `locales/en.json` (MyGo catalogs, ICU MessageFormat). A translation is another `locales/<lang>.json` with the same keys. After changing a catalog, regenerate the Go code:
+
+```sh
+go tool mygo generate
+```
+
+## Known gaps
+
+What the core is missing for Offshoot is listed in [CORE_GAPS.md](CORE_GAPS.md).
+
+## Credits and licenses
+
+Offshoot is MIT licensed, see [LICENSE](LICENSE).
+
+Offshoot is built on [osmo-sync](https://github.com/Padomart/osmo-sync), which does the real work of talking to the camera: Bluetooth LE, the camera's Wi-Fi, pairing, downloads and camera control. The licenses of osmo-sync and the libraries it uses are in its [THIRD_PARTY_LICENSES](https://github.com/Padomart/osmo-sync/blob/v0.3.0/THIRD_PARTY_LICENSES) file.
+
+The UI is built with [MyGo](https://github.com/egoist/mygo) (MIT).
+
+DJI and Osmo are trademarks of SZ DJI Technology Co., Ltd. Offshoot is not affiliated with or endorsed by DJI.

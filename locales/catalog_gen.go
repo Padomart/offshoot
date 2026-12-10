@@ -2503,13 +2503,13 @@ func (msgs Messages) AboutCoreTitle() string {
 	return Catalog.Format(msgs.locale, "aboutCoreTitle", nil)
 }
 
-// AboutCore says "Offshoot uses osmo-sync {version}, the open-source core that talks to the camera."
+// AboutCore says "Offshoot is built on osmo-sync {version}, the open-source core that talks to the camera over Bluetooth and Wi-Fi."
 // in the language the app shows.
 func AboutCore(version string) string {
 	return i18n.Say(func(l string) string { return In(l).AboutCore(version) })
 }
 
-// AboutCore says "Offshoot uses osmo-sync {version}, the open-source core that talks to the camera."
+// AboutCore says "Offshoot is built on osmo-sync {version}, the open-source core that talks to the camera over Bluetooth and Wi-Fi."
 // in the language of msgs.
 func (msgs Messages) AboutCore(version string) string {
 	return Catalog.Format(msgs.locale, "aboutCore", map[string]any{"version": version})
@@ -2527,13 +2527,13 @@ func (msgs Messages) AboutCoreLink() string {
 	return Catalog.Format(msgs.locale, "aboutCoreLink", nil)
 }
 
-// AboutLicenses says "osmo-sync and the libraries it uses are listed with their licenses in its THIRD_PARTY_LICENSES file."
+// AboutLicenses says "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file."
 // in the language the app shows.
 func AboutLicenses() string {
 	return i18n.Say(func(l string) string { return In(l).AboutLicenses() })
 }
 
-// AboutLicenses says "osmo-sync and the libraries it uses are listed with their licenses in its THIRD_PARTY_LICENSES file."
+// AboutLicenses says "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file."
 // in the language of msgs.
 func (msgs Messages) AboutLicenses() string {
 	return Catalog.Format(msgs.locale, "aboutLicenses", nil)
