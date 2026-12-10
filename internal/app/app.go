@@ -11,6 +11,8 @@ package app
 import (
 	"context"
 	"errors"
+	"fmt"
+	"log"
 	"time"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
@@ -43,23 +45,24 @@ type App struct {
 	post func(fn func())
 
 	// Main thread.
-	prefs      prefs.Prefs
-	client     *osmo.Client
-	events     chan osmo.Event
-	gen        int            // the client's generation: a pump of an older one is ignored
-	win        *mygo.Window   // nil while closed; main thread only
-	lastBounds mygo.Rectangle // where the last window was
-	mq         *mainQueue     // nil in tests
-	ui         *ui.Context    // the window's, once its view is made
-	tray       *tray
-	op         *running
-	ctl        *osmo.Control
-	ctlCancel  context.CancelFunc // stops OpenControl while it waits
-	visible    bool
-	releaseEnd bool   // disconnect the held media session when the operation ends
-	retry      func() // what "Try again" does after ErrInUse
-	quitting   bool
-	cleaned    bool
+	prefs       prefs.Prefs
+	client      *osmo.Client
+	events      chan osmo.Event
+	gen         int            // the client's generation: a pump of an older one is ignored
+	win         *mygo.Window   // nil while closed; main thread only
+	loggedState string         // the state last noted in the log
+	lastBounds  mygo.Rectangle // where the last window was
+	mq          *mainQueue     // nil in tests
+	ui          *ui.Context    // the window's, once its view is made
+	tray        *tray
+	op          *running
+	ctl         *osmo.Control
+	ctlCancel   context.CancelFunc // stops OpenControl while it waits
+	visible     bool
+	releaseEnd  bool   // disconnect the held media session when the operation ends
+	retry       func() // what "Try again" does after ErrInUse
+	quitting    bool
+	cleaned     bool
 
 	// Signals (main thread).
 	state      *ui.Signal[osmo.State]
@@ -186,6 +189,7 @@ func (a *App) pump(gen int, c *osmo.Client, events <-chan osmo.Event) {
 		case osmo.WiFiRestored:
 			a.post(func() { a.wifiEvent(gen, false, e.Err) })
 		case osmo.Warning:
+			log.Printf("core warning: %s", e.Message)
 			a.post(func() { a.toast(e.Message) })
 		case opDone:
 			a.post(func() { a.finish(e) })
@@ -199,11 +203,28 @@ func (a *App) apply(gen int, st osmo.State, snapshot bool) {
 		return
 	}
 	a.state.Set(st)
+	a.logState(st)
 	if s := st.Status; s != nil && !a.ctlPending.Peek() {
 		a.modeSel.Set(modeIndex(s.Mode))
 	}
 	if a.tray != nil {
 		a.tray.update()
+	}
+}
+
+// logState notes the state's coarse changes (not progress) in the log.
+func (a *App) logState(st osmo.State) {
+	op := "-"
+	if st.Op != nil {
+		op = fmt.Sprintf("%s/%s", st.Op.Kind, st.Op.Phase)
+		if st.Op.Approval != nil {
+			op += "/approval"
+		}
+	}
+	s := fmt.Sprintf("link=%s wifi=%s control=%s op=%s", st.Link, st.WiFi, st.Control, op)
+	if s != a.loggedState {
+		a.loggedState = s
+		log.Printf("state: %s", s)
 	}
 }
 
@@ -233,6 +254,7 @@ func (a *App) start(kind osmo.OpKind, fn func(ctx context.Context, c *osmo.Clien
 	r := &running{kind: kind, cancel: cancel, done: make(chan struct{}), outcome: &model.Outcome{Kind: kind}}
 	a.op = r
 	a.busy.Set(true)
+	log.Printf("op start: %s", kind)
 	c, events := a.client, a.events
 	go func() {
 		defer close(r.done)
@@ -251,6 +273,11 @@ func (a *App) finish(d opDone) {
 	}
 	a.op = nil
 	a.busy.Set(false)
+	if d.err != nil {
+		log.Printf("op end: %s: %s: %v", r.kind, osmo.ErrorKind(d.err), d.err)
+	} else {
+		log.Printf("op end: %s: ok", r.kind)
+	}
 	o := r.outcome
 	o.Err = d.err
 	switch res := d.result.(type) {
@@ -453,6 +480,7 @@ func (a *App) openControl() {
 func (a *App) controlOpened(gen int, k *osmo.Control, err error) {
 	a.ctlCancel = nil
 	if err != nil {
+		log.Printf("control: open: %s: %v", osmo.ErrorKind(err), err)
 		a.noteInUse(err, a.openControl)
 		if !errors.Is(err, context.Canceled) && !model.IsInUse(err) {
 			a.ctlProblem.Set(model.Describe(err))
@@ -473,6 +501,7 @@ func (a *App) controlClosed(k *osmo.Control) {
 	}
 	a.ctl = nil
 	if err := k.Err(); err != nil {
+		log.Printf("control: closed: %s: %v", osmo.ErrorKind(err), err)
 		a.ctlProblem.Set(model.Describe(err))
 		a.noteInUse(err, a.openControl)
 	}
@@ -599,6 +628,7 @@ func (a *App) holdsCamera() bool {
 // main thread. Events keep flowing meanwhile: the pump runs until the end.
 func (a *App) cleanup(done func()) {
 	a.quitting = true
+	log.Printf("quit: letting go of the camera (op running: %v)", a.op != nil)
 	r := a.op
 	if r != nil {
 		r.cancel()
@@ -616,6 +646,7 @@ func (a *App) cleanup(done func()) {
 			c.Disconnect()
 		}
 		a.post(func() {
+			log.Printf("quit: camera released")
 			a.cleaned = true
 			done()
 		})

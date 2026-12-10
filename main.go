@@ -16,6 +16,7 @@ import (
 	"github.com/egoist/mygo"
 
 	"github.com/Padomart/offshoot/internal/app"
+	"github.com/Padomart/offshoot/internal/applog"
 	"github.com/Padomart/offshoot/internal/demo"
 	L "github.com/Padomart/offshoot/locales"
 )
@@ -50,6 +51,7 @@ func main() {
 	if mygo.App.IsPackaged() {
 		version = mygo.App.Version()
 	}
+	var logDir string
 	cfg := app.Config{
 		Version:        version,
 		CoreVersion:    coreVersionOf(),
@@ -65,6 +67,7 @@ func main() {
 		cfg.Demo = true
 		cfg.Options = osmo.Options{Transport: d.Transport, ConfigDir: d.ConfigDir}
 		cfg.PrefsDir = d.PrefsDir
+		logDir = d.PrefsDir // deleted at exit, unless OFFSHOOT_LOG_DIR says otherwise
 	} else {
 		// One Offshoot at a time: a second launch (the Start menu, a
 		// desktop entry, a double click) opens the first one's window.
@@ -77,8 +80,28 @@ func main() {
 			log.Fatal(err)
 		}
 		cfg.PrefsDir = dir // osmo.Options.ConfigDir stays empty: osmo-sync's own
+		logDir = dir
 	}
-	if err := app.Run(cfg); err != nil {
+	if d := os.Getenv("OFFSHOOT_LOG_DIR"); d != "" {
+		logDir = d
+	}
+	what := "Offshoot " + version + " (core " + cfg.CoreVersion + ")"
+	if cfg.Demo {
+		what += ", demo"
+	}
+	lg, err := applog.Open(logDir, what)
+	if err != nil {
+		log.Printf("no log file: %v", err)
+	}
+	err = app.Run(cfg)
+	if lg != nil {
+		if err != nil {
+			lg.Close(err.Error())
+		} else {
+			lg.Close("quit")
+		}
+	}
+	if err != nil {
 		log.Print(err)
 		os.Exit(1)
 	}

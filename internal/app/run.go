@@ -1,6 +1,7 @@
 package app
 
 import (
+	"log"
 	"runtime"
 	"sync"
 	"sync/atomic"
@@ -25,6 +26,7 @@ func Run(cfg Config) error {
 		mygo.App.SetActivationPolicy(mygo.ActivationPolicyAccessory)
 	}
 	mygo.App.OnBeforeQuit(func(e *mygo.QuitEvent) {
+		log.Printf("quit: asked (session ending: %v, holds the camera: %v)", e.SessionEnding, a.holdsCamera())
 		if a.cleaned || e.SessionEnding || !a.holdsCamera() {
 			a.quitting = true
 			return
@@ -36,13 +38,17 @@ func Run(cfg Config) error {
 		}
 	})
 	mygo.App.OnWillQuit(func(*mygo.QuitEvent) {
+		log.Printf("quit: now")
 		if a.tray != nil {
 			a.tray.destroy()
 		}
 	})
 	// The app lives in the tray: closing the window does not quit it.
 	mygo.App.OnWindowAllClosed(func() {})
-	mygo.App.OnSecondInstance(func([]string, string) { a.showWindow() })
+	mygo.App.OnSecondInstance(func([]string, string) {
+		log.Printf("second launch: showing the window")
+		a.showWindow()
+	})
 	mygo.App.OnActivate(func(hasVisibleWindows bool) {
 		if !hasVisibleWindows {
 			a.showWindow()
@@ -80,6 +86,7 @@ func (a *App) openWindow() {
 		o.Position = &mygo.Point{X: b.X, Y: b.Y}
 	}
 	w := mygo.NewWindow(o)
+	log.Printf("window: open")
 	setWindowIcon(w)
 	w.OnClose(func(*mygo.CloseEvent) {
 		x, y := w.Position()
@@ -102,6 +109,7 @@ func (a *App) windowClosed(w *mygo.Window) {
 	if a.win != w {
 		return
 	}
+	log.Printf("window: closed")
 	a.win, a.ui = nil, nil
 	a.mq.window(nil)
 	a.hidden()
