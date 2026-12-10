@@ -1,0 +1,10 @@
+# Local development only: go.work points at a checkout of the core (../dji).
+go.work
+go.work.sum
+
+/build/
+/dist/
+/.mygo/
+*.test
+/offshoot
+/offshoot.exe
