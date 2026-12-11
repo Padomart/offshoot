@@ -19,6 +19,13 @@ import (
 
 func newTestApp(t *testing.T, o demo.Options) (*App, *ui.Tester) {
 	t.Helper()
+	a, tt, _ := newTestAppWith(t, o, nil)
+	return a, tt
+}
+
+// newTestAppWith is newTestApp with the config changed by set, and the demo.
+func newTestAppWith(t *testing.T, o demo.Options, set func(*Config)) (*App, *ui.Tester, *demo.Demo) {
+	t.Helper()
 	if o.Scale == 0 {
 		o.Scale = 0.02
 	}
@@ -29,11 +36,16 @@ func newTestApp(t *testing.T, o demo.Options) (*App, *ui.Tester) {
 	var a *App
 	var ctx *ui.Context // the first tester's: another view made later must not take the posts
 	post := func(fn func()) { ctx.Post(fn) }
-	a, err = New(Config{
+	cfg := Config{
 		Options:  osmo.Options{Transport: d.Transport, ConfigDir: d.ConfigDir},
 		PrefsDir: d.PrefsDir, Demo: true, Version: "test", CoreVersion: "v0.4.0",
 		IdleDisconnect: time.Minute,
-	}, post)
+		NewDecoder:     newFakeDecoder,
+	}
+	if set != nil {
+		set(&cfg)
+	}
+	a, err = New(cfg, post)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -47,7 +59,7 @@ func newTestApp(t *testing.T, o demo.Options) (*App, *ui.Tester) {
 		tt.Close()
 		d.Close()
 	})
-	return a, tt
+	return a, tt, d
 }
 
 // waitFor runs frames until cond holds. The camera is simulated in real time

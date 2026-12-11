@@ -21,15 +21,24 @@ var (
 	modeItemS  = s.Of(segItemS, s.Height(34), s.Grow(1), s.Basis(0), s.MinWidth(0), s.Padding(0, 4))
 )
 
-// controlPane: camera control over Bluetooth. The live view frame (off in
-// this version), the mode picker, the shutter and the camera's status. The
-// control link opens while this view shows.
+// controlPane: the live view frame, the mode picker, the shutter and the
+// camera's status. Control goes over Bluetooth, through the control link that
+// opens while this view shows, or during live view over its Wi-Fi datalink.
 func (a *App) controlPane() {
 	ctl := ui.NewMemo(func() model.Control {
 		return model.MakeControl(model.ControlInput{
 			State: a.state.Get(), Now: a.now.Get(), Pending: a.ctlPending.Get(), Shooting: a.ctlShooting.Get(), InUse: a.inUse.Get(),
+			LiveStatus: a.liveStatus.Get(),
 		})
 	})
+	live := ui.NewMemoFunc(func() model.Live {
+		return model.MakeLive(model.LiveInput{
+			State: a.state.Get(), Now: a.now.Get(), Available: a.liveOK,
+			Running: a.liveRunning.Get(), Stopping: a.liveStopping.Get(), Picture: a.livePicture.Get(), Height: a.liveHeight.Get(),
+			End: a.liveEnd.Get(), Busy: a.busy.Get(), InUse: a.inUse.Get(),
+			PhotoAt: a.photoAt.Get(), ModeAt: a.modeAt.Get(), IdleMinutes: a.liveIdle.Get(),
+		})
+	}, nil)
 	notice := func() string { return ctl.Get().Notice.Text }
 	labels := make([]string, len(modes))
 	for i, m := range modes {
@@ -53,9 +62,13 @@ func (a *App) controlPane() {
 			})
 		})
 		problemView(a.ctlProblem.Get, model.Bad, true)
-		ui.Row().Style(s.Gap(20), s.Wrap(true), s.Align(s.Start)).Children(func() {
+		// Anything the user does here keeps a live view from going idle.
+		ui.Row().Style(s.Gap(20), s.Wrap(true), s.Align(s.Start)).
+			OnPointerMove(func(float32, float32) { a.touchLive() }).
+			OnPointer(func(ui.PointerEvent) { a.touchLive() }).
+			OnKey(func(ui.KeyEvent) bool { a.touchLive(); return false }).Children(func() {
 			ui.Column().Style(s.Grow(999), s.Basis(420), s.MinWidth(0), s.Gap(14)).Children(func() {
-				liveFrame(func() {
+				a.liveFrame(live.Get, func() {
 					ui.Show(func() bool { return ctl.Get().Recording }, func() {
 						ui.Row().Style(recBadgeS).Children(func() {
 							ui.Box().Style(recDotS, s.Background(s.Hex("#FF453A")))

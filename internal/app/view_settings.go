@@ -10,6 +10,7 @@ import (
 	"github.com/egoist/mygo/ui"
 
 	"github.com/Padomart/offshoot/internal/model"
+	"github.com/Padomart/offshoot/internal/prefs"
 	L "github.com/Padomart/offshoot/locales"
 )
 
@@ -69,7 +70,7 @@ func (a *App) chooseCamera() {
 	if id == a.prefs.Camera {
 		return
 	}
-	if a.op != nil || a.ctl != nil || a.ctlCancel != nil || a.client.Connected() {
+	if a.op != nil || a.live != nil || a.ctl != nil || a.ctlCancel != nil || a.client.Connected() {
 		a.cameraSel.Set(a.cameraLabel(a.prefs.Camera))
 		a.settingErr.Set(L.CameraBusy())
 		return
@@ -122,6 +123,36 @@ func (a *App) setMenuBarOnly() {
 	}
 	mygo.App.SetActivationPolicy(policy)
 	a.showWindow()
+}
+
+// liveIdleOptions are the idle timeouts Settings offers.
+func liveIdleOptions() []string {
+	out := make([]string, len(prefs.LiveIdleChoices))
+	for i, m := range prefs.LiveIdleChoices {
+		out[i] = L.SetLiveIdleChoice(m)
+	}
+	return out
+}
+
+// chooseLiveIdle saves the idle timeout picked; it applies to the next live
+// view (the core takes it as the live view starts).
+func (a *App) chooseLiveIdle() {
+	label := a.liveIdleSel.Peek()
+	for _, m := range prefs.LiveIdleChoices {
+		if L.SetLiveIdleChoice(m) != label || m == a.prefs.LiveIdleMins() {
+			continue
+		}
+		p := a.prefs
+		p.LiveIdleMinutes = m
+		if err := p.Save(a.cfg.PrefsDir); err != nil {
+			a.settingErr.Set(err.Error())
+			a.liveIdleSel.Set(L.SetLiveIdleChoice(a.prefs.LiveIdleMins()))
+			return
+		}
+		a.prefs = p
+		a.liveIdle.Set(m)
+		a.settingErr.Set("")
+	}
 }
 
 func (a *App) setAtLogin() {
@@ -217,6 +248,20 @@ func (a *App) settingsPane() {
 					ui.Show(func() bool { return a.settingErr.Get() != "" }, func() {
 						ui.Text(a.settingErr).Style(tyDanger, s.Padding(12, 0))
 					})
+				})
+				ui.Column().Style(cardS, s.Padding(20), s.Gap(12)).Children(func() {
+					ui.Text(L.SetLive()).Style(tyH2)
+					ui.Row().Style(rowS, s.Justify(s.SpaceBetween), s.Gap(12)).Children(func() {
+						ui.Text(L.SetLiveIdle()).Style(tyBody, s.Grow(1), s.MinWidth(0))
+						ui.Select(a.liveIdleSel, liveIdleOptions).Label(L.SetLiveIdle()).Style(selectS, s.Width(160), s.Height(36)).
+							Disabled(func() bool { return !a.liveOK }).OnChange(a.chooseLiveIdle)
+					})
+					ui.Text(func() string {
+						if !a.liveOK {
+							return L.LiveUnavailable()
+						}
+						return L.SetLiveNote()
+					}).Style(tySmall)
 				})
 				ui.Column().Style(cardS, s.Padding(20), s.Gap(6)).Children(func() {
 					ui.Text(L.AboutTitle()).Style(tyH2, s.Margin(0, 0, 4, 0))

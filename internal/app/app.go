@@ -16,11 +16,13 @@ import (
 	"time"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
+	"github.com/Padomart/osmo-sync/pkg/osmo/video"
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/Padomart/offshoot/internal/model"
 	"github.com/Padomart/offshoot/internal/prefs"
+	L "github.com/Padomart/offshoot/locales"
 )
 
 // Config is how main sets the app up.
@@ -35,6 +37,15 @@ type Config struct {
 	Version, CoreVersion string
 	// IdleDisconnect ends a media session left open (see osmo.Options).
 	IdleDisconnect time.Duration
+	// NewDecoder makes the live view's decoder (nil: the platform's,
+	// video.NewDecoder). Tests give their own.
+	NewDecoder func() (video.Decoder, error)
+	// FrameFilter changes each live view frame before it is decoded (the demo
+	// camera's frames carry no picture); nil for none.
+	FrameFilter func(osmo.Frame) osmo.Frame
+	// LiveMax ends a live view after this long (0: the core's 30 minutes);
+	// LiveIdle, when set, replaces the idle timeout of Settings (tests).
+	LiveMax, LiveIdle time.Duration
 }
 
 // App is the running app.
@@ -70,6 +81,9 @@ type App struct {
 	pairRetry        func()
 	quitting         bool
 	cleaned          bool
+	live             *liveRun // the live view, nil when none runs
+	liveOK           bool     // this system has a decoder
+	confirmThen      func()   // what yes in the confirmation does
 
 	// Signals (main thread).
 	state       *ui.Signal[osmo.State]
@@ -97,6 +111,20 @@ type App struct {
 	settingErr  *ui.Signal[string]
 	sheetOpen   *ui.Signal[bool]        // the pairing sheet shows
 	pairFail    *ui.Signal[model.Sheet] // how the last approval failed, SheetNone if it did not
+	// Live view.
+	liveRunning  *ui.Signal[bool] // from Start until it ended
+	liveStopping *ui.Signal[bool]
+	livePicture  *ui.Signal[bool] // a picture was shown
+	liveStatus   *ui.Signal[bool] // the live view reported the camera's status
+	liveHeight   *ui.Signal[int]  // the picture's height
+	liveBitmap   *ui.Signal[*ui.Bitmap]
+	liveEnd      *ui.Signal[*model.LiveEnd]
+	liveIdle     *ui.Signal[int]       // the idle timeout setting, minutes
+	liveIdleSel  *ui.Signal[string]    // its picker's label
+	photoAt      *ui.Signal[time.Time] // the last photo command
+	modeAt       *ui.Signal[time.Time] // the last mode command
+	confirmOpen  *ui.Signal[bool]      // "Stop live view and …?" shows
+	confirmKind  *ui.Signal[conflict]
 }
 
 // Tabs, in the order the window shows them.
@@ -165,6 +193,20 @@ func New(cfg Config, post func(func())) (*App, error) {
 	a.settingErr = ui.NewSignal("")
 	a.sheetOpen = ui.NewSignal(false)
 	a.pairFail = ui.NewSignal(model.SheetNone)
+	a.liveRunning = ui.NewSignal(false)
+	a.liveStopping = ui.NewSignal(false)
+	a.livePicture = ui.NewSignal(false)
+	a.liveStatus = ui.NewSignal(false)
+	a.liveHeight = ui.NewSignal(0)
+	a.liveBitmap = ui.NewSignalFunc[*ui.Bitmap](nil, nil)
+	a.liveEnd = ui.NewSignalFunc[*model.LiveEnd](nil, nil)
+	a.liveIdle = ui.NewSignal(p.LiveIdleMins())
+	a.liveIdleSel = ui.NewSignal(L.SetLiveIdleChoice(p.LiveIdleMins()))
+	a.photoAt = ui.NewSignal(time.Time{})
+	a.modeAt = ui.NewSignal(time.Time{})
+	a.confirmOpen = ui.NewSignal(false)
+	a.confirmKind = ui.NewSignal(conflictNone)
+	a.liveOK = a.liveAvailable()
 	if err := a.newClient(); err != nil {
 		return nil, err
 	}
@@ -211,6 +253,12 @@ func (a *App) pump(gen int, c *osmo.Client, events <-chan osmo.Event) {
 			a.post(func() { a.toast(e.Message) })
 		case opDone:
 			a.post(func() { a.finish(e) })
+		case liveDone:
+			a.post(func() { a.liveEnded(e) })
+		case osmo.StatusReport:
+			if osmo.OriginOf(e).OpKind == osmo.OpLiveView { // commands over the live view need its status
+				a.post(func() { a.liveStatusSeen(gen) })
+			}
 		}
 	}
 }
@@ -252,7 +300,17 @@ func (a *App) logState(st osmo.State) {
 func (a *App) refresh() { a.apply(a.gen, a.client.State(), true) }
 
 func (a *App) wifiEvent(gen int, joining bool, restoreErr string) {
-	if gen != a.gen || a.op == nil {
+	if gen != a.gen {
+		return
+	}
+	if a.op == nil {
+		if r := a.live; r != nil {
+			if joining {
+				r.wifiTouched = true
+			} else {
+				r.wifiErr = restoreErr
+			}
+		}
 		return
 	}
 	o := a.op.outcome
@@ -358,12 +416,27 @@ func (a *App) cancel() {
 
 // ---- Sync ----
 
-// syncNow syncs what is new; all takes every file (the first sync).
+// syncNow syncs what is new; all takes every file (the first sync). While
+// live view runs it asks first, and a yes has the sync end it.
 func (a *App) syncNow(all bool) {
+	if a.liveConflict() {
+		a.ask(conflictSync, func() {
+			if a.op != nil || !a.endLiveFor() {
+				return
+			}
+			a.syncWith(all, true)
+			a.tab.Set(TabSync)
+		})
+		return
+	}
+	a.syncWith(all, false)
+}
+
+func (a *App) syncWith(all, endLive bool) {
 	dest := a.destination()
 	a.retry = func() { a.syncNow(all) }
 	if a.start(osmo.OpSync, func(ctx context.Context, c *osmo.Client) (any, error) {
-		return c.Sync(ctx, osmo.SyncOptions{Dest: dest, All: all})
+		return c.Sync(ctx, osmo.SyncOptions{Dest: dest, All: all, EndLiveView: endLive})
 	}) {
 		a.syncEnd.Set(nil)
 	}
@@ -375,10 +448,21 @@ func (a *App) destination() string { return a.client.Settings().DestOrDefault() 
 
 // listFiles joins the camera's Wi-Fi (the session stays open while the Files
 // view is shown) and reads its file list.
-func (a *App) listFiles() {
+func (a *App) listFiles() { a.listWith(false) }
+
+// listWith lists; endLive ends a live view first (the user said yes), in the
+// list's own session, which the core does not hold open afterwards.
+func (a *App) listWith(endLive bool) {
 	dest := a.destination()
 	a.retry = a.listFiles
 	if a.start(osmo.OpList, func(ctx context.Context, c *osmo.Client) (any, error) {
+		if endLive {
+			files, err := c.List(ctx, osmo.ListOptions{EndLiveView: true})
+			if err != nil && len(files) == 0 {
+				return nil, err
+			}
+			return rows(files, dest), err
+		}
 		if !c.Connected() {
 			if err := c.Connect(ctx); err != nil {
 				return nil, err
@@ -543,12 +627,18 @@ func (a *App) closeControl() {
 }
 
 // command sends one control command; shooting is the shutter's action it
-// sends (0 for none).
-func (a *App) command(shooting osmo.ShutterAction, fn func(ctx context.Context, k *osmo.Control) error) {
-	k := a.ctl
-	if k == nil || a.ctlPending.Peek() {
+// sends (0 for none). The client sends it over the open control link, or
+// during live view over its Wi-Fi datalink, which the command also keeps from
+// going idle.
+func (a *App) command(shooting osmo.ShutterAction, fn func(ctx context.Context, c *osmo.Client) error) {
+	live := a.live != nil && a.live.v != nil && !a.live.stopping
+	if a.ctl == nil && !live || a.ctlPending.Peek() {
 		return
 	}
+	if live {
+		a.live.v.Touch()
+	}
+	k := a.client
 	a.ctlPending.Set(true)
 	a.ctlShooting.Set(shooting)
 	a.ctlProblem.Set(model.Problem{})
@@ -565,6 +655,9 @@ func (a *App) command(shooting osmo.ShutterAction, fn func(ctx context.Context, 
 			if s := a.state.Peek().Status; s != nil {
 				a.modeSel.Set(modeIndex(s.Mode)) // the picker follows the camera
 			}
+			if shooting == osmo.ShutterTakePhoto && err == nil {
+				a.photoAt.Set(time.Now()) // the camera saves it now: the preview pauses
+			}
 		})
 	}()
 }
@@ -577,7 +670,10 @@ func (a *App) shutter() {
 	if s := a.state.Peek().Status; s != nil {
 		act = s.ShutterAction()
 	}
-	a.command(act, func(ctx context.Context, k *osmo.Control) error {
+	if act == osmo.ShutterTakePhoto {
+		a.photoAt.Set(time.Now())
+	}
+	a.command(act, func(ctx context.Context, k *osmo.Client) error {
 		var err error
 		switch act {
 		case osmo.ShutterTakePhoto:
@@ -595,7 +691,8 @@ func (a *App) setMode(m osmo.CameraMode) {
 	if s := a.state.Peek().Status; s != nil && s.Mode == m {
 		return
 	}
-	a.command(0, func(ctx context.Context, k *osmo.Control) error {
+	a.modeAt.Set(time.Now())
+	a.command(0, func(ctx context.Context, k *osmo.Client) error {
 		_, err := k.SetMode(ctx, m)
 		return err
 	})
@@ -689,6 +786,7 @@ func (a *App) shown() {
 // command can use the camera).
 func (a *App) hidden() {
 	a.visible = false
+	a.stopLive(model.StopHidden)
 	a.release()
 	a.closeControl()
 }
@@ -696,6 +794,21 @@ func (a *App) hidden() {
 // tabChanged follows the selected tab: leaving Files releases its session, the
 // camera view opens the control link.
 func (a *App) tabChanged(from, to int) {
+	if from == TabCamera && to != TabCamera {
+		if to == TabFiles && a.liveConflict() {
+			// Files lists the camera: ask, and stay here meanwhile.
+			a.tab.Set(TabCamera)
+			a.ask(conflictFiles, func() {
+				if a.op != nil || !a.endLiveFor() {
+					return
+				}
+				a.tab.Set(TabFiles)
+				a.listWith(true)
+			})
+			return
+		}
+		a.stopLive(model.StopLeftTab)
+	}
 	if from == TabFiles && to != TabFiles {
 		a.release()
 	}
@@ -723,7 +836,7 @@ func (a *App) toast(msg string) {
 
 // holdsCamera: quitting must first cancel, restore Wi-Fi, close the link.
 func (a *App) holdsCamera() bool {
-	return a.op != nil || a.ctl != nil || a.ctlCancel != nil || a.client.Connected()
+	return a.op != nil || a.live != nil || a.ctl != nil || a.ctlCancel != nil || a.client.Connected()
 }
 
 // cleanup cancels what runs and lets go of the camera, then calls done on the
@@ -735,9 +848,17 @@ func (a *App) cleanup(done func()) {
 	if r != nil {
 		r.cancel()
 	}
+	lv := a.live
+	a.stopLive(model.StopQuit)
 	a.closeControl()
 	c := a.client
 	go func() {
+		if lv != nil { // its end restores Wi-Fi
+			select {
+			case <-lv.ended:
+			case <-time.After(90 * time.Second):
+			}
+		}
 		if r != nil {
 			select {
 			case <-r.done:

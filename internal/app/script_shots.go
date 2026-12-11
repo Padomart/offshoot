@@ -27,6 +27,9 @@ import (
 //	tab=2           select a tab
 //	sync, syncall, list, select=3, download, cancel, release, connect, retry
 //	shutter, mode=photo
+//	live, livestop  start or stop live view (until=liveon: a picture shows)
+//	liveend=idle    stage how a live view ended (any osmo.EndReason, or nodecoder)
+//	syncask         Sync now from the tray while live view runs (asks first)
 //	hide, show, tray (pop up the tray menu)
 //	shot=name       write the window's content to $OFFSHOOT_SHOTS/name.png
 //	exec=name       run $OFFSHOOT_EXEC name trayX trayY trayW trayH (a real capture)
@@ -133,6 +136,26 @@ func (a *App) script(spec string) {
 				}
 			case "shutter":
 				a.shutter()
+			case "live":
+				a.startLive()
+			case "livestop":
+				a.stopLive(model.StopButton)
+			case "liveend": // how a live view ended, as the panel says it
+				if arg == "nodecoder" {
+					a.liveOK = false
+					a.liveEnd.Set(nil)
+					break
+				}
+				e := &model.LiveEnd{Reason: osmo.EndReason(arg), WiFiTouched: true, IdleMinutes: a.prefs.LiveIdleMins()}
+				switch e.Reason {
+				case osmo.EndCameraLost:
+					e.Err = fmt.Errorf("no picture from the camera for 3s")
+				case osmo.EndWiFiLost:
+					e.Err = fmt.Errorf("the live-view datalink stopped")
+				}
+				a.liveEnd.Set(e)
+			case "syncask":
+				a.syncNow(false)
 			case "mode":
 				if m, err := osmo.ParseMode(arg); err == nil {
 					a.setMode(m)
@@ -222,6 +245,10 @@ func (a *App) reached(what string) bool {
 		return a.inUse.Peek() != ""
 	case "listed":
 		return a.listed.Peek() && !a.busy.Peek()
+	case "liveon":
+		return a.livePicture.Peek() && st.LiveView == osmo.LiveRunning
+	case "liveoff":
+		return a.live == nil && st.Op == nil || a.live == nil && st.Op.Kind == osmo.OpControl
 	}
 	return false
 }

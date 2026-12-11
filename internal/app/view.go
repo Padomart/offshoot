@@ -3,6 +3,7 @@ package app
 import (
 	"os"
 	"runtime"
+	"time"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
 	s "github.com/egoist/mygo/style"
@@ -45,6 +46,7 @@ func (a *App) view() {
 			Style(s.Grow(1), s.MinWidth(0), s.Height(s.Fill))
 	})
 	a.pairingSheet()
+	a.confirmDialog()
 }
 
 // useThemes gives a window the app's light and dark themes, which follow the
@@ -173,7 +175,9 @@ func (a *App) pageWith(title string, sub func() string, trailing func(), scroll 
 // notices: the amber Wi-Fi notice whenever this computer is (or may be) on the
 // camera's Wi-Fi, and the one saying another osmo-sync holds the camera.
 func (a *App) notices() {
-	wifi := ui.NewMemo(func() string { return model.WiFiNotice(a.state.Get(), a.cfg.IdleDisconnect) })
+	wifi := ui.NewMemo(func() string {
+		return model.WiFiNotice(a.state.Get(), a.cfg.IdleDisconnect, time.Duration(a.liveIdle.Get())*time.Minute)
+	})
 	ui.Show(func() bool { return wifi.Get() != "" }, func() {
 		notice(wifi.Get, func() {
 			// The Files view's session can be ended from anywhere it shows.

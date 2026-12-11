@@ -66,6 +66,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "offshoot: demo camera; files go to %s (deleted at exit)\n", d.Dest)
 		cfg.Demo = true
 		cfg.Options = osmo.Options{Transport: d.Transport, ConfigDir: d.ConfigDir}
+		cfg.FrameFilter = new(demo.Frames).Frame // pictures for the simulated camera's live view
 		cfg.PrefsDir = d.PrefsDir
 		logDir = d.PrefsDir // deleted at exit, unless OFFSHOOT_LOG_DIR says otherwise
 	} else {
