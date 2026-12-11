@@ -38,15 +38,19 @@ The builds are not signed or notarized yet, so the system warns about them.
 - macOS: on first use, macOS asks to let Offshoot use Bluetooth. Allow it. If you dismissed the question, turn it on in System Settings → Privacy & Security → Bluetooth. Location is not needed.
 - Linux: the core uses BlueZ over D-Bus and `nmcli`. The logged-in desktop user normally has access to both.
 
-## Features (G1)
+## Features
 
-- **Main window** driven by the core's client state: camera, battery (with its age when the reading is not live), Bluetooth link and Wi-Fi state, the current operation, and the last sync.
-- **Sync**: progress, speed and cancel, and a clear end state: either "Wi-Fi restored" or the error with a hint on what to do.
-- **Files**: list what is on the camera and download a multi-selection. The camera's Wi-Fi is held while the view is open and released when you leave it.
-- **Camera control**: live/not-live state, REC timer, battery, the shutter, and six modes. A disabled button says why it is disabled.
-- **Approval**: when the camera asks you to accept this computer, the app shows the code (when there is one) and a countdown.
-- **Tray / menu bar** with a status line, Sync now, Open window and Quit. On macOS there is a menu-bar-only mode (no Dock icon).
-- **Settings**: destination folder, camera choice, menu-bar-only mode, start at login.
+The look follows the design in [docs/design](docs/design/) (DESIGN.md and the HTML mockups): a sidebar with Sync, Files, Camera and Settings, and the camera's card (battery, free space, link) at its foot.
+
+- **Sync**: one large Sync now, where files go (a friendly path with Show in Finder), and while syncing the files done of the total, the bytes, speed, time left and the current file. The end says either "Wi-Fi restored" or the error with a hint on what to do.
+- **Files**: the camera's files as cards (kind, duration, size, date, On Mac ✓), search, All / Videos / Photos, the storage when the camera has both, and a selection bar with Download to Mac. The camera's Wi-Fi is held while the view is open and released when you leave it.
+- **Camera**: control over Bluetooth: the shutter (Record, the REC timer from the camera, Take photo), six modes, battery, space left, mode and video format. Live view is not in this version: its frame shows that it is off.
+- **Recording rules**: the shutter says Starting… until the camera confirms; modes, Sync and downloads are disabled while it records; a red dot by Camera in the sidebar, a red tray icon and the time in the tray show it anywhere.
+- **Pairing sheet**: when the camera asks you to accept this computer, a sheet shows the code and a countdown, with Cancel; if the camera declines or does not answer, the sheet says so with Try again.
+- **Amber notice** whenever this computer is on the camera's Wi-Fi.
+- **Disabled controls say why**, and unknown values show "—".
+- **Tray / menu bar**: on macOS and Windows a panel in the app's style (status, the recording's time, a sync's progress, Sync now, Open Offshoot, Quit); on Linux a native menu with the same lines. On macOS there is a menu-bar-only mode (no Dock icon).
+- **Settings**: camera choice, destination folder, menu-bar-only mode, start at login, and About.
 - **Light and dark** follow the system.
 - **"In use by another osmo-sync"** is shown as a notice when the osmo-sync CLI or TUI holds the camera.
 
@@ -123,7 +127,7 @@ More in [docs/screenshots](docs/screenshots/).
 
 ![Sync in progress](docs/screenshots/sync-progress-light.png)
 
-![Camera control while recording](docs/screenshots/control-recording-dark.png)
+![Camera while recording](docs/screenshots/camera-recording-dark.png)
 
 ## Translations
 

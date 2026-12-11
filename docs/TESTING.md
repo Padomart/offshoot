@@ -2,7 +2,7 @@
 
 What the automated tests can't cover: real hardware, installers, and each
 system's tray, login items and permissions. Each list takes about 20 minutes.
-Report a failure with the step, what you saw, and the app's version (About).
+Report a failure with the step, what you saw, and the app's version (Settings → About).
 
 ## Testing the approval code with a fresh identity
 
@@ -25,13 +25,19 @@ $env:OSMO_SYNC_CONFIG_DIR = New-Item -ItemType Directory -Path "$env:TEMP\offsho
 Quit any running Offshoot first, because a second launch only opens the first
 one's window. Then:
 
-1. Open the Camera tab. Offshoot pairs as a new remote, and a code and a
-   countdown appear. Check that the camera shows the same code.
-2. Accept on the camera: the code goes away and control becomes live.
+1. Open the Camera tab. Offshoot pairs as a new remote, and the pairing sheet
+   appears: "Confirm on your camera", a code and a countdown bar. Check that
+   the camera shows the same code.
+2. Accept on the camera: the sheet closes by itself and control becomes live
+   ("Bluetooth · ready").
 3. Run it again with a new empty directory, and this time reject on the camera:
-   "The camera declined this computer" with a hint and a Connect button.
-4. Run it once more and let the countdown run out: "Time is up; still
-   waiting…", then the core's timeout error.
+   the sheet says "The camera declined", with Close and Try again.
+4. Run it once more and let the countdown run out: the sheet says "The camera
+   didn't answer", with Try again. (Which error the core gives here was never
+   seen on hardware; if the Camera view shows an error instead of the sheet,
+   note its text.)
+5. Once more, and press Cancel on the sheet while the camera asks: the sheet
+   closes, nothing connects, and Connect is offered again.
 
 Nothing needs restoring: your real `config.json` was never used. Quit, and run
 Offshoot normally. The camera now remembers up to three extra remotes. How many
@@ -64,7 +70,7 @@ mv ~/osmo-sync-config.backup.json ~/Library/Application\ Support/osmo-sync/confi
    no Dock icon. Turn it off: the Dock icon comes back.
 6. Close the window. The app stays in the menu bar, and Activity Monitor's
    "Memory" for Offshoot falls to about 30 MB within seconds. Tray → Open
-   window: it reopens where it was, on the same tab, showing the current state.
+   Offshoot: it reopens where it was, on the same tab, showing the current state.
 7. Launch Offshoot again from Applications while it runs: the window of the
    running one comes up, and no second icon appears in the menu bar.
 8. A rebuilt app (a new version) may ask for Bluetooth again. Ad-hoc
@@ -89,7 +95,7 @@ pinned:
    comes back. Also cancel mid-sync, and quit mid-sync from the tray.
 6. Files: list, download a few. Leaving the tab restores Wi-Fi.
 7. Close the window: Offshoot stays in the tray (the ^ overflow if hidden).
-   Tray → Open window brings it back. Tray → Quit ends it, and Task Manager
+   Tray → Open Offshoot brings it back. Tray → Quit ends it, and Task Manager
    shows no Offshoot left.
 8. Start Offshoot again from the Start menu while it runs: the running one's
    window comes up.
@@ -112,7 +118,8 @@ pinned:
 2. BlueZ runs (`systemctl status bluetooth`) and NetworkManager manages
    Wi-Fi (`nmcli dev`).
 3. The tray icon shows (GNOME needs the AppIndicator extension, which Ubuntu
-   ships). Its menu has the status line, Sync now, Open window and Quit.
+   ships). Its menu has the status line, Sync now, Open Offshoot and Quit (and the
+   recording's time while the camera records).
 4. Run steps 4–8 and 10 of the Windows list: camera control, sync with
    cancel and quit, Files, close to tray and reopen, a second launch, and the
    CLI while the window shows.
