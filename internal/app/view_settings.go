@@ -253,7 +253,7 @@ func (a *App) settingsPane() {
 					ui.Text(L.SetLive()).Style(tyH2)
 					ui.Row().Style(rowS, s.Justify(s.SpaceBetween), s.Gap(12)).Children(func() {
 						ui.Text(L.SetLiveIdle()).Style(tyBody, s.Grow(1), s.MinWidth(0))
-						ui.Select(a.liveIdleSel, liveIdleOptions).Label(L.SetLiveIdle()).Style(selectS, s.Width(160), s.Height(36)).
+						ui.Select(a.liveIdleSel, liveIdleOptions).Label(L.SetLiveIdle()).Style(selectS, s.Width(128), s.Height(36)).
 							Disabled(func() bool { return !a.liveOK }).OnChange(a.chooseLiveIdle)
 					})
 					ui.Text(func() string {

@@ -126,8 +126,9 @@ func cameraCard(c func() model.CameraCard) {
 				Label(L.Battery())
 			ui.Text(func() string { return c().BatteryText }).Style(s.FontSize(12), tyStrong, fTabular, noWrap)
 		})
-		ui.Row().Style(s.Gap(8), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
-			ui.Text(func() string { return c().Free }).Style(s.Grow(1), oneLine)
+		// The link goes under the free space when both don't fit ("Bluetooth paused").
+		ui.Row().Style(s.Wrap(true), s.Justify(s.SpaceBetween), s.GapX(8), s.GapY(2), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
+			ui.Text(func() string { return c().Free }).Style(noWrap)
 			ui.Text(func() string { return c().Link }).Style(noWrap)
 		})
 		ui.Show(func() bool { return c().Recording }, func() {
