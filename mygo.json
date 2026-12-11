@@ -11,6 +11,7 @@
     "minimumSystemVersion": "13.0",
     "infoPlist": {
       "NSBluetoothAlwaysUsageDescription": "Offshoot connects to your camera over Bluetooth to wake it, pair with it and control it.",
+      "NSLocalNetworkUsageDescription": "Offshoot talks to your camera over the camera's Wi-Fi to list and download your footage.",
       "LSApplicationCategoryType": "public.app-category.photography"
     }
   },

@@ -65,6 +65,7 @@ Numbers that change (progress, timers): tabular figures.
 - Live view never starts by itself: explicit "Start live view", auto-off after the idle timeout (default 2 min), hard cap 30 min.
 - Destination shown as a friendly path ("Videos › Osmo") with a reveal button named per system ("Show in Finder" on macOS, "Show in Explorer" on Windows, "Open folder" on Linux), never a raw temp path.
 - Unknown values (battery before the first status) show "—", not an empty bar with "unknown".
+- File cards: the meta line is one line on every card width: "147 MiB · Dec 10 · 15:28" (sizes of 100 and more without a decimal, as Finder writes them; the time in the system's 12- or 24-hour setting: "3:28 PM"). "Downloaded ✓" is its own line under it. Every card in a row is the same height. The grid's left and right edges line up with the toolbar above it, and its last visible row fades into the selection bar below. The filter finds a file by the time in either hour format.
 
 ## Wording across systems
 The app runs on macOS, Windows and Linux: the UI says "this computer", not "your Mac", and names system things per system (Finder / Explorer / folder). macOS-only wording stays where the feature is macOS-only (Menu bar only, the Dock). The mockups were drawn on a Mac and still say "On Mac ✓", "Download to Mac" and "Show in Finder": the shipped strings are "Downloaded ✓", "Download" and the per-system reveal button.

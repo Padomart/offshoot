@@ -30,6 +30,17 @@ jobs:
         run: go vet -tags shots ./...
       - run: go build ./...
       - run: go test ./...
+      # From the machine the app is made on: Linux and Windows without cgo.
+      # A step here, not a job of its own: macOS runners are scarce, and a
+      # second macOS job per run often got none and was cancelled.
+      - name: Cross-compile Linux and Windows
+        if: matrix.os == 'macos-latest'
+        shell: bash
+        run: |
+          for target in linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
+            echo "== $target"
+            GOOS="${target%/*}" GOARCH="${target#*/}" CGO_ENABLED=0 go build -o /dev/null .
+          done
       - name: Check formatting
         if: matrix.os == 'ubuntu-latest'
         shell: bash
@@ -39,20 +50,3 @@ jobs:
       - name: Check generated catalog is up to date
         if: matrix.os == 'ubuntu-latest'
         run: go tool mygo i18n check -generated .
-
-  cross:
-    name: cross-compile from macOS
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
-      - name: Build Linux and Windows without cgo
-        shell: bash
-        run: |
-          for target in linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
-            echo "== $target"
-            GOOS="${target%/*}" GOARCH="${target#*/}" CGO_ENABLED=0 go build -o /dev/null .
-          done

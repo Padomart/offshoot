@@ -62,6 +62,12 @@ mv ~/osmo-sync-config.backup.json ~/Library/Application\ Support/osmo-sync/confi
    Open Anyway.
 2. On first use of the camera, macOS asks for Bluetooth. Allow it. Offshoot
    appears in Privacy & Security → Bluetooth.
+   On the first list or sync, macOS asks to let Offshoot find devices on the
+   local network (the question names the camera's Wi-Fi use). Allow it:
+   Offshoot appears in Privacy & Security → Local Network. Then turn it off
+   there and list again: Files says the camera couldn't be reached and
+   points to that setting. Turn it back on, quit and reopen Offshoot, and
+   list: it works.
 3. The Dock, the menu bar and Finder show the seedling-lens icon.
 4. Settings → Start at login, on. Log out and back in: Offshoot is in the menu
    bar, with no window. System Settings → General → Login Items lists it. Turn

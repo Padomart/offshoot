@@ -3382,3 +3382,51 @@ func TrayRecTime(time_ string) string {
 func (msgs Messages) TrayRecTime(time_ string) string {
 	return Catalog.Format(msgs.locale, "trayRecTime", map[string]any{"time": time_})
 }
+
+// FileCardMeta says "{size} · {when}"
+// in the language the app shows.
+func FileCardMeta(size string, when string) string {
+	return i18n.Say(func(l string) string { return In(l).FileCardMeta(size, when) })
+}
+
+// FileCardMeta says "{size} · {when}"
+// in the language of msgs.
+func (msgs Messages) FileCardMeta(size string, when string) string {
+	return Catalog.Format(msgs.locale, "fileCardMeta", map[string]any{"size": size, "when": when})
+}
+
+// FileWhen says "{date} · {time}"
+// in the language the app shows.
+func FileWhen(date string, time_ string) string {
+	return i18n.Say(func(l string) string { return In(l).FileWhen(date, time_) })
+}
+
+// FileWhen says "{date} · {time}"
+// in the language of msgs.
+func (msgs Messages) FileWhen(date string, time_ string) string {
+	return Catalog.Format(msgs.locale, "fileWhen", map[string]any{"date": date, "time": time_})
+}
+
+// ErrDatalink says "Couldn't reach the camera over its Wi-Fi"
+// in the language the app shows.
+func ErrDatalink() string {
+	return i18n.Say(func(l string) string { return In(l).ErrDatalink() })
+}
+
+// ErrDatalink says "Couldn't reach the camera over its Wi-Fi"
+// in the language of msgs.
+func (msgs Messages) ErrDatalink() string {
+	return Catalog.Format(msgs.locale, "errDatalink", nil)
+}
+
+// HintLocalNetworkMac says "Check that Offshoot is on in System Settings → Privacy & Security → Local Network, then quit and reopen Offshoot.…"
+// in the language the app shows.
+func HintLocalNetworkMac() string {
+	return i18n.Say(func(l string) string { return In(l).HintLocalNetworkMac() })
+}
+
+// HintLocalNetworkMac says "Check that Offshoot is on in System Settings → Privacy & Security → Local Network, then quit and reopen Offshoot.…"
+// in the language of msgs.
+func (msgs Messages) HintLocalNetworkMac() string {
+	return Catalog.Format(msgs.locale, "hintLocalNetworkMac", nil)
+}

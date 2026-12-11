@@ -12,12 +12,20 @@ import (
 	L "github.com/Padomart/offshoot/locales"
 )
 
+// The fade at the foot of the grid, above the selection bar: bands of the
+// window's colour, ever more opaque (MyGo draws no gradients).
+const fadeBands, fadeBand = 8, 3
+
 var (
+	// A card covers its whole cell, the padding GridView gives each cell
+	// included: so the grid's edges line up with the toolbar's, the grid's
+	// Gap is the space between cards, and every card of a row is as tall.
+	// The chosen ring is inset, as the cell clips what goes past it.
 	fileCardS = s.Of(s.Direction(s.Vertical), s.Align(s.Stretch), s.Justify(s.Start), s.Gap(0), s.Padding(0),
-		s.Width(s.Fill), s.Height(s.Fill), s.Radius(12), s.BorderWidth(1), s.BorderColor(tBorder), s.Background(tBgSurface),
+		s.Position(s.Absolute), s.Top(0), s.Right(0), s.Bottom(0), s.Left(0), s.Radius(12), s.BorderWidth(1), s.BorderColor(tBorder), s.Background(tBgSurface),
 		s.Overflow(s.Clip), s.Cursor(s.CursorPointer),
 		s.Hover(s.BorderColor(tBorderCtl)),
-		s.Checked(s.BorderColor(tAccent), s.Shadow(s.BoxShadow{Spread: 1, Color: tAccent})))
+		s.Checked(s.BorderColor(tAccent), s.Shadow(s.BoxShadow{Spread: 1, Color: tAccent, Inset: true})))
 	thumbS = s.Of(s.Width(s.Fill), s.Height(112), s.NoShrink(true))
 	checkS = s.Of(s.Position(s.Absolute), s.Top(8), s.Left(8), s.Width(20), s.Height(20), s.Radius(6), s.BorderWidth(2),
 		s.BorderColor(s.RGBA(255, 255, 255, 0.95)), s.Background(s.RGBA(255, 255, 255, 0.55)), s.Align(s.Center), s.Justify(s.Center))
@@ -79,9 +87,16 @@ func (a *App) filesPane() {
 		ui.Show(func() bool { return end.Get().Shown && !active() }, func() { endCard(end.Get, nil) })
 		ui.Show(a.listed, func() {
 			ui.Show(func() bool { return len(shown.Get()) > 0 }, func() {
-				ui.GridView(shown.Get, func(r fileRow) string { return r.Path }, a.fileCell).
-					CellSize(184, 192).ItemLabel(func(r fileRow) string { return r.Name }).Label(L.TabFiles()).
-					Style(s.Grow(1), s.MinHeight(0), s.Gap(16))
+				ui.Box().Style(s.Grow(1), s.MinHeight(0), s.Width(s.Fill)).Children(func() {
+					// No padding at the sides: the cards line up with the
+					// toolbar, and the overlay scroll bar goes over their
+					// edge. At the foot, room to scroll the last row clear
+					// of the fade.
+					ui.GridView(shown.Get, func(r fileRow) string { return r.Path }, a.fileCell).
+						CellSize(184, 190).ItemLabel(func(r fileRow) string { return r.Name }).Label(L.TabFiles()).
+						Style(s.Width(s.Fill), s.Height(s.Fill), s.Padding(0, 0, fadeBands*fadeBand, 0), s.Gap(16))
+					gridFade()
+				})
 			}, func() {
 				ui.Column().Style(s.Grow(1), s.Align(s.Center), s.Padding(40)).Children(func() {
 					ui.Text(func() string {
@@ -204,6 +219,7 @@ func (a *App) selectionBar(can func() model.Button) {
 // the name, size, date and whether it is on this computer.
 func (a *App) fileCell(r fileRow, _ ui.ListRow) {
 	on := func() bool { return a.sel.Has(r.Path) }
+	region := ui.Current().Region() // the system's formats: 12- or 24-hour time
 	icon := icPhoto
 	if r.Kind == osmo.KindVideo {
 		icon = icVideo
@@ -221,16 +237,26 @@ func (a *App) fileCell(r fileRow, _ ui.ListRow) {
 		})
 		ui.Column().Style(s.Gap(3), s.Padding(10, 12, 12, 12)).Children(func() {
 			ui.Text(r.Name).Style(s.FontSize(13), tyStrong, oneLine)
-			// Downloaded ✓ goes under the size and date where both don't fit
-			// on one line (a 12-hour clock's date is longer): nothing is cut.
-			ui.Row().Style(s.Gap(4), s.Wrap(true), s.Justify(s.SpaceBetween), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
-				ui.Text(model.FileMeta(r.File)).Style(s.MinWidth(0), fTabular)
-				if r.Done {
-					ui.Text(L.DownloadedMark()).Style(s.FontWeight(s.Semibold), noWrap).Label(L.Downloaded())
-				}
-			})
+			// One line, short enough for the narrowest card: "147 MiB ·
+			// Dec 10 · 15:28", the hours as the system's settings say.
+			ui.Text(func() string { return model.FileCardMeta(r.File, region.Get().HourCycle) }).
+				Style(s.FontSize(12), s.TextColor(tTextMuted), oneLine)
+			if r.Done {
+				ui.Text(L.DownloadedMark()).Style(s.FontSize(12), s.FontWeight(s.Semibold), s.TextColor(tTextMuted), noWrap).Label(L.Downloaded())
+			}
 		})
 	})
+}
+
+// gridFade fades the grid's last visible row into the selection bar below it.
+func gridFade() {
+	ui.Column().Style(s.Position(s.Absolute), s.Left(0), s.Right(0), s.Bottom(0), s.Gap(0)).PassThrough(true).Children(func() {
+		for i := 1; i <= fadeBands; i++ {
+			a := float32(i) / fadeBands
+			a = a * a // eases in, as a gradient seen on screen
+			ui.Box().Style(s.Height(fadeBand), s.Width(s.Fill), s.Background(s.LightDark(s.RGBA(0xF7, 0xF7, 0xF5, a), s.RGBA(0x18, 0x19, 0x1B, a))))
+		}
+	}).Role(ui.RoleNone)
 }
 
 // sortRows puts the newest first, a series in its order.

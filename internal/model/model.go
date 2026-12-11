@@ -8,6 +8,7 @@ package model
 
 import (
 	"errors"
+	"runtime"
 	"strings"
 	"time"
 	"unicode"
@@ -331,6 +332,9 @@ func has(kinds []osmo.OpKind, k osmo.OpKind) bool {
 	return false
 }
 
+// goos is the system the app runs on; tests change it.
+var goos = runtime.GOOS
+
 // Problem is an error as the user sees it.
 type Problem struct {
 	Title  string
@@ -373,6 +377,13 @@ func Describe(err error) Problem {
 		p.Title = L.ErrCameraAsleep()
 	case "wifi_join_failed":
 		p.Title = L.ErrWifiJoin()
+	case "datalink_unavailable":
+		p.Title = L.ErrDatalink()
+		if goos == "darwin" {
+			// A refused Local Network permission fails the same way, at
+			// once; macOS says so nowhere else.
+			p.Hint = L.HintLocalNetworkMac()
+		}
 	case "wifi_restore_failed":
 		p.Title = L.ErrWifiRestore()
 	case "no_sync_history":

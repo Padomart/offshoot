@@ -36,6 +36,7 @@ The builds are not signed or notarized yet, so the system warns about them.
 ### Permissions
 
 - macOS: on first use, macOS asks to let Offshoot use Bluetooth. Allow it. If you dismissed the question, turn it on in System Settings → Privacy & Security → Bluetooth. Location is not needed.
+- macOS: the first time Offshoot reaches the camera over its Wi-Fi (listing files or a sync), macOS asks to let it find devices on your local network. Allow it, or nothing can be listed or downloaded ("no handshake on udp/9004"). If you dismissed the question, turn Offshoot on in System Settings → Privacy & Security → Local Network, then quit and reopen Offshoot.
 - Linux: the core uses BlueZ over D-Bus and `nmcli`. The logged-in desktop user normally has access to both.
 
 ## Features

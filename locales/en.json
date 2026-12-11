@@ -708,5 +708,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fileCardMeta": "{size} · {when}",
+  "@fileCardMeta": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "fileWhen": "{date} · {time}",
+  "@fileWhen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errDatalink": "Couldn't reach the camera over its Wi-Fi",
+  "hintLocalNetworkMac": "Check that Offshoot is on in System Settings → Privacy & Security → Local Network, then quit and reopen Offshoot. If it is, switch the camera off and on, then try again."
 }

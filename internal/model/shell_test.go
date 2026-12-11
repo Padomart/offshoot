@@ -138,3 +138,32 @@ func TestTrayRecording(t *testing.T) {
 		t.Errorf("not recording: %+v", tr)
 	}
 }
+
+func TestFileCardMeta(t *testing.T) {
+	f := osmo.File{Size: 154_250_000, Taken: time.Date(2026, 12, 10, 15, 28, 0, 0, time.UTC)}
+	if got := FileCardMeta(f, 24); got != "147 MiB · Dec 10 · 15:28" {
+		t.Errorf("24-hour: %q", got)
+	}
+	if got := FileCardMeta(f, 12); got != "147 MiB · Dec 10 · 3:28 PM" {
+		t.Errorf("12-hour: %q", got)
+	}
+	small := osmo.File{Size: 2_900_000, SizeHint: 0, Taken: f.Taken}
+	if got := FileCardMeta(small, 24); got != "2.8 MiB · Dec 10 · 15:28" {
+		t.Errorf("small: %q", got)
+	}
+	if got := compactSize("~4.2 GiB"); got != "~4.2 GiB" {
+		t.Errorf("approx small: %q", got)
+	}
+	if got := compactSize("~153.9 MiB"); got != "~154 MiB" {
+		t.Errorf("approx big: %q", got)
+	}
+}
+
+func TestFilterFindsEitherClock(t *testing.T) {
+	f := osmo.File{Name: "DJI_1.MP4", Taken: time.Date(2026, 12, 10, 15, 28, 0, 0, time.UTC)}
+	for _, q := range []string{"15:28", "3:28 pm", "dec 10"} {
+		if !FileMatches(f, ShowAll, StorageAll, q) {
+			t.Errorf("%q not found", q)
+		}
+	}
+}

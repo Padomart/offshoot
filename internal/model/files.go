@@ -2,10 +2,12 @@ package model
 
 import (
 	"hash/fnv"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
+	"github.com/egoist/mygo/i18n"
 
 	L "github.com/Padomart/offshoot/locales"
 )
@@ -51,7 +53,14 @@ func FileMatches(f osmo.File, kind, storage int, query string) bool {
 	if q == "" {
 		return true
 	}
-	return strings.Contains(strings.ToLower(f.Name), q) || strings.Contains(strings.ToLower(FileDate(f)), q)
+	// The date as the cards write it, in either hour cycle: "15:28" and
+	// "3:28 pm" both find a file taken then, as does "Dec 10".
+	for _, s := range []string{f.Name, FileDate(f), FileWhen(f, 24), FileWhen(f, 12)} {
+		if strings.Contains(strings.ToLower(s), q) {
+			return true
+		}
+	}
+	return false
 }
 
 // BothStorages reports whether the files are on the SD card and in the
@@ -73,6 +82,48 @@ func FileDate(f osmo.File) string {
 	return L.TakenShort(f.Taken)
 }
 
+// FileCardMeta is the line under the name on a file's card, kept short enough
+// for one line of the narrowest card: "147 MiB · Dec 10 · 15:28", or
+// "147 MiB · Dec 10 · 3:28 PM" where the system says 12-hour time.
+// hourCycle is the system's, 12 or 24 (0 keeps the language's).
+func FileCardMeta(f osmo.File, hourCycle int) string {
+	return L.FileCardMeta(compactSize(FileSize(f)), FileWhen(f, hourCycle))
+}
+
+// FileWhen is when a file was taken, as a card says it: the day and month,
+// then the time in the hour cycle given (12 or 24; 0 for the language's).
+func FileWhen(f osmo.File, hourCycle int) string {
+	if f.Taken.IsZero() {
+		return L.DateUnknown()
+	}
+	return i18n.Say(func(lang string) string {
+		return L.In(lang).FileWhen(dateFormat(lang, "MMMd", 0).Format(f.Taken), dateFormat(lang, "jm", hourCycle).Format(f.Taken))
+	})
+}
+
+func dateFormat(lang, skeleton string, hourCycle int) *i18n.DateFormatter {
+	return i18n.NewDateFormatter(lang, i18n.DateOptions{Skeleton: skeleton, HourCycle: hourCycle}) // cached by MyGo
+}
+
+// compactSize drops the decimal of a size of 100 or more: "147 MiB" for
+// "147.1 MiB", as Finder writes sizes. Others stay as they are.
+func compactSize(size string) string {
+	num, unit, ok := strings.Cut(size, " ")
+	if !ok {
+		return size
+	}
+	approx := strings.HasPrefix(num, "~")
+	v, err := strconv.ParseFloat(strings.TrimPrefix(num, "~"), 64)
+	if err != nil || v < 100 {
+		return size
+	}
+	out := strconv.Itoa(int(v+0.5)) + " " + unit
+	if approx {
+		out = "~" + out
+	}
+	return out
+}
+
 // FileSize is a file's size, "~1.2 GiB" when only a hint is known, Dash when
 // none is.
 func FileSize(f osmo.File) string {
@@ -84,9 +135,6 @@ func FileSize(f osmo.File) string {
 	}
 	return Dash
 }
-
-// FileMeta is the line under a file's name: "153.9 MiB · Dec 8, 16:44".
-func FileMeta(f osmo.File) string { return FileSize(f) + " · " + FileDate(f) }
 
 // FileBadge is the label on a file's thumbnail: a video's length ("0:42"), or
 // the file's type ("JPG").

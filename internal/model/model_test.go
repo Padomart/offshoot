@@ -226,3 +226,17 @@ func TestCanSync(t *testing.T) {
 		t.Errorf("a held session: %+v", b)
 	}
 }
+
+func TestDescribeDatalinkLocalNetwork(t *testing.T) {
+	err := fmt.Errorf("datalink: no handshake on udp/9004: %w", osmo.ErrDatalink)
+	defer func(g string) { goos = g }(goos)
+	goos = "darwin"
+	p := Describe(err)
+	if p.Kind != "datalink_unavailable" || !strings.Contains(p.Hint, "Local Network") || p.Title == "" {
+		t.Errorf("macOS: %+v", p)
+	}
+	goos = "linux"
+	if p := Describe(err); strings.Contains(p.Hint, "Local Network") {
+		t.Errorf("Linux hint: %q", p.Hint)
+	}
+}

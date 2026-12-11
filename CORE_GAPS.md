@@ -19,6 +19,7 @@ be removed once the core has the fix.
 | P8 | [#11 Keep a list of recent syncs per camera (`Client.Syncs`)](https://github.com/Padomart/osmo-sync/issues/11) | No Recent syncs list; only "Last sync" from `History(id).LastSync` |
 | P9 | [#12 Forget a camera (`Client.Forget`)](https://github.com/Padomart/osmo-sync/issues/12) | No Forget this camera in Settings |
 | P10 | [#13 Thumbnails of the camera's files](https://github.com/Padomart/osmo-sync/issues/13) | A tinted placeholder with the kind's icon and the duration or extension |
+| P11 | [#14 Say when the datalink could not send at all](https://github.com/Padomart/osmo-sync/issues/14) | On macOS every "datalink unavailable" error points to the Local Network permission; the bundle asks for it (`NSLocalNetworkUsageDescription`) |
 
 Not core gaps, though the design has them:
 

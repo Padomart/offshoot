@@ -145,6 +145,11 @@ func (a *App) script(spec string) {
 				a.pairFail.Set(f)
 				a.pairRetry = func() { a.syncNow(false) }
 				a.sheetOpen.Set(true)
+			case "size": // size=WxH resizes the window, as the user would
+				var w, h int
+				if _, err := fmt.Sscanf(arg, "%dx%d", &w, &h); err == nil && a.win != nil {
+					a.win.SetSize(w, h)
+				}
 			case "hide":
 				a.closeWindow()
 			case "show":
