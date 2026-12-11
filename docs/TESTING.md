@@ -68,9 +68,16 @@ mv ~/osmo-sync-config.backup.json ~/Library/Application\ Support/osmo-sync/confi
    it off and log in again: it doesn't start.
 5. Settings → Menu bar only, on: the Dock icon goes. Quit and reopen: still
    no Dock icon. Turn it off: the Dock icon comes back.
-6. Close the window. The app stays in the menu bar, and Activity Monitor's
-   "Memory" for Offshoot falls to about 30 MB within seconds. Tray → Open
-   Offshoot: it reopens where it was, on the same tab, showing the current state.
+6. Close the window. The app stays in the menu bar. Activity Monitor's
+   "Memory" for Offshoot (the process's physical footprint) should settle at
+   about 45–50 MB within seconds; with the window open and idle it is about
+   45–60 MB. Measured on 0.1.0 (Apple silicon, macOS 26, demo camera, idle on
+   the Sync tab) with `footprint <pid>` every 5 s: 44–62 MB open (it varies
+   between runs), 45–48 MB after the window closed. Before the redesign the
+   same measurement gave 43–45 MB open and 41–42 MB closed. Report anything
+   well above 60 MB that stays there.
+   Tray → Open Offshoot: it reopens where it was, on the same tab, showing the
+   current state.
 7. Launch Offshoot again from Applications while it runs: the window of the
    running one comes up, and no second icon appears in the menu bar.
 8. A rebuilt app (a new version) may ask for Bluetooth again. Ad-hoc

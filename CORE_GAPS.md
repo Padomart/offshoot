@@ -14,21 +14,15 @@ be removed once the core has the fix.
 | P4 | [#6 Share the default camera with the CLI](https://github.com/Padomart/osmo-sync/issues/6) | Camera choice in Offshoot's `settings.json`; the client is recreated on change |
 | P5 | [#7 osmotest: demo camera config, approval refusal/timeout, `RecordTime`](https://github.com/Padomart/osmo-sync/issues/7) | `internal/demo` rebuilds the demo camera; refusal shown without a code; timeout only unit-tested |
 | Discussion | [#8 An open control link holds the camera lock and blocks the CLI](https://github.com/Padomart/osmo-sync/issues/8) | Control opens with the Camera tab and closes when the window is hidden; Files releases its session on leave |
+| P6 | [#9 Export the new-since-last-sync rule (`NewSince`)](https://github.com/Padomart/osmo-sync/issues/9) | No New badge or New only filter in Files; the Sync hero says "Sync new clips" without a count |
+| P7 | [#10 The files a sync will download, in order (`PullPlanned.Files`)](https://github.com/Padomart/osmo-sync/issues/10) | The Sync view shows the current file and "+ N more" |
+| P8 | [#11 Keep a list of recent syncs per camera (`Client.Syncs`)](https://github.com/Padomart/osmo-sync/issues/11) | No Recent syncs list; only "Last sync" from `History(id).LastSync` |
+| P9 | [#12 Forget a camera (`Client.Forget`)](https://github.com/Padomart/osmo-sync/issues/12) | No Forget this camera in Settings |
+| P10 | [#13 Thumbnails of the camera's files](https://github.com/Padomart/osmo-sync/issues/13) | A tinted placeholder with the kind's icon and the duration or extension |
 
-### Found in the redesign, not filed yet
+Not core gaps, though the design has them:
 
-The new design (docs/design/) has parts the core cannot feed. Offshoot leaves
-them out or shows a neutral placeholder, never made-up data. They still need
-issues in osmo-sync.
-
-| Need | What the design shows | In Offshoot now |
-| --- | --- | --- |
-| Thumbnails (the camera's `.LRF`/JPEG previews, or a frame) per file | A picture on each Files card | A tinted panel with the kind's icon and the duration or extension |
-| "New since the last sync" per file, exported (`newSince` is internal) | The "New" badge and the **New only** filter in Files; "13 new clips" on the Sync hero before syncing | No New badge or filter; the hero says "Sync new clips" and the last sync, without a count |
-| The sync history as a list (time, files, bytes, result) | **Recent syncs** under the Sync hero | Left out; only the last sync's time (from `Client.History`) |
-| The queue of a sync (the files still to come) | The next file names under the current one | The current file and "+ N more" |
-| Forget a camera (drop its pairing from `config.json`) | **Forget this camera** in Settings | Left out |
-| Pair another camera from the app (start a scan and pairing without a sync) | **Pair another camera** in Settings | Left out; pairing happens on the first sync or control |
-| Live view (the stream over the camera's Wi-Fi, which needs a protocol capture first) | The Camera view's 16:9 frame with the picture, Stop, and a Settings card for its idle timeout | The frame shows "Live view is off", Start live view is disabled with "Live view is coming in a later version" |
+- **Pair another camera** from Settings is app work: `Client.Scan` and `Client.Pair` exist, and Offshoot already recreates the client when the chosen camera changes (P4). Left out for now.
+- **Live view** is tracked in the core's own research (it needs a protocol capture first). The Camera view shows its frame switched off.
 
 Add new gaps as issues with the `core-gap` label, then list them here.
