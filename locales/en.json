@@ -5,26 +5,16 @@
   "tabFiles": "Files",
   "tabCamera": "Camera",
   "tabSettings": "Settings",
-  "tabAbout": "About",
   "demoNote": "Demo mode: a simulated camera. No Bluetooth, your Wi-Fi is not touched, files go to a temporary folder.",
   "noCamera": "No camera paired yet",
   "unnamedCamera": "Camera",
   "battery": "Battery",
-  "batteryUnknown": "Battery unknown",
   "batteryUnknownValue": "unknown",
   "@batteryUnknownValue": {
     "description": "Battery level not known; shown next to the \"Battery\" label."
   },
   "batteryPercent": "{percent}%",
   "@batteryPercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "batteryLine": "Battery {percent}%",
-  "@batteryLine": {
     "placeholders": {
       "percent": {
         "type": "int"
@@ -113,7 +103,6 @@
       }
     }
   },
-  "operationProgress": "Progress",
   "opKindSync": "Sync",
   "opKindList": "Listing files",
   "opKindPull": "Download",
@@ -186,17 +175,8 @@
   "tryAgain": "Try again",
   "syncNow": "Sync now",
   "cancel": "Cancel",
-  "destinationShort": "To {path}",
-  "@destinationShort": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "overall": "Overall",
   "currentFile": "Current file",
-  "transferIdle": "Nothing running",
   "bytesOf": "{done} of {total}",
   "@bytesOf": {
     "placeholders": {
@@ -303,58 +283,15 @@
   "errGeneric": "Something went wrong",
   "filesConnect": "Connect and list files",
   "filesReload": "Reload list",
-  "filesDownload": "{n, plural, =0 {Download selected} one {Download # file} other {Download # files}}",
-  "@filesDownload": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "filesRelease": "Disconnect",
   "filesIntro": "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass unused.",
-  "filesListed": "{n, plural, one {# file on the camera} other {# files on the camera}}. The camera's Wi-Fi stays connected while this view is open.",
-  "@filesListed": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "filesTable": "Files on the camera",
-  "colName": "Name",
-  "colType": "Type",
-  "colSize": "Size",
-  "colDate": "Taken",
-  "colSaved": "Saved",
   "kindPhoto": "Photo",
   "kindVideo": "Video",
   "kindPanorama": "Panorama",
   "kindOther": "Other",
   "downloaded": "Downloaded",
   "dateUnknown": "Unknown",
-  "taken": "{t, date, medium} {t, time, short}",
-  "@taken": {
-    "placeholders": {
-      "t": {
-        "type": "DateTime"
-      }
-    }
-  },
-  "controlLive": "Live",
-  "controlNotLive": "Not live",
   "controlConnect": "Connect",
   "controlFootnote": "Control uses Bluetooth. It pauses while a sync or the Files view uses the camera's Wi-Fi, and resumes afterwards. Leaving this view never stops a recording.",
-  "recTimer": "● REC {time}",
-  "@recTimer": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "recTimerLabel": "Recording time",
-  "notRecording": "Not recording",
   "modeLabel": "Mode",
   "modeWithParams": "{mode} · {params}",
   "@modeWithParams": {
@@ -533,14 +470,6 @@
   "cardPaused": "Bluetooth paused",
   "cardConnecting": "Connecting…",
   "cardNone": "Not connected",
-  "cardStale": "As of {age}",
-  "@cardStale": {
-    "placeholders": {
-      "age": {
-        "type": "String"
-      }
-    }
-  },
   "demoBadge": "Demo camera",
   "heroNoCamera": "No camera paired yet",
   "heroNoCameraSub": "Sync finds your camera and pairs with it. Keep it on and close by.",

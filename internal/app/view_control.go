@@ -123,7 +123,7 @@ func (a *App) shutterCard(c func() model.Control) {
 					return tRecord
 				}))
 		})
-		ui.Text(func() string { return c().ShootTitle }).Style(s.FontSize(15), tyStrong, fTabular).Label(L.RecTimerLabel())
+		ui.Text(func() string { return c().ShootTitle }).Style(s.FontSize(15), tyStrong, fTabular)
 		ui.Text(func() string { return c().ShootHint }).Style(tyCap, s.TextAlign(s.Center))
 	})
 }

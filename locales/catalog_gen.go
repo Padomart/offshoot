@@ -93,18 +93,6 @@ func (msgs Messages) TabSettings() string {
 	return Catalog.Format(msgs.locale, "tabSettings", nil)
 }
 
-// TabAbout says "About"
-// in the language the app shows.
-func TabAbout() string {
-	return i18n.Say(func(l string) string { return In(l).TabAbout() })
-}
-
-// TabAbout says "About"
-// in the language of msgs.
-func (msgs Messages) TabAbout() string {
-	return Catalog.Format(msgs.locale, "tabAbout", nil)
-}
-
 // DemoNote says "Demo mode: a simulated camera. No Bluetooth, your Wi-Fi is not touched, files go to a temporary folder."
 // in the language the app shows.
 func DemoNote() string {
@@ -153,18 +141,6 @@ func (msgs Messages) Battery() string {
 	return Catalog.Format(msgs.locale, "battery", nil)
 }
 
-// BatteryUnknown says "Battery unknown"
-// in the language the app shows.
-func BatteryUnknown() string {
-	return i18n.Say(func(l string) string { return In(l).BatteryUnknown() })
-}
-
-// BatteryUnknown says "Battery unknown"
-// in the language of msgs.
-func (msgs Messages) BatteryUnknown() string {
-	return Catalog.Format(msgs.locale, "batteryUnknown", nil)
-}
-
 // BatteryUnknownValue says "unknown"
 // in the language the app shows.
 //
@@ -191,18 +167,6 @@ func BatteryPercent(percent int) string {
 // in the language of msgs.
 func (msgs Messages) BatteryPercent(percent int) string {
 	return Catalog.Format(msgs.locale, "batteryPercent", map[string]any{"percent": percent})
-}
-
-// BatteryLine says "Battery {percent}%"
-// in the language the app shows.
-func BatteryLine(percent int) string {
-	return i18n.Say(func(l string) string { return In(l).BatteryLine(percent) })
-}
-
-// BatteryLine says "Battery {percent}%"
-// in the language of msgs.
-func (msgs Messages) BatteryLine(percent int) string {
-	return Catalog.Format(msgs.locale, "batteryLine", map[string]any{"percent": percent})
 }
 
 // AsOf says "as of {age}"
@@ -435,18 +399,6 @@ func OpLine(kind string, phase string) string {
 // in the language of msgs.
 func (msgs Messages) OpLine(kind string, phase string) string {
 	return Catalog.Format(msgs.locale, "opLine", map[string]any{"kind": kind, "phase": phase})
-}
-
-// OperationProgress says "Progress"
-// in the language the app shows.
-func OperationProgress() string {
-	return i18n.Say(func(l string) string { return In(l).OperationProgress() })
-}
-
-// OperationProgress says "Progress"
-// in the language of msgs.
-func (msgs Messages) OperationProgress() string {
-	return Catalog.Format(msgs.locale, "operationProgress", nil)
 }
 
 // OpKindSync says "Sync"
@@ -887,18 +839,6 @@ func (msgs Messages) Cancel() string {
 	return Catalog.Format(msgs.locale, "cancel", nil)
 }
 
-// DestinationShort says "To {path}"
-// in the language the app shows.
-func DestinationShort(path string) string {
-	return i18n.Say(func(l string) string { return In(l).DestinationShort(path) })
-}
-
-// DestinationShort says "To {path}"
-// in the language of msgs.
-func (msgs Messages) DestinationShort(path string) string {
-	return Catalog.Format(msgs.locale, "destinationShort", map[string]any{"path": path})
-}
-
 // Overall says "Overall"
 // in the language the app shows.
 func Overall() string {
@@ -921,18 +861,6 @@ func CurrentFile() string {
 // in the language of msgs.
 func (msgs Messages) CurrentFile() string {
 	return Catalog.Format(msgs.locale, "currentFile", nil)
-}
-
-// TransferIdle says "Nothing running"
-// in the language the app shows.
-func TransferIdle() string {
-	return i18n.Say(func(l string) string { return In(l).TransferIdle() })
-}
-
-// TransferIdle says "Nothing running"
-// in the language of msgs.
-func (msgs Messages) TransferIdle() string {
-	return Catalog.Format(msgs.locale, "transferIdle", nil)
 }
 
 // BytesOf says "{done} of {total}"
@@ -1391,30 +1319,6 @@ func (msgs Messages) FilesReload() string {
 	return Catalog.Format(msgs.locale, "filesReload", nil)
 }
 
-// FilesDownload says "{n, plural, =0 {Download selected} one {Download # file} other {Download # files}}"
-// in the language the app shows.
-func FilesDownload(n int) string {
-	return i18n.Say(func(l string) string { return In(l).FilesDownload(n) })
-}
-
-// FilesDownload says "{n, plural, =0 {Download selected} one {Download # file} other {Download # files}}"
-// in the language of msgs.
-func (msgs Messages) FilesDownload(n int) string {
-	return Catalog.Format(msgs.locale, "filesDownload", map[string]any{"n": n})
-}
-
-// FilesRelease says "Disconnect"
-// in the language the app shows.
-func FilesRelease() string {
-	return i18n.Say(func(l string) string { return In(l).FilesRelease() })
-}
-
-// FilesRelease says "Disconnect"
-// in the language of msgs.
-func (msgs Messages) FilesRelease() string {
-	return Catalog.Format(msgs.locale, "filesRelease", nil)
-}
-
 // FilesIntro says "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass…"
 // in the language the app shows.
 func FilesIntro() string {
@@ -1425,90 +1329,6 @@ func FilesIntro() string {
 // in the language of msgs.
 func (msgs Messages) FilesIntro() string {
 	return Catalog.Format(msgs.locale, "filesIntro", nil)
-}
-
-// FilesListed says "{n, plural, one {# file on the camera} other {# files on the camera}}. The camera's Wi-Fi stays connected while this …"
-// in the language the app shows.
-func FilesListed(n int) string {
-	return i18n.Say(func(l string) string { return In(l).FilesListed(n) })
-}
-
-// FilesListed says "{n, plural, one {# file on the camera} other {# files on the camera}}. The camera's Wi-Fi stays connected while this …"
-// in the language of msgs.
-func (msgs Messages) FilesListed(n int) string {
-	return Catalog.Format(msgs.locale, "filesListed", map[string]any{"n": n})
-}
-
-// FilesTable says "Files on the camera"
-// in the language the app shows.
-func FilesTable() string {
-	return i18n.Say(func(l string) string { return In(l).FilesTable() })
-}
-
-// FilesTable says "Files on the camera"
-// in the language of msgs.
-func (msgs Messages) FilesTable() string {
-	return Catalog.Format(msgs.locale, "filesTable", nil)
-}
-
-// ColName says "Name"
-// in the language the app shows.
-func ColName() string {
-	return i18n.Say(func(l string) string { return In(l).ColName() })
-}
-
-// ColName says "Name"
-// in the language of msgs.
-func (msgs Messages) ColName() string {
-	return Catalog.Format(msgs.locale, "colName", nil)
-}
-
-// ColType says "Type"
-// in the language the app shows.
-func ColType() string {
-	return i18n.Say(func(l string) string { return In(l).ColType() })
-}
-
-// ColType says "Type"
-// in the language of msgs.
-func (msgs Messages) ColType() string {
-	return Catalog.Format(msgs.locale, "colType", nil)
-}
-
-// ColSize says "Size"
-// in the language the app shows.
-func ColSize() string {
-	return i18n.Say(func(l string) string { return In(l).ColSize() })
-}
-
-// ColSize says "Size"
-// in the language of msgs.
-func (msgs Messages) ColSize() string {
-	return Catalog.Format(msgs.locale, "colSize", nil)
-}
-
-// ColDate says "Taken"
-// in the language the app shows.
-func ColDate() string {
-	return i18n.Say(func(l string) string { return In(l).ColDate() })
-}
-
-// ColDate says "Taken"
-// in the language of msgs.
-func (msgs Messages) ColDate() string {
-	return Catalog.Format(msgs.locale, "colDate", nil)
-}
-
-// ColSaved says "Saved"
-// in the language the app shows.
-func ColSaved() string {
-	return i18n.Say(func(l string) string { return In(l).ColSaved() })
-}
-
-// ColSaved says "Saved"
-// in the language of msgs.
-func (msgs Messages) ColSaved() string {
-	return Catalog.Format(msgs.locale, "colSaved", nil)
 }
 
 // KindPhoto says "Photo"
@@ -1583,42 +1403,6 @@ func (msgs Messages) DateUnknown() string {
 	return Catalog.Format(msgs.locale, "dateUnknown", nil)
 }
 
-// Taken says "{t, date, medium} {t, time, short}"
-// in the language the app shows.
-func Taken(t time.Time) string {
-	return i18n.Say(func(l string) string { return In(l).Taken(t) })
-}
-
-// Taken says "{t, date, medium} {t, time, short}"
-// in the language of msgs.
-func (msgs Messages) Taken(t time.Time) string {
-	return Catalog.Format(msgs.locale, "taken", map[string]any{"t": t})
-}
-
-// ControlLive says "Live"
-// in the language the app shows.
-func ControlLive() string {
-	return i18n.Say(func(l string) string { return In(l).ControlLive() })
-}
-
-// ControlLive says "Live"
-// in the language of msgs.
-func (msgs Messages) ControlLive() string {
-	return Catalog.Format(msgs.locale, "controlLive", nil)
-}
-
-// ControlNotLive says "Not live"
-// in the language the app shows.
-func ControlNotLive() string {
-	return i18n.Say(func(l string) string { return In(l).ControlNotLive() })
-}
-
-// ControlNotLive says "Not live"
-// in the language of msgs.
-func (msgs Messages) ControlNotLive() string {
-	return Catalog.Format(msgs.locale, "controlNotLive", nil)
-}
-
 // ControlConnect says "Connect"
 // in the language the app shows.
 func ControlConnect() string {
@@ -1641,42 +1425,6 @@ func ControlFootnote() string {
 // in the language of msgs.
 func (msgs Messages) ControlFootnote() string {
 	return Catalog.Format(msgs.locale, "controlFootnote", nil)
-}
-
-// RecTimer says "● REC {time}"
-// in the language the app shows.
-func RecTimer(time_ string) string {
-	return i18n.Say(func(l string) string { return In(l).RecTimer(time_) })
-}
-
-// RecTimer says "● REC {time}"
-// in the language of msgs.
-func (msgs Messages) RecTimer(time_ string) string {
-	return Catalog.Format(msgs.locale, "recTimer", map[string]any{"time": time_})
-}
-
-// RecTimerLabel says "Recording time"
-// in the language the app shows.
-func RecTimerLabel() string {
-	return i18n.Say(func(l string) string { return In(l).RecTimerLabel() })
-}
-
-// RecTimerLabel says "Recording time"
-// in the language of msgs.
-func (msgs Messages) RecTimerLabel() string {
-	return Catalog.Format(msgs.locale, "recTimerLabel", nil)
-}
-
-// NotRecording says "Not recording"
-// in the language the app shows.
-func NotRecording() string {
-	return i18n.Say(func(l string) string { return In(l).NotRecording() })
-}
-
-// NotRecording says "Not recording"
-// in the language of msgs.
-func (msgs Messages) NotRecording() string {
-	return Catalog.Format(msgs.locale, "notRecording", nil)
 }
 
 // ModeLabel says "Mode"
@@ -2625,18 +2373,6 @@ func CardNone() string {
 // in the language of msgs.
 func (msgs Messages) CardNone() string {
 	return Catalog.Format(msgs.locale, "cardNone", nil)
-}
-
-// CardStale says "As of {age}"
-// in the language the app shows.
-func CardStale(age string) string {
-	return i18n.Say(func(l string) string { return In(l).CardStale(age) })
-}
-
-// CardStale says "As of {age}"
-// in the language of msgs.
-func (msgs Messages) CardStale(age string) string {
-	return Catalog.Format(msgs.locale, "cardStale", map[string]any{"age": age})
 }
 
 // DemoBadge says "Demo camera"
