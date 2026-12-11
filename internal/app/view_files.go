@@ -222,7 +222,7 @@ func (a *App) fileCell(r fileRow, _ ui.ListRow) {
 		ui.Column().Style(s.Gap(3), s.Padding(10, 12, 12, 12)).Children(func() {
 			ui.Text(r.Name).Style(s.FontSize(13), tyStrong, oneLine)
 			ui.Row().Style(s.Gap(6), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
-				ui.Text(model.FileMeta(r.File)).Style(oneLine, s.Grow(1), fTabular)
+				ui.Text(model.FileMeta(r.File)).Style(oneLine, s.Grow(1), s.MinWidth(0), fTabular).Tooltip(model.FileMeta(r.File))
 				if r.Done {
 					ui.Text(L.OnMacMark()).Style(s.FontWeight(s.Semibold), noWrap).Label(L.Downloaded())
 				}
