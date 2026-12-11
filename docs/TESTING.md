@@ -89,6 +89,84 @@ mv ~/osmo-sync-config.backup.json ~/Library/Application\ Support/osmo-sync/confi
 8. A rebuilt app (a new version) may ask for Bluetooth again. Ad-hoc
    signatures change with every build.
 
+## Live view on the Osmo Action 5 Pro (macOS)
+
+Live view needs osmo-sync v0.4.0 and the macOS build (VideoToolbox). Your
+Mac has no internet while it is on. Before you start, note your Wi-Fi network
+and keep the camera charged and within a few metres.
+
+1. Open the Camera tab. Live view does not start by itself: the frame says
+   "Live view is off". Control is "Bluetooth · ready".
+2. Start live view. Over the frame: "Starting live view: …" (waking the
+   camera, joining its Wi-Fi), then the picture. Time it from the click to
+   the first picture (the log, see below, prints both "started after" and
+   "first picture after"). The amber notice says "No internet while live view
+   is on…"; the pill says "Wi-Fi · live view". The picture follows the camera
+   with about a tenth of a second of delay, the right way up, colours as on
+   the camera's screen. "Live · 720p" bottom left, the mode top right.
+3. Record: "Starting…", then REC with a timer that matches the camera's
+   screen, the red dot in the sidebar and a red menu-bar icon. Stop it:
+   the camera stops. The picture keeps going.
+4. Photo mode, then Take photo: "Saving photo…" over the frozen picture for
+   about 2 s, then the picture again. Live view must not end here. Check the
+   photo is on the card (Files, later).
+5. Change to each of the six modes: "Changing mode…" briefly, then the
+   picture. Note any mode whose preview is not 16:9 (photo mode may be 4:3,
+   "Live · 720p" stays) or does not come back.
+6. Stop live view: the notice goes and your Wi-Fi comes back (check that a
+   web page loads). Control returns to "Bluetooth · ready".
+7. Start again, then leave the Camera tab: live view stops, Wi-Fi comes back,
+   and back on Camera the frame says it stopped when you left the tab. Same
+   with closing the window (it says so when you reopen it).
+8. Start again and touch nothing for 2 minutes (move the pointer outside the
+   window): it turns off with "Live view turned off" and Wi-Fi restored. Set
+   Settings → Live view to 5 minutes and check the notice says 5.
+9. Start again, start a recording, then switch the camera off: "Lost the
+   camera's picture" within a few seconds, with what to do, and Wi-Fi
+   restored. Switch it on; the recording state shows over Bluetooth again
+   (if the camera kept recording, the REC timer is right).
+10. Start again and walk away with the Mac (or put the camera in a drawer)
+    until the picture fails: "Lost the camera's picture" or "The camera's
+    Wi-Fi dropped". Note the distance and which message.
+11. Start again, then menu bar → Sync now: the window asks "Stop live view
+    and sync?". Cancel keeps live view. Sync now again → Stop and sync: live
+    view ends and the sync runs. Same with the Files tab ("…and list files?").
+12. Start again and quit from the menu bar: Offshoot quits after restoring
+    Wi-Fi (check a web page loads).
+13. While live view runs, `osmo-sync status` in a terminal says the camera is
+    in use. After it ends, the command works.
+
+The log is `~/Library/Application Support/Offshoot/logs/offshoot.log` (lines
+starting `live:`). Report its live lines with any failure, plus the camera's
+firmware version.
+
+### Live view cost, measured on the demo camera
+
+Apple M4 Pro, macOS 26.7, built-in Retina display, window at its default size
+(1040×740 points), demo camera (`--demo`, real time), live view running
+720p at 30 fps through VideoToolbox (the demo swaps its frames for a
+synthetic H.264 clip, so the decoding is real). Measured with `ps` (CPU time)
+and `footprint` every 5 s:
+
+| | CPU (one core) | Footprint |
+| --- | --- | --- |
+| Camera tab, idle, Bluetooth control | ~0.2% | 51–54 MB |
+| Live view | ~12.7% | ~202 MB |
+| …decoding only, nothing drawn (a test build) | ~7% | ~60 MB |
+| 30 s after live view stopped | ~0.2% | 63–66 MB |
+
+All 1,804 frames of a 60 s run were decoded and 1,804 shown (none dropped).
+The Go heap stayed at about 12 MB in use. Of the ~150 MB extra, about 145 MB
+is the GPU memory a continuously redrawing MyGo window holds (110 MB of Metal
+driver memory and three window-sized drawables); a sync's progress shows the
+same peak briefly, and MyGo gives it back 2 s after the window stops drawing
+(`trimAfter`). A smaller window holds less. Decoding itself adds about 9 MB.
+
+Start to first picture on the demo: 7.2 s, of which 7.1 s are the simulated
+camera's own delays (scan, wake, join, datalink) and about 100 ms from the
+datalink to the first decoded picture. The real camera's figure is step 2 of
+the list above.
+
 ## Windows 11
 
 After the core's Windows Wi-Fi fix (osmo-sync v0.3.1), with that version
@@ -104,6 +182,8 @@ pinned:
    hint. Settings → Privacy & security → Location → Location services and "Let
    desktop apps access your location" on, then try again.
 4. Camera tab: control goes live (Bluetooth LE), and shutter and modes work.
+   Start live view is disabled with "Live view isn't available on this
+   system yet" (no decoder on Windows yet).
 5. Sync now: Windows joins the camera's Wi-Fi, files arrive, and your Wi-Fi
    comes back. Also cancel mid-sync, and quit mid-sync from the tray.
 6. Files: list, download a few. Leaving the tab restores Wi-Fi.

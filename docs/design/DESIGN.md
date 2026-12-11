@@ -9,7 +9,7 @@ Source of truth: the mockups in `mockups/` (HTML, one file per screen). Open any
 | `Main.dc.html` | Sync | idle (N new clips, big "Sync now", recent syncs) · syncing (overall + per-file progress, speed, ETA, queue, "no internet" notice, Cancel) |
 | `Files.dc.html` | Files | grid of cards with thumbnail, type badge (duration / JPG), size · date, New / Downloaded ✓; multi-select with check box and ring; filters (All / Videos / Photos / New only); storage switch (All / SD card / Internal); bottom bar "N selected · size" + Clear + Download; Wi-Fi notice |
 | `Camera.dc.html` | Camera + live view | live view off (explainer + "Start live view") · on (dark frame, rule-of-thirds grid, REC badge, "Live · 720p · 115 ms", Stop) · mode segmented control (6 modes) · record button (circle → rounded square while recording; black "Take photo" in Photo mode) · status list (battery, space left, mode, video format) |
-| `Settings.dc.html` | Settings | Camera (select, pair another, forget), Downloads (destination, Change…), App (Menu bar only, Start at login switches), Live view (idle timeout), About (versions, "Unofficial, not affiliated with DJI", Licenses, Source) |
+| `Settings.dc.html` | Settings | Camera (select, pair another, forget), Downloads (destination, Change…), App (Menu bar only, Start at login switches), Live view (idle timeout: 2 / 5 / 10 min, stored in settings.json), About (versions, "Unofficial, not affiliated with DJI", Licenses, Source) |
 | `Pairing.dc.html` | Pairing sheet over Sync | waiting (code, countdown bar, Cancel) · declined · timed out (with Try again) |
 
 Layout: window with a left sidebar (220–260 px: logo, nav Sync / Files / Camera / Settings, camera card at the bottom with name, model, battery bar, free space, link state) and a content area.
@@ -76,8 +76,23 @@ The app runs on macOS, Windows and Linux: the UI says "this computer", not "your
 - While recording: the mode picker is disabled ("Stop recording to change mode"); Sync now and Files downloads are disabled with "The camera is recording — stop it first".
 - Recording is visible everywhere: a red dot next to Camera in the sidebar, a red tray icon, and the elapsed time in the tray menu.
 
-## Live view in this version
-Not implemented yet (it needs core work and a protocol capture). Keep the Camera tab layout from the mockup: the 16:9 frame shows the "off" panel with the "Start live view" button disabled and the text "Live view is coming in a later version". No fake video, no Wi-Fi switching. Record, photo and modes work over Bluetooth as today. Build the frame as its own view so the real stream can be dropped in later.
+## Live view (milestone G3, osmo-sync v0.4.0)
+The Camera tab's 16:9 frame (`view_liveview.go`), as `Camera.dc.html` draws it, on the core's `Client.StartLiveView` and `pkg/osmo/video` (VideoToolbox on macOS).
+
+- **Explicit start only.** "Start live view" starts it; opening the tab or the window never does. Commands, pointer moves and keys in the Camera tab keep it from going idle; the idle timeout comes from Settings → Live view (2, 5 or 10 minutes, default 2); the core ends it after 30 minutes in any case.
+- **While on:** the amber notice "No internet while live view is on. It turns off after N minutes without use.", the dark frame (`live.frame`) with the picture fitted (contain), the rule-of-thirds grid, the REC badge with the timer from the camera's status (top left), the mode (top right), "Live · 720p" (bottom left) and Stop live view (bottom right). The pill says "Wi-Fi · live view"; the sidebar card says "Live view"; the tray says "Live view on".
+- **Over the picture** while it is not live, with a spinner: "Starting live view: <what the core does>", "Waiting for the picture…", "Saving photo…" (the camera pauses the preview ~2 s to save a photo: not an error), "Changing mode…", "The picture stopped. Waiting for the camera…" (no picture for a second, no known cause), "Stopping live view and going back to your Wi-Fi…". The last picture stays, frozen, meanwhile.
+- **Ends.** Leaving the Camera tab, hiding or closing the window, or quitting stops it, with Wi-Fi restored. Every end the user didn't ask for leaves the frame (light again) with a title, what to do, the core's message, "The camera is still recording…" when it was, and "Wi-Fi restored" (or not, with the reason), then OK (back to off) and Start live view: idle, 30 minutes, camera lost, Wi-Fi lost, an error, a failed start, and a stop by leaving the tab or the window. Stop live view and quitting say nothing.
+- **Control during live view.** Record, Take photo and the modes work as over Bluetooth (the core sends them over the camera's Wi-Fi); the same rules hold: Starting… until the camera confirms, the timer from its status, modes disabled while recording, Sync disabled while recording, the red dot and tray. They wait for the live view's first status ("Waiting for the camera's status"). A recording outlives live view; its status comes back over Bluetooth.
+- **Conflicts.** Sync now while live view is on (from the tray: the window comes up) asks "Stop live view and sync?"; going to Files asks "Stop live view and list files?" and stays on Camera until yes. Yes calls the sync or list with `EndLiveView`; live view never ends silently for them.
+- **No decoder** (Windows and Linux for now): Start live view is disabled with "Live view isn't available on this system yet"; the Settings card says the same; Bluetooth control works as before.
+- **Frames.** Decoded off the main thread, in order; only the newest picture is kept, and at most one post to the main thread waits, which shows it with `Bitmap.UpdateYUV` (NV12, BT.709, video range; no copy, no RGB conversion). The window never buffers frames.
+
+Deviations from the mockup:
+- "Live · 720p · 115 ms": no latency. The stream's clock is the camera's, so the app can't measure glass-to-glass delay; the label is "Live · 720p" (the picture's height).
+- The mode chip says "4K · 60 fps · Video" in the mockup; during live view the camera's status carries no format, so it says "Video" (core gap P15).
+- Not drawn in the mockup and added: the status line over the picture (starting, saving, stalled, ending), the end messages, the confirmation dialog, the no-decoder state and OK on an end.
+- The off panel's text says "This computer", not "Your Mac", and adds that there is no internet while it's on.
 
 ## Not in the core yet (design ahead of the API)
-Real thumbnails, storage filter, "New only" filter, live view and control during live view, recent-syncs history list. Build the layout with placeholders and wire them up as the core gains them.
+Real thumbnails, storage filter, "New only" filter, recent-syncs history list, live view on Windows and Linux (a decoder). Build the layout with placeholders and wire them up as the core gains them.

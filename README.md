@@ -10,7 +10,7 @@ MyGo is a pre-1.0 framework, so the version is pinned on purpose: a beta upgrade
 
 ## Status
 
-Milestone G1 is done: built and tested against the simulated camera (`osmotest`, from the core) and checked on an Osmo Action 5 Pro with macOS, except the first-pairing approval flow. Milestone G2 (installable builds for macOS, Windows and Linux) is in progress; Windows and Linux are not tested on hardware yet. The manual test lists are in [docs/TESTING.md](docs/TESTING.md). See also [Known gaps](#known-gaps).
+Milestone G1 is done: built and tested against the simulated camera (`osmotest`, from the core) and checked on an Osmo Action 5 Pro with macOS, except the first-pairing approval flow. Milestone G2 (installable builds for macOS, Windows and Linux) is in progress; Windows and Linux are not tested on hardware yet. Milestone G3 (live view with camera control, macOS) is built and tested on the simulated camera; it is not yet checked on the camera. The manual test lists are in [docs/TESTING.md](docs/TESTING.md). See also [Known gaps](#known-gaps).
 
 ## Install
 
@@ -45,26 +45,27 @@ The look follows the design in [docs/design](docs/design/) (DESIGN.md and the HT
 
 - **Sync**: one large Sync now, where files go (a friendly path with Show in Finder), and while syncing the files done of the total, the bytes, speed, time left and the current file. The end says either "Wi-Fi restored" or the error with a hint on what to do.
 - **Files**: the camera's files as cards (kind, duration, size, date, Downloaded ✓), search, All / Videos / Photos, the storage when the camera has both, and a selection bar with Download. The camera's Wi-Fi is held while the view is open and released when you leave it.
-- **Camera**: control over Bluetooth: the shutter (Record, the REC timer from the camera, Take photo), six modes, battery, space left, mode and video format. Live view is not in this version: its frame shows that it is off.
+- **Camera**: control over Bluetooth: the shutter (Record, the REC timer from the camera, Take photo), six modes, battery, space left, mode and video format.
+- **Live view** (macOS): Start live view shows the camera's 720p preview in the Camera tab, with REC, the mode and Stop; record, photo and mode work meanwhile. It starts only from that button, stops when you leave the tab or the window, after the idle time from Settings (2 minutes by default) and after 30 minutes at most, and always restores your Wi-Fi. A sync or the file list asks before ending it. Windows and Linux have no decoder yet: the button says so.
 - **Recording rules**: the shutter says Starting… until the camera confirms; modes, Sync and downloads are disabled while it records; a red dot by Camera in the sidebar, a red tray icon and the time in the tray show it anywhere.
 - **Pairing sheet**: when the camera asks you to accept this computer, a sheet shows the code and a countdown, with Cancel; if the camera declines or does not answer, the sheet says so with Try again.
 - **Amber notice** whenever this computer is on the camera's Wi-Fi.
 - **Disabled controls say why**, and unknown values show "—".
 - **Tray / menu bar**: on macOS and Windows a panel in the app's style (status, the recording's time, a sync's progress, Sync now, Open Offshoot, Quit); on Linux a native menu with the same lines. On macOS there is a menu-bar-only mode (no Dock icon).
-- **Settings**: camera choice, destination folder, menu-bar-only mode, start at login, and About.
+- **Settings**: camera choice, destination folder, menu-bar-only mode, start at login, live view's idle time, and About.
 - **Light and dark** follow the system.
 - **"In use by another osmo-sync"** is shown as a notice when the osmo-sync CLI or TUI holds the camera.
 
 ## Important: Wi-Fi
 
-While syncing or browsing files, this computer joins the camera's Wi-Fi and has no internet until your network is restored. Offshoot restores it when the operation ends, on cancel, and on quit. If restoring fails, the app says so and you pick your network by hand.
+While syncing, browsing files or watching live view, this computer joins the camera's Wi-Fi and has no internet until your network is restored. Offshoot restores it when the operation ends, on cancel, and on quit. If restoring fails, the app says so and you pick your network by hand.
 
 ## Sharing with the osmo-sync command
 
 Offshoot uses the same pairing and history as the `osmo-sync` command:
 
 - Pairing, sync history and the destination folder live in osmo-sync's `config.json` (in the `osmo-sync` folder of the user config directory). They are shared: the CLI downloads to the same folder, and a sync in one continues from where the other stopped.
-- Offshoot's own settings (camera choice, menu-bar-only) are in `settings.json` in the app's data directory.
+- Offshoot's own settings (camera choice, menu-bar-only, live view's idle time) are in `settings.json` in the app's data directory.
 - Only one osmo-sync process (the app, the CLI or the TUI) can use the camera at a time. The others are told the camera is in use.
 
 ## Build and run
@@ -75,7 +76,7 @@ Requirements:
 - macOS: cgo enabled (Xcode Command Line Tools), for the core's Bluetooth backend.
 - Linux and Windows: build with `CGO_ENABLED=0`.
 
-Run with the simulated camera (no Bluetooth, your Wi-Fi is untouched, files go to a temporary folder that is deleted at exit):
+Run with the simulated camera (no Bluetooth, your Wi-Fi is untouched, files go to a temporary folder that is deleted at exit; its live view shows a synthetic moving gradient, decoded like the camera's stream):
 
 ```sh
 go run . --demo
