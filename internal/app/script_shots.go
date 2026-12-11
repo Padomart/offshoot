@@ -30,6 +30,7 @@ import (
 //	live, livestop  start or stop live view (until=liveon: a picture shows)
 //	liveend=idle    stage how a live view ended (any osmo.EndReason, or nodecoder)
 //	syncask         Sync now from the tray while live view runs (asks first)
+//	confirm=yes|no  answer that question
 //	hide, show, tray (pop up the tray menu)
 //	shot=name       write the window's content to $OFFSHOOT_SHOTS/name.png
 //	exec=name       run $OFFSHOOT_EXEC name trayX trayY trayW trayH (a real capture)
@@ -156,6 +157,12 @@ func (a *App) script(spec string) {
 				a.liveEnd.Set(e)
 			case "syncask":
 				a.syncNow(false)
+			case "confirm":
+				if arg == "yes" {
+					a.confirmed()
+				} else {
+					a.confirmOpen.Set(false)
+				}
 			case "mode":
 				if m, err := osmo.ParseMode(arg); err == nil {
 					a.setMode(m)

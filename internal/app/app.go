@@ -387,6 +387,7 @@ func (a *App) finish(d opDone) {
 		a.releaseEnd = false
 		a.release()
 	}
+	a.liveSurvived()
 	a.refresh()
 	if a.tray != nil {
 		a.tray.update()
@@ -420,8 +421,14 @@ func (a *App) cancel() {
 // live view runs it asks first, and a yes has the sync end it.
 func (a *App) syncNow(all bool) {
 	if a.liveConflict() {
+		// Not while the camera records: the core would end live view, then
+		// refuse the sync (osmo-sync#22). Sync now says why it is disabled.
+		canSync := func() bool { return model.CanSync(a.state.Peek(), a.busy.Peek(), time.Now()).Enabled }
+		if !canSync() {
+			return
+		}
 		a.ask(conflictSync, func() {
-			if a.op != nil || !a.endLiveFor() {
+			if a.op != nil || !canSync() || !a.endLiveFor() {
 				return
 			}
 			a.syncWith(all, true)
@@ -850,6 +857,13 @@ func (a *App) cleanup(done func()) {
 	}
 	lv := a.live
 	a.stopLive(model.StopQuit)
+	if lv != nil && lv.cause == model.StopConflict { // the operation canceled above may not have ended it
+		if lv.v != nil {
+			go lv.v.Stop()
+		} else {
+			lv.cancel()
+		}
+	}
 	a.closeControl()
 	c := a.client
 	go func() {

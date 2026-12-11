@@ -397,3 +397,34 @@ func TestQuitEndsLiveView(t *testing.T) {
 		t.Errorf("end: %+v", e)
 	}
 }
+
+// While the camera records, Sync now does not offer to end live view: the
+// core would end it, then refuse the sync.
+func TestNoSyncQuestionWhileRecording(t *testing.T) {
+	a, tt, d := newTestAppWith(t, demo.Options{}, nil)
+	cameraTab(t, a, tt)
+	startLiveView(t, a, tt)
+	if err := tt.Click("Start recording"); err != nil {
+		t.Fatal(err)
+	}
+	waitFor(t, tt, "recording", func() bool { return !a.ctlPending.Peek() && a.state.Peek().Status.Recording })
+	a.syncNow(false)
+	tt.Frame()
+	if a.confirmOpen.Peek() || a.op != nil || a.live == nil || a.live.stopping || d.Transport.LiveSessions() != 1 {
+		t.Fatalf("Sync now while recording in live view: asked %v, op %v, live %v", a.confirmOpen.Peek(), a.op != nil, a.live != nil)
+	}
+	// The question was open when the recording started: yes does nothing.
+	if err := tt.Click("Stop recording"); err != nil {
+		t.Fatal(err)
+	}
+	waitFor(t, tt, "stopped", func() bool { return !a.ctlPending.Peek() && !a.state.Peek().Status.Recording })
+	a.syncNow(false)
+	tt.Frame()
+	a.shutter() // the dialog covers the window; the camera's own button would do
+	waitFor(t, tt, "recording again", func() bool { return !a.ctlPending.Peek() && a.state.Peek().Status.Recording })
+	a.confirmed()
+	tt.Frame()
+	if a.op != nil || a.live == nil || a.live.stopping {
+		t.Fatalf("yes while recording: op %v, live %v", a.op != nil, a.live != nil)
+	}
+}

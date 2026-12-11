@@ -286,12 +286,13 @@ const (
 // (it runs and is not being ended).
 func (a *App) liveConflict() bool { return a.live != nil && !a.live.stopping }
 
-// ask opens the confirmation for k, with the window up.
+// ask opens the confirmation for k, with the window in front (the tray's
+// Sync now asks there).
 func (a *App) ask(k conflict, then func()) {
 	a.confirmThen = then
 	a.confirmKind.Set(k)
 	a.confirmOpen.Set(true)
-	if a.mq != nil && (a.win == nil || !a.visible) {
+	if a.mq != nil {
 		a.showWindow()
 	}
 }
@@ -310,6 +311,17 @@ func (a *App) confirmed() {
 func (a *App) confirmClosed() {
 	a.confirmThen = nil
 	a.confirmKind.Set(conflictNone)
+}
+
+// liveSurvived: an operation that was to end the live view returned and the
+// live view still runs (the core refused the operation before ending it, as
+// while the camera records): it is not stopping after all.
+func (a *App) liveSurvived() {
+	if r := a.live; r != nil && r.stopping && r.cause == model.StopConflict {
+		log.Printf("live: still running after the operation that was to end it")
+		r.stopping, r.cause = false, model.StopNone
+		a.liveStopping.Set(false)
+	}
 }
 
 // endLiveFor ends the live view for an operation the user confirmed: the
