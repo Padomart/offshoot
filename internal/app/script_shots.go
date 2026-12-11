@@ -84,7 +84,12 @@ func (a *App) script(spec string) {
 		case "shot":
 			time.Sleep(300 * time.Millisecond) // let a frame land
 			var w *mygo.Window
-			on(func() { w = a.win })
+			on(func() {
+				w = a.win
+				if strings.HasPrefix(arg, "tray") && a.tray != nil && a.tray.fly != nil { // the tray's panel
+					w = a.tray.fly
+				}
+			})
 			if w == nil {
 				logf("shot %s: no window", arg)
 				continue
@@ -146,7 +151,13 @@ func (a *App) script(spec string) {
 				a.showWindow()
 			case "tray":
 				if a.tray != nil && a.tray.t != nil {
-					go a.tray.t.PopUpMenu()
+					if flyout { // tray opens the panel, tray=close closes it
+						if (a.tray.fly == nil) == (arg != "close") {
+							a.tray.toggle()
+						}
+					} else {
+						go a.tray.t.PopUpMenu()
+					}
 				}
 			case "menubar": // menu bar only, as the setting does
 				a.menuBar.Set(arg == "1")

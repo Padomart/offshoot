@@ -37,6 +37,19 @@ func lineText(line func() model.Line, base s.Attr) ui.Element {
 func (a *App) view() {
 	c := ui.Current()
 	a.ui = c
+	useThemes(c)
+	ui.Watch(a.tab.Get, func(to, from int) { a.tabChanged(from, to) })
+	ui.Row().Style(s.Width(s.Fill), s.Height(s.Fill), s.Align(s.Stretch), s.Gap(0), s.Background(tBgWindow)).Children(func() {
+		a.sidebar()
+		ui.TabPanels(a.tab, a.syncPane, a.filesPane, a.controlPane, a.settingsPane).
+			Style(s.Grow(1), s.MinWidth(0), s.Height(s.Fill))
+	})
+	a.pairingSheet()
+}
+
+// useThemes gives a window the app's light and dark themes, which follow the
+// system's appearance.
+func useThemes(c *ui.Context) {
 	light, dark := themes()
 	switch os.Getenv("OFFSHOOT_THEME") { // screenshots only; unset: follow the system
 	case "light":
@@ -46,13 +59,6 @@ func (a *App) view() {
 	default:
 		c.SetThemes(light, dark)
 	}
-	ui.Watch(a.tab.Get, func(to, from int) { a.tabChanged(from, to) })
-	ui.Row().Style(s.Width(s.Fill), s.Height(s.Fill), s.Align(s.Stretch), s.Gap(0), s.Background(tBgWindow)).Children(func() {
-		a.sidebar()
-		ui.TabPanels(a.tab, a.syncPane, a.filesPane, a.controlPane, a.settingsPane).
-			Style(s.Grow(1), s.MinWidth(0), s.Height(s.Fill))
-	})
-	a.pairingSheet()
 }
 
 // navItem is a section of the sidebar.

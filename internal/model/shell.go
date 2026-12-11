@@ -216,3 +216,41 @@ func SplitNumber(v string) (num, rest string) {
 	}
 	return v, ""
 }
+
+// RecElapsed is how long the camera has been recording: its own count, moved
+// on by the time since that status while the link is live. 0 when it is not
+// recording.
+func RecElapsed(st osmo.State, now time.Time) time.Duration {
+	s := st.Status
+	if s == nil || !s.Recording || !recordingNow(st, now) {
+		return 0
+	}
+	d := s.RecordTime
+	if s.Live && now.After(s.Seen) {
+		d += now.Sub(s.Seen)
+	}
+	return d
+}
+
+// Tray is what the tray shows: its status line, the recording's time, the
+// progress of a sync, and Sync now.
+type Tray struct {
+	Status    string
+	Recording bool
+	RecLine   string  // "Recording · 0:01:12"
+	Progress  float64 // a sync's progress, -1 for none
+	Sync      Button
+}
+
+// MakeTray maps the state for the tray.
+func MakeTray(st osmo.State, inUse string, busy bool, now time.Time) Tray {
+	t := Tray{Status: TrayStatus(st, inUse, now), Progress: -1, Sync: CanSync(st, busy, now)}
+	if recordingNow(st, now) {
+		t.Recording = true
+		t.RecLine = L.TrayRecTime(osmo.Clock(RecElapsed(st, now)))
+	}
+	if op := st.Op; op != nil && op.Kind != osmo.OpControl && op.Phase == osmo.PhaseDownloading {
+		t.Progress = OverallProgress(op.Progress)
+	}
+	return t
+}

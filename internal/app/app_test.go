@@ -339,3 +339,19 @@ func TestSettingsPane(t *testing.T) {
 		t.Errorf("login switch in demo: %+v, %v", el, ok)
 	}
 }
+
+// The tray's panel says what the app does and why Sync now can't.
+func TestTrayPanel(t *testing.T) {
+	a, tt := newTestApp(t, demo.Options{})
+	pt := ui.NewTester(func() { a.trayPanel(&tray{a: a}) }, 300, 400)
+	pt.Frame()
+	if el, ok := pt.AccessByRole(ui.RoleButton, "Sync now"); !ok || el.Disabled || !pt.HasText("Open Offshoot") || !pt.HasText("Quit Offshoot") {
+		t.Errorf("idle panel: %+v %q", el, pt.Texts())
+	}
+	a.syncNow(false)
+	waitFor(t, tt, "the download", func() bool { op := a.state.Peek().Op; return op != nil && op.Phase == osmo.PhaseDownloading })
+	pt.Frame()
+	if el, ok := pt.AccessByRole(ui.RoleButton, "Sync now"); !ok || !el.Disabled || !pt.HasText("Sync: ") {
+		t.Errorf("syncing panel: %+v %q", el, pt.Texts())
+	}
+}

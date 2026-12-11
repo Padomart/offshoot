@@ -443,7 +443,7 @@
   "reasonTooHot": "The camera is too hot to record",
   "reasonNoStorage": "No space left on the camera",
   "traySyncNow": "Sync now",
-  "trayOpen": "Open window",
+  "trayOpen": "Open Offshoot",
   "trayQuit": "Quit Offshoot",
   "trayInUse": "In use by another osmo-sync",
   "trayApproval": "Confirm on the camera",
@@ -771,5 +771,13 @@
   "pairTimedOut": "The camera didn't answer",
   "pairTimedOutHint": "Wake the camera, keep it close to your Mac and try again.",
   "pairCodeLabel": "Code on the camera",
-  "close": "Close"
+  "close": "Close",
+  "trayRecTime": "Recording · {time}",
+  "@trayRecTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

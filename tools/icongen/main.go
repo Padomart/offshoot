@@ -24,6 +24,7 @@ func main() {
 	write("assets/icon.png", appIcon(1024))
 	write("internal/app/icons/window.png", appIcon(256))
 	write("internal/app/icons/tray.png", trayIcon(32))
+	write("internal/app/icons/tray-rec.png", trayRecIcon(32))
 }
 
 func write(path string, img image.Image) {
@@ -105,9 +106,25 @@ func appIcon(size int) *image.NRGBA {
 // trayIcon is the template: the same drawing, black on transparent, with
 // thicker lines for 16 points.
 func trayIcon(size int) *image.NRGBA {
+	return trayDrawing(size, color.NRGBA{A: 255})
+}
+
+// trayRecIcon shows while the camera records: the drawing in the recording
+// red, its lens filled, in colour (not a template), which reads on light and
+// dark menu bars alike.
+func trayRecIcon(size int) *image.NRGBA {
+	red := color.NRGBA{R: 0xE5, G: 0x37, B: 0x2C, A: 255}
+	img := trayDrawing(size, red)
+	p := newPath(float64(size) / 100)
+	p.circle(pt{50, 63}, 15)
+	p.fill(img, image.NewUniform(red))
+	return img
+}
+
+func trayDrawing(size int, col color.NRGBA) *image.NRGBA {
 	img := image.NewNRGBA(image.Rect(0, 0, size, size))
 	s := float64(size) / 100
-	ink := image.NewUniform(color.NRGBA{A: 255})
+	ink := image.NewUniform(col)
 	p := newPath(s)
 	c, r, w := pt{50, 63}, 29.0, 11.0
 	p.ring(c, r+w/2, r-w/2)

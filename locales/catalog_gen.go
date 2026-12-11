@@ -2159,13 +2159,13 @@ func (msgs Messages) TraySyncNow() string {
 	return Catalog.Format(msgs.locale, "traySyncNow", nil)
 }
 
-// TrayOpen says "Open window"
+// TrayOpen says "Open Offshoot"
 // in the language the app shows.
 func TrayOpen() string {
 	return i18n.Say(func(l string) string { return In(l).TrayOpen() })
 }
 
-// TrayOpen says "Open window"
+// TrayOpen says "Open Offshoot"
 // in the language of msgs.
 func (msgs Messages) TrayOpen() string {
 	return Catalog.Format(msgs.locale, "trayOpen", nil)
@@ -3633,4 +3633,16 @@ func Close() string {
 // in the language of msgs.
 func (msgs Messages) Close() string {
 	return Catalog.Format(msgs.locale, "close", nil)
+}
+
+// TrayRecTime says "Recording · {time}"
+// in the language the app shows.
+func TrayRecTime(time_ string) string {
+	return i18n.Say(func(l string) string { return In(l).TrayRecTime(time_) })
+}
+
+// TrayRecTime says "Recording · {time}"
+// in the language of msgs.
+func (msgs Messages) TrayRecTime(time_ string) string {
+	return Catalog.Format(msgs.locale, "trayRecTime", map[string]any{"time": time_})
 }

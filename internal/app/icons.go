@@ -13,6 +13,8 @@ import (
 var (
 	//go:embed icons/tray.png
 	trayPNG []byte // a template: black on transparent, which each system tints
+	//go:embed icons/tray-rec.png
+	trayRecPNG []byte // while the camera records: red, not a template
 	//go:embed icons/window.png
 	windowPNG []byte
 )

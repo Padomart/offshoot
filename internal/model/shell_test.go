@@ -125,3 +125,16 @@ func TestFileFilters(t *testing.T) {
 		t.Errorf("nothing chosen: %+v", b)
 	}
 }
+
+func TestTrayRecording(t *testing.T) {
+	st := osmo.State{Camera: cam(), Link: osmo.LinkControl, Control: osmo.ControlLive,
+		Status: &osmo.KnownStatus{CameraStatus: osmo.CameraStatus{Mode: osmo.ModeVideo, Recording: true, RecordTime: 70 * time.Second}, Seen: now.Add(-2 * time.Second), Live: true}}
+	tr := MakeTray(st, "", false, now)
+	if !tr.Recording || tr.RecLine != "Recording · 0:01:12" || tr.Sync.Enabled || tr.Sync.Reason != "The camera is recording — stop it first" {
+		t.Errorf("recording: %+v", tr)
+	}
+	st.Status.Recording = false
+	if tr := MakeTray(st, "", false, now); tr.Recording || tr.RecLine != "" || tr.Progress != -1 {
+		t.Errorf("not recording: %+v", tr)
+	}
+}
