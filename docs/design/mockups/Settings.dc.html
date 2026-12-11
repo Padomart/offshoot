@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offshoot — Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#ECECE8}
+a{color:#2F6B3A}a:hover{color:#1F4A27}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 780px; box-sizing: border-box; padding: 24px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1152px; min-height: 732px; background: #F7F7F5; border-radius: 12px; border: 1px solid #D9D9D4; overflow: hidden; display: flex; flex-direction: column">
+
+<div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #E4E4DF; background: #F1F1EE">
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #E0605A"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #E5B54A"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #63BF57"></span>
+<span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #5F6368">Offshoot</span>
+<span style="width: 52px"></span>
+</div>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+
+<nav style="flex: 1 1 220px; max-width: 260px; min-width: 220px; box-sizing: border-box; padding: 20px 14px; border-right: 1px solid #E4E4DF; display: flex; flex-direction: column; gap: 4px; background: #F1F1EE">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2F6B3A" stroke-width="1.8" aria-hidden="true"><circle cx="14" cy="16" r="9"></circle><circle cx="14" cy="16" r="4"></circle><path d="M14 7c0-3 2-5 5-5 0 3-2 5-5 5z"></path></svg>
+<span style="font-size: 17px; font-weight: 700; color: #1A1A1A">Offshoot</span>
+</div>
+<a href="Main.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #3C4043; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"></path><path d="M18 2v4h-4M6 22v-4h4"></path></svg>Sync</a>
+<a href="Files.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #3C4043; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Files</a>
+<a href="Camera.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #3C4043; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="15" height="12" rx="2"></rect><path d="M17 10l5-3v10l-5-3"></path></svg>Camera</a>
+<a href="Settings.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: #FFFFFF; box-shadow: 0 0 0 1px #E1E1DC; font-size: 14px; font-weight: 600; color: #1A1A1A; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Settings</a>
+
+<div style="flex: 1"></div>
+
+<div style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600; color: #1A1A1A">OsmoAction</span>
+<span style="font-size: 12px; color: #5F6368">Osmo Action 5 Pro</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #E4E4DF; overflow: hidden"><div style="width: 78%; height: 100%; background: #2F6B3A"></div></div>
+<span style="font-size: 12px; font-weight: 600; color: #1A1A1A">78%</span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F6368"><span>41.2 GB free</span><span>Bluetooth</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px; display: flex; flex-direction: column; gap: 18px">
+
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #1A1A1A; letter-spacing: -0.01em">Settings</h1>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #1A1A1A">Camera</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F6368">Camera to use
+<select style="height: 40px; padding: 0 10px; border-radius: 9px; border: 1px solid #D9D9D4; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #1A1A1A">
+<option>OsmoAction · Osmo Action 5 Pro</option>
+</select>
+</label>
+<span style="font-size: 13px; color: #5F6368">Paired with this Mac. The CLI uses the same camera and history.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button style="height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid #D9D9D4; background: #FFFFFF; font-size: 13px; color: #1A1A1A">Pair another camera</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid #D9D9D4; background: #FFFFFF; font-size: 13px; color: #A32820">Forget this camera</button>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #1A1A1A">Downloads</h2>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 9px; background: #F1F1EE; font-size: 14px; color: #1A1A1A">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"></path></svg>Videos › Osmo</div>
+<button style="height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid #D9D9D4; background: #FFFFFF; font-size: 13px; color: #1A1A1A">Change…</button>
+</div>
+<span style="font-size: 13px; color: #5F6368">Interrupted downloads resume from where they stopped.</span>
+</section>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 8px 20px">
+<h2 style="margin: 12px 0 4px; font-size: 15px; font-weight: 600; color: #1A1A1A">App</h2>
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #EFEFEB">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; color: #1A1A1A">{{t.label}}</span>
+<span style="font-size: 12px; color: #5F6368">{{t.hint}}</span>
+</div>
+<button role="switch" aria-checked="{{t.checked}}" aria-label="{{t.label}}" onClick="{{t.flip}}" style="flex: none; width: 44px; height: 26px; padding: 3px; border: 0; border-radius: 13px; background: {{t.track}}; display: flex; justify-content: {{t.side}}">
+<span style="width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.2)"></span>
+</button>
+</div>
+</sc-for>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #1A1A1A">Live view</h2>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #1A1A1A">Turn off when unused for
+<select style="height: 36px; padding: 0 8px; border-radius: 9px; border: 1px solid #D9D9D4; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #1A1A1A">
+<option>2 minutes</option><option>5 minutes</option><option>10 minutes</option>
+</select>
+</label>
+<span style="font-size: 12px; color: #5F6368">Your Mac has no internet while live view is on, so it never stays on longer than 30 minutes.</span>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #1A1A1A">About</h2>
+<span style="font-size: 14px; color: #1A1A1A">Offshoot 0.1.0 · core osmo-sync 0.3.0</span>
+<span style="font-size: 13px; color: #5F6368">Unofficial, not affiliated with DJI.</span>
+<span style="font-size: 13px"><a href="#">Licenses</a> · <a href="#">Source on GitHub</a></span>
+</section>
+</div>
+
+</div>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const v = { bar: st.bar ?? false, login: st.login ?? true };
+    const mk = (key, label, hint) => ({
+      label: label, hint: hint,
+      checked: v[key] ? 'true' : 'false',
+      track: v[key] ? '#2F6B3A' : '#C9C9C3',
+      side: v[key] ? 'flex-end' : 'flex-start',
+      flip: () => this.setState({ [key]: !v[key] })
+    });
+    return {
+      toggles: [
+        mk('bar', 'Menu bar only', 'Hide the Dock icon; Offshoot lives in the menu bar'),
+        mk('login', 'Start at login', 'Opens quietly in the menu bar, no window')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

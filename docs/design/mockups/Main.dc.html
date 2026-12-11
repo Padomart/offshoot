@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offshoot — Sync</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#ECECE8}
+a{color:#2F6B3A}a:hover{color:#1F4A27}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 780px; box-sizing: border-box; padding: 24px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1152px; min-height: 732px; background: #F7F7F5; border-radius: 12px; border: 1px solid #D9D9D4; overflow: hidden; display: flex; flex-direction: column">
+
+<div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #E4E4DF; background: #F1F1EE">
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #E0605A"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #E5B54A"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #63BF57"></span>
+<span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #5F6368">Offshoot</span>
+<span style="width: 52px"></span>
+</div>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+
+<nav style="flex: 1 1 220px; max-width: 260px; min-width: 220px; box-sizing: border-box; padding: 20px 14px; border-right: 1px solid #E4E4DF; display: flex; flex-direction: column; gap: 4px; background: #F1F1EE">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2F6B3A" stroke-width="1.8" aria-hidden="true"><circle cx="14" cy="16" r="9"></circle><circle cx="14" cy="16" r="4"></circle><path d="M14 7c0-3 2-5 5-5 0 3-2 5-5 5z"></path></svg>
+<span style="font-size: 17px; font-weight: 700; color: #1A1A1A">Offshoot</span>
+</div>
+<a href="Main.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: #FFFFFF; box-shadow: 0 0 0 1px #E1E1DC; font-size: 14px; font-weight: 600; color: #1A1A1A; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"></path><path d="M18 2v4h-4M6 22v-4h4"></path></svg>Sync</a>
+<a href="Files.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #3C4043; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Files</a>
+<a href="Camera.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #3C4043; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="15" height="12" rx="2"></rect><path d="M17 10l5-3v10l-5-3"></path></svg>Camera</a>
+<a href="Settings.dc.html" style="box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; color: #3C4043; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Settings</a>
+
+<div style="flex: 1"></div>
+
+<div style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600; color: #1A1A1A">OsmoAction</span>
+<span style="font-size: 12px; color: #5F6368">Osmo Action 5 Pro</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #E4E4DF; overflow: hidden"><div style="width: 78%; height: 100%; background: #2F6B3A"></div></div>
+<span style="font-size: 12px; font-weight: 600; color: #1A1A1A">78%</span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F6368"><span>41.2 GB free</span><span>Wi-Fi session</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #1A1A1A; letter-spacing: -0.01em">Sync</h1>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5F6368">
+<span>Saving to <strong style="color: #1A1A1A; font-weight: 600">Videos › Osmo</strong></span>
+<button style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9D9D4; background: #FFFFFF; font-size: 13px; color: #1A1A1A">Show in Finder</button>
+</div>
+</div>
+
+<sc-if value="{{syncing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #FFF4E0; color: #7A4A00; font-size: 13px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg>
+Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: #2F6B3A; text-transform: uppercase; letter-spacing: 0.06em">Syncing</span>
+<span style="font-size: 34px; font-weight: 700; color: #1A1A1A; letter-spacing: -0.02em">1 of 13 clips</span>
+</div>
+<button onClick="{{toggle}}" style="height: 40px; padding: 0 18px; border-radius: 10px; border: 1px solid #D9D9D4; background: #FFFFFF; font-size: 14px; font-weight: 500; color: #1A1A1A">Cancel</button>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #ECECE8; overflow: hidden"><div style="width: 15%; height: 100%; border-radius: 5px; background: {{accent}}"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: #5F6368">
+<span><strong style="color: #1A1A1A; font-weight: 600">33.1</strong> of 214.7 MiB</span>
+<span><strong style="color: #1A1A1A; font-weight: 600">27.5</strong> MiB/s</span>
+<span>About 7 s left</span>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; overflow: hidden">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 140px; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid #EFEFEB">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600; color: #1A1A1A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">DJI_20261208164403_0133_D.MP4</span>
+<div style="height: 4px; border-radius: 2px; background: #ECECE8; overflow: hidden"><div style="width: 22%; height: 100%; background: {{accent}}"></div></div>
+</div>
+<span style="font-size: 13px; color: #5F6368; text-align: right">153.9 MiB</span>
+<span style="font-size: 13px; font-weight: 600; color: #2F6B3A; text-align: right">Downloading 22%</span>
+</div>
+<sc-for list="{{queue}}" as="f" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 140px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #EFEFEB">
+<span style="font-size: 14px; color: #3C4043; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.name}}</span>
+<span style="font-size: 13px; color: #5F6368; text-align: right">{{f.size}}</span>
+<span style="font-size: 13px; color: #5F6368; text-align: right">Waiting</span>
+</div>
+</sc-for>
+<div style="padding: 12px 20px; font-size: 13px; color: #5F6368">+ 8 more</div>
+</section>
+</sc-if>
+
+<sc-if value="{{idle}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 34px; font-weight: 700; color: #1A1A1A; letter-spacing: -0.02em">13 new clips on the camera</span>
+<span style="font-size: 15px; color: #5F6368">214.7 MiB · last sync Dec 5, 5 days ago</span>
+</div>
+<button onClick="{{toggle}}" style="height: 52px; padding: 0 28px; border-radius: 12px; border: 0; background: {{accent}}; font-size: 16px; font-weight: 600; color: #FFFFFF">Sync now</button>
+</section>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #1A1A1A">Recent syncs</h2>
+<div style="background: #FFFFFF; border: 1px solid #E1E1DC; border-radius: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #EFEFEB; font-size: 14px; color: #3C4043"><span>Dec 5, 5:15 AM</span><span style="color: #5F6368">21 files · 3.4 GiB</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #EFEFEB; font-size: 14px; color: #3C4043"><span>Dec 1, 9:02 PM</span><span style="color: #5F6368">6 files · 812 MiB</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 20px; font-size: 14px; color: #3C4043"><span>Nov 28, 6:40 PM</span><span style="color: #5F6368">44 files · 9.1 GiB</span></div>
+</div>
+</section>
+</sc-if>
+
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["syncing","idle"],"default":"syncing"},"accent":{"editor":"color","default":"#2F6B3A","options":["#2F6B3A","#2457C5","#B4532A"]},"$preview":{"width":1200,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = (this.state && this.state.s) || this.props.state || 'syncing';
+    return {
+      syncing: s === 'syncing',
+      idle: s === 'idle',
+      accent: this.props.accent ?? '#2F6B3A',
+      toggle: () => this.setState({ s: s === 'syncing' ? 'idle' : 'syncing' }),
+      queue: [
+        { name: 'DJI_20261208165120_0134_D.MP4', size: 18.2 + ' MiB' },
+        { name: 'DJI_20261208165311_0135_D.JPG', size: '6.1 MiB' },
+        { name: 'DJI_20261208165318_0136_D.JPG', size: '5.9 MiB' },
+        { name: 'DJI_20261208170044_0137_D.MP4', size: '11.4 MiB' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
