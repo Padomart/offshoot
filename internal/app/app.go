@@ -61,8 +61,15 @@ type App struct {
 	visible     bool
 	releaseEnd  bool   // disconnect the held media session when the operation ends
 	retry       func() // what "Try again" does after ErrInUse
-	quitting    bool
-	cleaned     bool
+	// The pairing sheet: when the approval the camera waits for was first
+	// seen (for the countdown), which operation waits, whether one was seen
+	// in this attempt, and what Try again does after it failed.
+	apUntil, apSince time.Time
+	apKind           osmo.OpKind
+	apSeen           bool
+	pairRetry        func()
+	quitting         bool
+	cleaned          bool
 
 	// Signals (main thread).
 	state       *ui.Signal[osmo.State]
@@ -88,6 +95,8 @@ type App struct {
 	menuBar     *ui.Signal[bool]
 	atLogin     *ui.Signal[bool]
 	settingErr  *ui.Signal[string]
+	sheetOpen   *ui.Signal[bool]        // the pairing sheet shows
+	pairFail    *ui.Signal[model.Sheet] // how the last approval failed, SheetNone if it did not
 }
 
 // Tabs, in the order the window shows them.
@@ -154,6 +163,8 @@ func New(cfg Config, post func(func())) (*App, error) {
 	a.menuBar = ui.NewSignal(p.MenuBarOnly)
 	a.atLogin = ui.NewSignal(false)
 	a.settingErr = ui.NewSignal("")
+	a.sheetOpen = ui.NewSignal(false)
+	a.pairFail = ui.NewSignal(model.SheetNone)
 	if err := a.newClient(); err != nil {
 		return nil, err
 	}
@@ -214,6 +225,7 @@ func (a *App) apply(gen int, st osmo.State, snapshot bool) {
 	if s := st.Status; s != nil && !a.ctlPending.Peek() {
 		a.modeSel.Set(modeIndex(s.Mode))
 	}
+	a.followApproval(st)
 	if a.tray != nil {
 		a.tray.update()
 	}
@@ -305,6 +317,7 @@ func (a *App) finish(d opDone) {
 		a.keepSelection(res)
 	}
 	a.noteInUse(d.err, a.retry)
+	a.pairEnded(d.err, a.retry)
 	switch r.kind {
 	case osmo.OpSync:
 		a.syncEnd.Set(o)
@@ -492,9 +505,11 @@ func (a *App) controlOpened(gen int, k *osmo.Control, err error) {
 		if !errors.Is(err, context.Canceled) && !model.IsInUse(err) {
 			a.ctlProblem.Set(model.Describe(err))
 		}
+		a.pairEnded(err, a.openControl)
 		return
 	}
 	a.noteInUse(nil, nil)
+	a.pairEnded(nil, nil)
 	if gen != a.gen || !a.visible || a.quitting {
 		go k.Close() // no longer wanted
 		return
@@ -595,6 +610,67 @@ func modeIndex(m osmo.CameraMode) int {
 		}
 	}
 	return -1
+}
+
+// ---- Pairing ----
+
+// followApproval opens the pairing sheet as the camera starts asking, and
+// closes it as it stops (accepted, or the operation ended).
+func (a *App) followApproval(st osmo.State) {
+	if op := st.Op; op != nil && op.Approval != nil {
+		if !op.Approval.Until.Equal(a.apUntil) {
+			a.apUntil, a.apSince = op.Approval.Until, a.now.Peek()
+		}
+		a.apKind, a.apSeen = op.Kind, true
+		a.pairFail.Set(model.SheetNone)
+		a.sheetOpen.Set(true)
+		return
+	}
+	if a.pairFail.Peek() == model.SheetNone && a.sheetOpen.Peek() {
+		a.sheetOpen.Set(false)
+	}
+}
+
+// pairEnded: the attempt that may have waited for an approval ended. If the
+// camera declined (asked or not), or did not answer an approval the user saw,
+// the sheet says so and offers to try again.
+func (a *App) pairEnded(err error, retry func()) {
+	seen := a.apSeen
+	a.apSeen = false
+	if err == nil {
+		return
+	}
+	if s := model.PairFailure(err); s == model.SheetDeclined || s == model.SheetTimedOut && seen {
+		a.pairFail.Set(s)
+		a.pairRetry = retry
+		a.sheetOpen.Set(true)
+	}
+}
+
+// sheetClosed: the user closed the sheet (Cancel, Close, Escape or a click
+// beside it). Closing it while the camera waits cancels what waits.
+func (a *App) sheetClosed() {
+	if a.pairFail.Peek() != model.SheetNone {
+		a.pairFail.Set(model.SheetNone)
+		return
+	}
+	if op := a.state.Peek().Op; op != nil && op.Approval != nil {
+		if a.apKind == osmo.OpControl {
+			a.closeControl()
+		} else {
+			a.cancel()
+		}
+	}
+}
+
+// pairAgain: Try again on the sheet.
+func (a *App) pairAgain() {
+	retry := a.pairRetry
+	a.pairFail.Set(model.SheetNone)
+	a.sheetOpen.Set(false)
+	if retry != nil {
+		retry()
+	}
 }
 
 // ---- Window ----

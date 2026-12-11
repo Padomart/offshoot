@@ -238,3 +238,21 @@ func TestControlUnknownShowsDash(t *testing.T) {
 		t.Errorf("live: %+v", c)
 	}
 }
+
+func TestPairSheet(t *testing.T) {
+	st := osmo.State{Camera: cam(), Control: osmo.ControlOpening, Op: &osmo.Operation{ID: 3, Kind: osmo.OpSync,
+		Phase: osmo.PhaseConnectingRemote, Approval: &osmo.Approval{Code: 4821, Until: now.Add(34 * time.Second)}}}
+	p := MakePairSheet(st, SheetNone, now.Add(-26*time.Second), now)
+	if p.State != SheetWaiting || p.Code != "4821" || p.LeftText != "Waiting for the camera · 0:34" || p.Left < 0.56 || p.Left > 0.57 {
+		t.Errorf("waiting: %+v", p)
+	}
+	if p := MakePairSheet(osmo.State{Camera: cam()}, SheetDeclined, now, now); p.Title != "The camera declined" {
+		t.Errorf("declined: %+v", p)
+	}
+	if p := MakePairSheet(osmo.State{Camera: cam()}, SheetTimedOut, now, now); p.Title != "The camera didn't answer" {
+		t.Errorf("timed out: %+v", p)
+	}
+	if PairFailure(osmo.ErrRemoteRejected) != SheetDeclined || PairFailure(osmo.ErrInUse) != SheetNone {
+		t.Error("PairFailure")
+	}
+}

@@ -797,66 +797,6 @@ func (msgs Messages) PhaseOther(name string) string {
 	return Catalog.Format(msgs.locale, "phaseOther", map[string]any{"name": name})
 }
 
-// ApprovalTitle says "Confirm on the camera"
-// in the language the app shows.
-func ApprovalTitle() string {
-	return i18n.Say(func(l string) string { return In(l).ApprovalTitle() })
-}
-
-// ApprovalTitle says "Confirm on the camera"
-// in the language of msgs.
-func (msgs Messages) ApprovalTitle() string {
-	return Catalog.Format(msgs.locale, "approvalTitle", nil)
-}
-
-// ApprovalCodeLabel says "Code on the camera"
-// in the language the app shows.
-func ApprovalCodeLabel() string {
-	return i18n.Say(func(l string) string { return In(l).ApprovalCodeLabel() })
-}
-
-// ApprovalCodeLabel says "Code on the camera"
-// in the language of msgs.
-func (msgs Messages) ApprovalCodeLabel() string {
-	return Catalog.Format(msgs.locale, "approvalCodeLabel", nil)
-}
-
-// ApprovalBodyCode says "The camera asks on its screen whether to accept this computer. Accept it if it shows the same code."
-// in the language the app shows.
-func ApprovalBodyCode() string {
-	return i18n.Say(func(l string) string { return In(l).ApprovalBodyCode() })
-}
-
-// ApprovalBodyCode says "The camera asks on its screen whether to accept this computer. Accept it if it shows the same code."
-// in the language of msgs.
-func (msgs Messages) ApprovalBodyCode() string {
-	return Catalog.Format(msgs.locale, "approvalBodyCode", nil)
-}
-
-// ApprovalBody says "The camera asks on its screen whether to pair with this computer. Accept it there."
-// in the language the app shows.
-func ApprovalBody() string {
-	return i18n.Say(func(l string) string { return In(l).ApprovalBody() })
-}
-
-// ApprovalBody says "The camera asks on its screen whether to pair with this computer. Accept it there."
-// in the language of msgs.
-func (msgs Messages) ApprovalBody() string {
-	return Catalog.Format(msgs.locale, "approvalBody", nil)
-}
-
-// ApprovalFor says "For: {op}"
-// in the language the app shows.
-func ApprovalFor(op string) string {
-	return i18n.Say(func(l string) string { return In(l).ApprovalFor(op) })
-}
-
-// ApprovalFor says "For: {op}"
-// in the language of msgs.
-func (msgs Messages) ApprovalFor(op string) string {
-	return Catalog.Format(msgs.locale, "approvalFor", map[string]any{"op": op})
-}
-
 // ApprovalLeft says "{time} left"
 // in the language the app shows.
 func ApprovalLeft(time_ string) string {
@@ -3573,4 +3513,124 @@ func LiveLater() string {
 // in the language of msgs.
 func (msgs Messages) LiveLater() string {
 	return Catalog.Format(msgs.locale, "liveLater", nil)
+}
+
+// PairTitle says "Confirm on your camera"
+// in the language the app shows.
+func PairTitle() string {
+	return i18n.Say(func(l string) string { return In(l).PairTitle() })
+}
+
+// PairTitle says "Confirm on your camera"
+// in the language of msgs.
+func (msgs Messages) PairTitle() string {
+	return Catalog.Format(msgs.locale, "pairTitle", nil)
+}
+
+// PairBodyCode says "Check that the camera shows the same code, then tap Accept on the camera."
+// in the language the app shows.
+func PairBodyCode() string {
+	return i18n.Say(func(l string) string { return In(l).PairBodyCode() })
+}
+
+// PairBodyCode says "Check that the camera shows the same code, then tap Accept on the camera."
+// in the language of msgs.
+func (msgs Messages) PairBodyCode() string {
+	return Catalog.Format(msgs.locale, "pairBodyCode", nil)
+}
+
+// PairBody says "The camera asks on its screen whether to pair with this computer. Tap Accept on the camera."
+// in the language the app shows.
+func PairBody() string {
+	return i18n.Say(func(l string) string { return In(l).PairBody() })
+}
+
+// PairBody says "The camera asks on its screen whether to pair with this computer. Tap Accept on the camera."
+// in the language of msgs.
+func (msgs Messages) PairBody() string {
+	return Catalog.Format(msgs.locale, "pairBody", nil)
+}
+
+// PairLeft says "Waiting for the camera · {time}"
+// in the language the app shows.
+func PairLeft(time_ string) string {
+	return i18n.Say(func(l string) string { return In(l).PairLeft(time_) })
+}
+
+// PairLeft says "Waiting for the camera · {time}"
+// in the language of msgs.
+func (msgs Messages) PairLeft(time_ string) string {
+	return Catalog.Format(msgs.locale, "pairLeft", map[string]any{"time": time_})
+}
+
+// PairDeclined says "The camera declined"
+// in the language the app shows.
+func PairDeclined() string {
+	return i18n.Say(func(l string) string { return In(l).PairDeclined() })
+}
+
+// PairDeclined says "The camera declined"
+// in the language of msgs.
+func (msgs Messages) PairDeclined() string {
+	return Catalog.Format(msgs.locale, "pairDeclined", nil)
+}
+
+// PairDeclinedHint says "Nothing was changed. Try again and tap Accept on the camera screen."
+// in the language the app shows.
+func PairDeclinedHint() string {
+	return i18n.Say(func(l string) string { return In(l).PairDeclinedHint() })
+}
+
+// PairDeclinedHint says "Nothing was changed. Try again and tap Accept on the camera screen."
+// in the language of msgs.
+func (msgs Messages) PairDeclinedHint() string {
+	return Catalog.Format(msgs.locale, "pairDeclinedHint", nil)
+}
+
+// PairTimedOut says "The camera didn't answer"
+// in the language the app shows.
+func PairTimedOut() string {
+	return i18n.Say(func(l string) string { return In(l).PairTimedOut() })
+}
+
+// PairTimedOut says "The camera didn't answer"
+// in the language of msgs.
+func (msgs Messages) PairTimedOut() string {
+	return Catalog.Format(msgs.locale, "pairTimedOut", nil)
+}
+
+// PairTimedOutHint says "Wake the camera, keep it close to your Mac and try again."
+// in the language the app shows.
+func PairTimedOutHint() string {
+	return i18n.Say(func(l string) string { return In(l).PairTimedOutHint() })
+}
+
+// PairTimedOutHint says "Wake the camera, keep it close to your Mac and try again."
+// in the language of msgs.
+func (msgs Messages) PairTimedOutHint() string {
+	return Catalog.Format(msgs.locale, "pairTimedOutHint", nil)
+}
+
+// PairCodeLabel says "Code on the camera"
+// in the language the app shows.
+func PairCodeLabel() string {
+	return i18n.Say(func(l string) string { return In(l).PairCodeLabel() })
+}
+
+// PairCodeLabel says "Code on the camera"
+// in the language of msgs.
+func (msgs Messages) PairCodeLabel() string {
+	return Catalog.Format(msgs.locale, "pairCodeLabel", nil)
+}
+
+// Close says "Close"
+// in the language the app shows.
+func Close() string {
+	return i18n.Say(func(l string) string { return In(l).Close() })
+}
+
+// Close says "Close"
+// in the language of msgs.
+func (msgs Messages) Close() string {
+	return Catalog.Format(msgs.locale, "close", nil)
 }

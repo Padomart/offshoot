@@ -132,6 +132,14 @@ func (a *App) script(spec string) {
 				if m, err := osmo.ParseMode(arg); err == nil {
 					a.setMode(m)
 				}
+			case "sheet": // the pairing sheet's end: sheet=timedout shows "didn't answer" (the demo camera always answers)
+				f := model.SheetDeclined
+				if arg == "timedout" {
+					f = model.SheetTimedOut
+				}
+				a.pairFail.Set(f)
+				a.pairRetry = func() { a.syncNow(false) }
+				a.sheetOpen.Set(true)
 			case "hide":
 				a.closeWindow()
 			case "show":

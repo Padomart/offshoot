@@ -164,18 +164,6 @@
       }
     }
   },
-  "approvalTitle": "Confirm on the camera",
-  "approvalCodeLabel": "Code on the camera",
-  "approvalBodyCode": "The camera asks on its screen whether to accept this computer. Accept it if it shows the same code.",
-  "approvalBody": "The camera asks on its screen whether to pair with this computer. Accept it there.",
-  "approvalFor": "For: {op}",
-  "@approvalFor": {
-    "placeholders": {
-      "op": {
-        "type": "String"
-      }
-    }
-  },
   "approvalLeft": "{time} left",
   "@approvalLeft": {
     "placeholders": {
@@ -766,5 +754,22 @@
   "liveOffTitle": "Live view is off",
   "liveOffBody": "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on.",
   "liveStart": "Start live view",
-  "liveLater": "Live view is coming in a later version"
+  "liveLater": "Live view is coming in a later version",
+  "pairTitle": "Confirm on your camera",
+  "pairBodyCode": "Check that the camera shows the same code, then tap Accept on the camera.",
+  "pairBody": "The camera asks on its screen whether to pair with this computer. Tap Accept on the camera.",
+  "pairLeft": "Waiting for the camera · {time}",
+  "@pairLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pairDeclined": "The camera declined",
+  "pairDeclinedHint": "Nothing was changed. Try again and tap Accept on the camera screen.",
+  "pairTimedOut": "The camera didn't answer",
+  "pairTimedOutHint": "Wake the camera, keep it close to your Mac and try again.",
+  "pairCodeLabel": "Code on the camera",
+  "close": "Close"
 }

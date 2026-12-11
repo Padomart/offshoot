@@ -344,3 +344,62 @@ func controlPill(in ControlInput) Line {
 	}
 	return Line{L.CardNone(), Muted}
 }
+
+// Sheet is the pairing sheet's state.
+type Sheet int
+
+const (
+	SheetNone     Sheet = iota
+	SheetWaiting        // the camera asks on its screen
+	SheetDeclined       // the camera declined this computer
+	SheetTimedOut       // the camera did not answer in time
+)
+
+// PairFailure says whether an error ends an approval the user saw: declined
+// or not answered. Other errors show where they happened.
+func PairFailure(err error) Sheet {
+	switch osmo.ErrorKind(err) {
+	case "remote_rejected", "pairing_rejected":
+		return SheetDeclined
+	case "pairing_timeout", "no_remote_reply", "no_pair_reply":
+		return SheetTimedOut
+	}
+	return SheetNone
+}
+
+// PairSheet is the sheet over the window while the camera asks to accept
+// this computer, and after it declined or did not answer.
+type PairSheet struct {
+	State       Sheet
+	Title, Body string
+	Code        string  // "4821", "" when the camera shows none
+	Left        float64 // the countdown, 1..0
+	LeftText    string  // "Waiting for the camera · 0:34"
+}
+
+// MakePairSheet maps a pending approval (seen first at since) or, without one,
+// the failure that ended it.
+func MakePairSheet(st osmo.State, failed Sheet, since, now time.Time) PairSheet {
+	if ap := MakeApproval(st, now); ap.Shown {
+		p := PairSheet{State: SheetWaiting, Title: L.PairTitle(), Code: ap.Code, Body: L.PairBody()}
+		if ap.Code != "" {
+			p.Body = L.PairBodyCode()
+		}
+		if total := approvalOf(st).Until.Sub(since); total > 0 {
+			p.Left = min(max(float64(ap.Left)/float64(total), 0), 1)
+		}
+		if ap.Expired {
+			p.LeftText = L.ApprovalExpired()
+		} else {
+			p.LeftText = L.PairLeft(MinSec(ap.Left))
+		}
+		return p
+	}
+	switch failed {
+	case SheetDeclined:
+		return PairSheet{State: SheetDeclined, Title: L.PairDeclined(), Body: L.PairDeclinedHint()}
+	case SheetTimedOut:
+		return PairSheet{State: SheetTimedOut, Title: L.PairTimedOut(), Body: L.PairTimedOutHint()}
+	}
+	return PairSheet{}
+}

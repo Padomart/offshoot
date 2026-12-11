@@ -167,7 +167,6 @@ func (a *App) pageWith(title string, sub func() string, trailing func(), scroll 
 // notices: the amber Wi-Fi notice whenever this computer is (or may be) on the
 // camera's Wi-Fi, and the one saying another osmo-sync holds the camera.
 func (a *App) notices() {
-	a.approvalBanner()
 	wifi := ui.NewMemo(func() string { return model.WiFiNotice(a.state.Get(), a.cfg.IdleDisconnect) })
 	ui.Show(func() bool { return wifi.Get() != "" }, func() {
 		notice(wifi.Get, func() {

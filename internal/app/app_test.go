@@ -211,7 +211,7 @@ func TestApprovalShowsCode(t *testing.T) {
 	ap := a.state.Peek().Op.Approval
 	a.now.Set(ap.Until.Add(-30 * time.Second))
 	tt.Frame()
-	if !tt.HasText("Confirm on the camera") || !tt.HasText("0:30 left") || !tt.HasText(fourDigits(ap.Code)) {
+	if !tt.HasText("Confirm on your camera") || !tt.HasText("Waiting for the camera · 0:30") || !tt.HasText(fourDigits(ap.Code)) {
 		t.Errorf("approval: %q", tt.Texts())
 	}
 	a.now.Set(ap.Until.Add(time.Second))
@@ -225,8 +225,30 @@ func TestDenied(t *testing.T) {
 	a, tt := newTestApp(t, demo.Options{Deny: true})
 	a.tab.Set(TabCamera)
 	waitFor(t, tt, "the refusal", func() bool { return a.ctlProblem.Peek().Title != "" })
-	if !tt.HasText("The camera declined this computer") || !tt.HasText("Connect") {
+	if !tt.HasText("The camera declined") || !tt.HasText("Try again") || !a.sheetOpen.Peek() {
 		t.Errorf("denied: %q", tt.Texts())
+	}
+	// Close leaves the Camera view's own reason and Connect.
+	if err := tt.Click("Close"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if a.sheetOpen.Peek() || !tt.HasText("The camera declined this computer") || !tt.HasText("Connect") {
+		t.Errorf("after Close: %q", tt.Texts())
+	}
+}
+
+// Cancel on the sheet while the camera waits cancels what waits.
+func TestApprovalCancel(t *testing.T) {
+	a, tt := newTestApp(t, demo.Options{Approval: time.Hour})
+	a.tab.Set(TabCamera)
+	waitFor(t, tt, "the approval", func() bool { return a.sheetOpen.Peek() })
+	if err := tt.Click("Cancel"); err != nil {
+		t.Fatal(err)
+	}
+	waitFor(t, tt, "the cancel", func() bool { return a.ctlCancel == nil && a.state.Peek().Op == nil })
+	if a.sheetOpen.Peek() || a.pairFail.Peek() != model.SheetNone {
+		t.Errorf("sheet after Cancel: open %v, fail %v", a.sheetOpen.Peek(), a.pairFail.Peek())
 	}
 }
 
