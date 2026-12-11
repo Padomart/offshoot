@@ -10,11 +10,11 @@ MyGo is a pre-1.0 framework, so the version is pinned on purpose: a beta upgrade
 
 ## Status
 
-Milestone G1 is done: built and tested against the simulated camera (`osmotest`, from the core) and checked on an Osmo Action 5 Pro with macOS, except the first-pairing approval flow. Milestone G2 (installable builds for macOS, Windows and Linux) is in progress; Windows and Linux are not tested on hardware yet. Milestone G3 (live view with camera control, macOS) is built and tested on the simulated camera; it is not yet checked on the camera. The manual test lists are in [docs/TESTING.md](docs/TESTING.md). See also [Known gaps](#known-gaps).
+Milestone G1 is done: built and tested against the simulated camera (`osmotest`, from the core) and checked on an Osmo Action 5 Pro with macOS, except the first-pairing approval flow. Milestone G2 (installable builds for macOS, Windows and Linux) is in progress; Windows and Linux are not tested on hardware yet. Milestone G3 (live view with camera control, macOS) is done and checked on an Osmo Action 5 Pro with macOS. Version 0.1.0 is the first release. The manual test lists are in [docs/TESTING.md](docs/TESTING.md). See also [Known gaps](#known-gaps).
 
 ## Install
 
-Downloads come from the GitHub release. For now the releases are drafts in a private repository, so only people with access to the repository can see them.
+Downloads come from the repository's GitHub releases. The repository is private, so only people with access to it can see them.
 
 - macOS: the `.dmg` or the `.zip` (universal, Apple silicon and Intel).
 - Windows: the installer (`-setup.exe`) or the portable `.zip`, for x64 (amd64) or arm64.
@@ -108,7 +108,7 @@ CGO_ENABLED=0 go tool mygo build -platform windows/amd64,windows/arm64
 CGO_ENABLED=0 go tool mygo build -platform linux/amd64,linux/arm64
 ```
 
-Pushing a tag that starts with `v` runs the release workflow (`.github/workflows/release.yml`). It tests, builds for all three systems and creates a draft GitHub release with the files and a `checksums.txt` (SHA-256).
+Pushing a tag that starts with `v` runs the release workflow (`.github/workflows/release.yml`). It tests, builds for all three systems and creates a draft GitHub release with the files and a `checksums.txt` (SHA-256); it is published by hand once its files are checked.
 
 The macOS app is one universal build (Apple silicon and Intel) made on GitHub's Intel macOS runner, because the Apple-silicon runners are often unavailable. To try the Apple-silicon runner without a release: `gh workflow run release.yml -f macos=arm64` (the files are the run's artifacts). GitHub shows the `~` of a pre-release deb or rpm name as `.` (`offshoot_0.1.0.rc.2_amd64.deb`); the package's own version is `0.1.0~rc.2`, so it upgrades to 0.1.0.
 
