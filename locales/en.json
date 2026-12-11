@@ -501,8 +501,6 @@
   },
   "setCameraHint": "Cameras paired with osmo-sync on this computer.",
   "cameraBusy": "Close camera control and wait for transfers to end to change the camera.",
-  "setMenuBar": "Menu bar only (no Dock icon)",
-  "setMenuBarHint": "Offshoot keeps running in the menu bar when its window is closed.",
   "setLogin": "Start at login",
   "setLoginDemo": "Start at login is not available in demo mode.",
   "loginFailed": "Could not change start at login: {err}",
@@ -513,30 +511,7 @@
       }
     }
   },
-  "aboutVersion": "Version {version}",
-  "@aboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "aboutTagline": "Wireless footage transfer and remote control for the DJI Osmo Action 5 Pro.",
   "aboutUnofficial": "Unofficial, not affiliated with DJI.",
-  "aboutCoreTitle": "Built on osmo-sync",
-  "aboutCore": "Offshoot is built on osmo-sync {version}, the open-source core that talks to the camera over Bluetooth and Wi-Fi.",
-  "@aboutCore": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "aboutCoreLink": "osmo-sync on GitHub",
-  "aboutLicenses": "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file.",
-  "aboutLicensesLink": "Third-party licenses",
-  "aboutLicense": "Offshoot is free software under the MIT License.",
-  "aboutSource": "Offshoot on GitHub",
   "destTemp": "Temporary demo folder",
   "savingTo": "Saving to",
   "showInFinder": "Show in Finder",
@@ -714,5 +689,28 @@
         "type": "String"
       }
     }
-  }
+  },
+  "setDownloads": "Downloads",
+  "setChange": "Change…",
+  "setResumes": "Interrupted downloads resume from where they stopped.",
+  "setCameraLabel": "Camera to use",
+  "setApp": "App",
+  "setMenuBarTitle": "Menu bar only",
+  "setMenuBarNote": "Hide the Dock icon; Offshoot lives in the menu bar",
+  "setLoginNoteMac": "Opens quietly in the menu bar, no window",
+  "setLoginNoteTray": "Opens quietly in the tray, no window",
+  "aboutTitle": "About",
+  "aboutLine": "Offshoot {version} · core osmo-sync {core}",
+  "@aboutLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "core": {
+        "type": "String"
+      }
+    }
+  },
+  "linkLicenses": "Licenses",
+  "linkSource": "Source on GitHub"
 }

@@ -2411,30 +2411,6 @@ func (msgs Messages) CameraBusy() string {
 	return Catalog.Format(msgs.locale, "cameraBusy", nil)
 }
 
-// SetMenuBar says "Menu bar only (no Dock icon)"
-// in the language the app shows.
-func SetMenuBar() string {
-	return i18n.Say(func(l string) string { return In(l).SetMenuBar() })
-}
-
-// SetMenuBar says "Menu bar only (no Dock icon)"
-// in the language of msgs.
-func (msgs Messages) SetMenuBar() string {
-	return Catalog.Format(msgs.locale, "setMenuBar", nil)
-}
-
-// SetMenuBarHint says "Offshoot keeps running in the menu bar when its window is closed."
-// in the language the app shows.
-func SetMenuBarHint() string {
-	return i18n.Say(func(l string) string { return In(l).SetMenuBarHint() })
-}
-
-// SetMenuBarHint says "Offshoot keeps running in the menu bar when its window is closed."
-// in the language of msgs.
-func (msgs Messages) SetMenuBarHint() string {
-	return Catalog.Format(msgs.locale, "setMenuBarHint", nil)
-}
-
 // SetLogin says "Start at login"
 // in the language the app shows.
 func SetLogin() string {
@@ -2471,30 +2447,6 @@ func (msgs Messages) LoginFailed(err string) string {
 	return Catalog.Format(msgs.locale, "loginFailed", map[string]any{"err": err})
 }
 
-// AboutVersion says "Version {version}"
-// in the language the app shows.
-func AboutVersion(version string) string {
-	return i18n.Say(func(l string) string { return In(l).AboutVersion(version) })
-}
-
-// AboutVersion says "Version {version}"
-// in the language of msgs.
-func (msgs Messages) AboutVersion(version string) string {
-	return Catalog.Format(msgs.locale, "aboutVersion", map[string]any{"version": version})
-}
-
-// AboutTagline says "Wireless footage transfer and remote control for the DJI Osmo Action 5 Pro."
-// in the language the app shows.
-func AboutTagline() string {
-	return i18n.Say(func(l string) string { return In(l).AboutTagline() })
-}
-
-// AboutTagline says "Wireless footage transfer and remote control for the DJI Osmo Action 5 Pro."
-// in the language of msgs.
-func (msgs Messages) AboutTagline() string {
-	return Catalog.Format(msgs.locale, "aboutTagline", nil)
-}
-
 // AboutUnofficial says "Unofficial, not affiliated with DJI."
 // in the language the app shows.
 func AboutUnofficial() string {
@@ -2505,90 +2457,6 @@ func AboutUnofficial() string {
 // in the language of msgs.
 func (msgs Messages) AboutUnofficial() string {
 	return Catalog.Format(msgs.locale, "aboutUnofficial", nil)
-}
-
-// AboutCoreTitle says "Built on osmo-sync"
-// in the language the app shows.
-func AboutCoreTitle() string {
-	return i18n.Say(func(l string) string { return In(l).AboutCoreTitle() })
-}
-
-// AboutCoreTitle says "Built on osmo-sync"
-// in the language of msgs.
-func (msgs Messages) AboutCoreTitle() string {
-	return Catalog.Format(msgs.locale, "aboutCoreTitle", nil)
-}
-
-// AboutCore says "Offshoot is built on osmo-sync {version}, the open-source core that talks to the camera over Bluetooth and Wi-Fi."
-// in the language the app shows.
-func AboutCore(version string) string {
-	return i18n.Say(func(l string) string { return In(l).AboutCore(version) })
-}
-
-// AboutCore says "Offshoot is built on osmo-sync {version}, the open-source core that talks to the camera over Bluetooth and Wi-Fi."
-// in the language of msgs.
-func (msgs Messages) AboutCore(version string) string {
-	return Catalog.Format(msgs.locale, "aboutCore", map[string]any{"version": version})
-}
-
-// AboutCoreLink says "osmo-sync on GitHub"
-// in the language the app shows.
-func AboutCoreLink() string {
-	return i18n.Say(func(l string) string { return In(l).AboutCoreLink() })
-}
-
-// AboutCoreLink says "osmo-sync on GitHub"
-// in the language of msgs.
-func (msgs Messages) AboutCoreLink() string {
-	return Catalog.Format(msgs.locale, "aboutCoreLink", nil)
-}
-
-// AboutLicenses says "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file."
-// in the language the app shows.
-func AboutLicenses() string {
-	return i18n.Say(func(l string) string { return In(l).AboutLicenses() })
-}
-
-// AboutLicenses says "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file."
-// in the language of msgs.
-func (msgs Messages) AboutLicenses() string {
-	return Catalog.Format(msgs.locale, "aboutLicenses", nil)
-}
-
-// AboutLicensesLink says "Third-party licenses"
-// in the language the app shows.
-func AboutLicensesLink() string {
-	return i18n.Say(func(l string) string { return In(l).AboutLicensesLink() })
-}
-
-// AboutLicensesLink says "Third-party licenses"
-// in the language of msgs.
-func (msgs Messages) AboutLicensesLink() string {
-	return Catalog.Format(msgs.locale, "aboutLicensesLink", nil)
-}
-
-// AboutLicense says "Offshoot is free software under the MIT License."
-// in the language the app shows.
-func AboutLicense() string {
-	return i18n.Say(func(l string) string { return In(l).AboutLicense() })
-}
-
-// AboutLicense says "Offshoot is free software under the MIT License."
-// in the language of msgs.
-func (msgs Messages) AboutLicense() string {
-	return Catalog.Format(msgs.locale, "aboutLicense", nil)
-}
-
-// AboutSource says "Offshoot on GitHub"
-// in the language the app shows.
-func AboutSource() string {
-	return i18n.Say(func(l string) string { return In(l).AboutSource() })
-}
-
-// AboutSource says "Offshoot on GitHub"
-// in the language of msgs.
-func (msgs Messages) AboutSource() string {
-	return Catalog.Format(msgs.locale, "aboutSource", nil)
 }
 
 // DestTemp says "Temporary demo folder"
@@ -3273,4 +3141,160 @@ func ChooseFile(name string) string {
 // in the language of msgs.
 func (msgs Messages) ChooseFile(name string) string {
 	return Catalog.Format(msgs.locale, "chooseFile", map[string]any{"name": name})
+}
+
+// SetDownloads says "Downloads"
+// in the language the app shows.
+func SetDownloads() string {
+	return i18n.Say(func(l string) string { return In(l).SetDownloads() })
+}
+
+// SetDownloads says "Downloads"
+// in the language of msgs.
+func (msgs Messages) SetDownloads() string {
+	return Catalog.Format(msgs.locale, "setDownloads", nil)
+}
+
+// SetChange says "Change…"
+// in the language the app shows.
+func SetChange() string {
+	return i18n.Say(func(l string) string { return In(l).SetChange() })
+}
+
+// SetChange says "Change…"
+// in the language of msgs.
+func (msgs Messages) SetChange() string {
+	return Catalog.Format(msgs.locale, "setChange", nil)
+}
+
+// SetResumes says "Interrupted downloads resume from where they stopped."
+// in the language the app shows.
+func SetResumes() string {
+	return i18n.Say(func(l string) string { return In(l).SetResumes() })
+}
+
+// SetResumes says "Interrupted downloads resume from where they stopped."
+// in the language of msgs.
+func (msgs Messages) SetResumes() string {
+	return Catalog.Format(msgs.locale, "setResumes", nil)
+}
+
+// SetCameraLabel says "Camera to use"
+// in the language the app shows.
+func SetCameraLabel() string {
+	return i18n.Say(func(l string) string { return In(l).SetCameraLabel() })
+}
+
+// SetCameraLabel says "Camera to use"
+// in the language of msgs.
+func (msgs Messages) SetCameraLabel() string {
+	return Catalog.Format(msgs.locale, "setCameraLabel", nil)
+}
+
+// SetApp says "App"
+// in the language the app shows.
+func SetApp() string {
+	return i18n.Say(func(l string) string { return In(l).SetApp() })
+}
+
+// SetApp says "App"
+// in the language of msgs.
+func (msgs Messages) SetApp() string {
+	return Catalog.Format(msgs.locale, "setApp", nil)
+}
+
+// SetMenuBarTitle says "Menu bar only"
+// in the language the app shows.
+func SetMenuBarTitle() string {
+	return i18n.Say(func(l string) string { return In(l).SetMenuBarTitle() })
+}
+
+// SetMenuBarTitle says "Menu bar only"
+// in the language of msgs.
+func (msgs Messages) SetMenuBarTitle() string {
+	return Catalog.Format(msgs.locale, "setMenuBarTitle", nil)
+}
+
+// SetMenuBarNote says "Hide the Dock icon; Offshoot lives in the menu bar"
+// in the language the app shows.
+func SetMenuBarNote() string {
+	return i18n.Say(func(l string) string { return In(l).SetMenuBarNote() })
+}
+
+// SetMenuBarNote says "Hide the Dock icon; Offshoot lives in the menu bar"
+// in the language of msgs.
+func (msgs Messages) SetMenuBarNote() string {
+	return Catalog.Format(msgs.locale, "setMenuBarNote", nil)
+}
+
+// SetLoginNoteMac says "Opens quietly in the menu bar, no window"
+// in the language the app shows.
+func SetLoginNoteMac() string {
+	return i18n.Say(func(l string) string { return In(l).SetLoginNoteMac() })
+}
+
+// SetLoginNoteMac says "Opens quietly in the menu bar, no window"
+// in the language of msgs.
+func (msgs Messages) SetLoginNoteMac() string {
+	return Catalog.Format(msgs.locale, "setLoginNoteMac", nil)
+}
+
+// SetLoginNoteTray says "Opens quietly in the tray, no window"
+// in the language the app shows.
+func SetLoginNoteTray() string {
+	return i18n.Say(func(l string) string { return In(l).SetLoginNoteTray() })
+}
+
+// SetLoginNoteTray says "Opens quietly in the tray, no window"
+// in the language of msgs.
+func (msgs Messages) SetLoginNoteTray() string {
+	return Catalog.Format(msgs.locale, "setLoginNoteTray", nil)
+}
+
+// AboutTitle says "About"
+// in the language the app shows.
+func AboutTitle() string {
+	return i18n.Say(func(l string) string { return In(l).AboutTitle() })
+}
+
+// AboutTitle says "About"
+// in the language of msgs.
+func (msgs Messages) AboutTitle() string {
+	return Catalog.Format(msgs.locale, "aboutTitle", nil)
+}
+
+// AboutLine says "Offshoot {version} · core osmo-sync {core}"
+// in the language the app shows.
+func AboutLine(version string, core string) string {
+	return i18n.Say(func(l string) string { return In(l).AboutLine(version, core) })
+}
+
+// AboutLine says "Offshoot {version} · core osmo-sync {core}"
+// in the language of msgs.
+func (msgs Messages) AboutLine(version string, core string) string {
+	return Catalog.Format(msgs.locale, "aboutLine", map[string]any{"version": version, "core": core})
+}
+
+// LinkLicenses says "Licenses"
+// in the language the app shows.
+func LinkLicenses() string {
+	return i18n.Say(func(l string) string { return In(l).LinkLicenses() })
+}
+
+// LinkLicenses says "Licenses"
+// in the language of msgs.
+func (msgs Messages) LinkLicenses() string {
+	return Catalog.Format(msgs.locale, "linkLicenses", nil)
+}
+
+// LinkSource says "Source on GitHub"
+// in the language the app shows.
+func LinkSource() string {
+	return i18n.Say(func(l string) string { return In(l).LinkSource() })
+}
+
+// LinkSource says "Source on GitHub"
+// in the language of msgs.
+func (msgs Messages) LinkSource() string {
+	return Catalog.Format(msgs.locale, "linkSource", nil)
 }

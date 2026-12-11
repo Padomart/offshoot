@@ -290,3 +290,18 @@ func itoa(n int) string {
 	}
 	return string(b)
 }
+
+// Settings shows its cards, and the login switch is disabled in demo.
+func TestSettingsPane(t *testing.T) {
+	a, tt := newTestApp(t, demo.Options{})
+	a.tab.Set(TabSettings)
+	tt.Frame()
+	for _, want := range []string{"Camera to use", "Temporary demo folder", "Start at login", "Unofficial, not affiliated with DJI."} {
+		if !tt.HasText(want) {
+			t.Errorf("no %q in %q", want, tt.Texts())
+		}
+	}
+	if el, ok := tt.AccessByRole(ui.RoleSwitch, "Start at login"); !ok || !el.Disabled {
+		t.Errorf("login switch in demo: %+v, %v", el, ok)
+	}
+}

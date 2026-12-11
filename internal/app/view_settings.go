@@ -1,6 +1,7 @@
 package app
 
 import (
+	"os"
 	"runtime"
 
 	"github.com/Padomart/osmo-sync/pkg/osmo"
@@ -8,6 +9,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
+	"github.com/Padomart/offshoot/internal/model"
 	L "github.com/Padomart/offshoot/locales"
 )
 
@@ -132,60 +134,101 @@ func (a *App) setAtLogin() {
 	a.settingErr.Set("")
 }
 
-// settingsPane: destination, camera, menu bar only, start at login.
-func (a *App) settingsPane() {
-	ui.Column().Style(pane).Children(func() {
-		ui.Column().Style(card).Children(func() {
-			ui.Text(L.SetDest()).Style(strong)
-			ui.Row().Style(row).Children(func() {
-				ui.Text(a.dest).Style(small, oneLine)
-				button(L.SetChoose()).OnClick(a.chooseDest)
-			})
-			ui.Text(L.SetDestShared()).Style(muted)
+var (
+	fieldS  = s.Of(s.Height(40), s.Radius(9), s.FontSize(14))
+	selectS = s.Of(fieldS, s.Width(s.Fill), s.Background(tBgSurface), s.BorderWidth(1), s.BorderColor(tBorderCtl), s.TextColor(tText),
+		s.Disabled(s.Background(tDisabledBg), s.TextColor(tDisabledFg), s.Cursor(s.CursorNotAllowed)))
+	switchS = s.Of(s.Width(44), s.Height(26), s.Radius(13), s.Padding(3), s.NoShrink(true),
+		s.Direction(s.Horizontal), s.Align(s.Center), s.Justify(s.Start),
+		s.Background(tSwitchOff), s.Cursor(s.CursorPointer),
+		s.Checked(s.Background(tAccent), s.Justify(s.End)),
+		s.Disabled(s.Opacity(0.5), s.Cursor(s.CursorNotAllowed)))
+	knobS = s.Of(s.Width(20), s.Height(20), s.Radius(10), s.Background(s.Hex("#FFFFFF")),
+		s.Shadow(s.BoxShadow{Y: 1, Blur: 3, Color: s.RGBA(0, 0, 0, 0.3)}))
+)
+
+// switchRow is a row of the App card: a label with a hint, and a switch.
+func switchRow(label string, hint func() string, on *ui.Signal[bool], disabled func() bool, change func()) {
+	ui.Row().Style(rowS, s.Gap(16), s.Padding(12, 0), s.BorderWidth(1, 0, 0, 0), s.BorderColor(tDivider)).Children(func() {
+		ui.Column().Style(s.Gap(2), s.Grow(1), s.MinWidth(0)).Children(func() {
+			ui.Text(label).Style(tyBody)
+			ui.Text(hint).Style(tyCap)
 		})
-		ui.Column().Style(card).Children(func() {
-			ui.Text(L.SetCamera()).Style(strong)
-			ui.Select(a.cameraSel, a.cameraOptions).Label(L.SetCamera()).
-				Disabled(func() bool { return !a.canSwitchCamera() }).OnChange(a.chooseCamera)
-			ui.Text(func() string {
-				if !a.canSwitchCamera() {
-					return L.CameraBusy()
-				}
-				return L.SetCameraHint()
-			}).Style(muted)
-		})
-		ui.Column().Style(card).Children(func() {
-			ui.Show(func() bool { return runtime.GOOS == "darwin" }, func() {
-				ui.Switch(a.menuBar, L.SetMenuBar()).OnChange(a.setMenuBarOnly)
-				ui.Text(L.SetMenuBarHint()).Style(muted)
-			})
-			ui.Switch(a.atLogin, L.SetLogin()).Disabled(a.cfg.Demo).OnChange(a.setAtLogin)
-			ui.Show(func() bool { return a.cfg.Demo }, func() { ui.Text(L.SetLoginDemo()).Style(muted) })
-		})
-		ui.Text(a.settingErr).Style(small, s.TextColor(s.Palette.Danger))
-		a.aboutPane()
+		sw := ui.SwitchBase(on).Style(switchS).Label(label).OnChange(change)
+		if disabled != nil {
+			sw.Disabled(disabled)
+		}
+		sw.Children(func() { ui.Box().Style(knobS) })
 	})
 }
 
-// aboutPane: what Offshoot is, whose work it builds on, the licenses.
-func (a *App) aboutPane() {
-	ui.Column().Style(pane).Children(func() {
-		ui.Column().Style(card).Children(func() {
-			ui.Text(L.AppName()).Style(title)
-			ui.Text(L.AboutVersion(a.cfg.Version)).Style(muted)
-			ui.Text(L.AboutTagline()).Style(small)
-			ui.Text(L.AboutUnofficial()).Style(strong)
-		})
-		ui.Column().Style(card).Children(func() {
-			ui.Text(L.AboutCoreTitle()).Style(strong)
-			ui.Text(L.AboutCore(a.cfg.CoreVersion)).Style(small)
-			ui.Link(L.AboutCoreLink(), "https://github.com/Padomart/osmo-sync")
-			ui.Text(L.AboutLicenses()).Style(small)
-			ui.Link(L.AboutLicensesLink(), "https://github.com/Padomart/osmo-sync/blob/"+a.cfg.CoreVersion+"/THIRD_PARTY_LICENSES")
-		})
-		ui.Column().Style(card).Children(func() {
-			ui.Text(L.AboutLicense()).Style(small)
-			ui.Link(L.AboutSource(), "https://github.com/Padomart/offshoot")
+// settingsPane: camera, downloads, the app's switches and About.
+func (a *App) settingsPane() {
+	home, _ := os.UserHomeDir()
+	friendly := ui.NewMemo(func() string { return model.FriendlyPath(a.dest.Get(), home, os.TempDir()) })
+	a.page(L.TabSettings(), nil, true, func() {
+		ui.Box().Style(s.Columns(s.Repeat(2, s.Fr(1))), s.Gap(16), s.Align(s.Start)).Children(func() {
+			ui.Column().Style(s.Gap(16), s.MinWidth(0)).Children(func() {
+				ui.Column().Style(cardS, s.Padding(20), s.Gap(14)).Children(func() {
+					ui.Text(L.SetCamera()).Style(tyH2)
+					ui.Column().Style(s.Gap(6)).Children(func() {
+						ui.Text(L.SetCameraLabel()).Style(tySmall)
+						ui.Select(a.cameraSel, a.cameraOptions).Label(L.SetCameraLabel()).Style(selectS).
+							Disabled(func() bool { return !a.canSwitchCamera() }).OnChange(a.chooseCamera)
+					})
+					ui.Text(func() string {
+						if !a.canSwitchCamera() {
+							return L.CameraBusy()
+						}
+						return L.SetCameraHint()
+					}).Style(tySmall)
+				})
+				ui.Column().Style(cardS, s.Padding(20), s.Gap(14)).Children(func() {
+					ui.Text(L.SetDownloads()).Style(tyH2)
+					ui.Row().Style(rowS).Children(func() {
+						ui.Row().Style(fieldS, s.Background(tBgMuted), s.Padding(0, 12), s.Gap(8), s.Align(s.Center), s.Grow(1), s.MinWidth(0)).Children(func() {
+							ui.Icon(icFolder).Style(s.Width(16), s.Height(16), s.NoShrink(true), s.TextColor(tTextMuted))
+							ui.Text(friendly).Style(tyBody, oneLine).Tooltip(a.dest)
+						})
+						ui.Button(L.SetChange()).Style(btnSecondary, s.Height(40)).OnClick(a.chooseDest)
+					})
+					ui.Column().Style(s.Gap(4)).Children(func() {
+						ui.Text(L.SetResumes()).Style(tySmall)
+						ui.Text(L.SetDestShared()).Style(tySmall)
+					})
+				})
+			})
+			ui.Column().Style(s.Gap(16), s.MinWidth(0)).Children(func() {
+				ui.Column().Style(cardS, s.Padding(8, 20), s.Gap(0)).Children(func() {
+					ui.Text(L.SetApp()).Style(tyH2, s.Margin(12, 0, 4, 0))
+					if runtime.GOOS == "darwin" {
+						switchRow(L.SetMenuBarTitle(), func() string { return L.SetMenuBarNote() }, a.menuBar, nil, a.setMenuBarOnly)
+					}
+					note := L.SetLoginNoteTray()
+					if runtime.GOOS == "darwin" {
+						note = L.SetLoginNoteMac()
+					}
+					switchRow(L.SetLogin(), func() string {
+						if a.cfg.Demo {
+							return L.SetLoginDemo()
+						}
+						return note
+					}, a.atLogin, func() bool { return a.cfg.Demo }, a.setAtLogin)
+					ui.Show(func() bool { return a.settingErr.Get() != "" }, func() {
+						ui.Text(a.settingErr).Style(tyDanger, s.Padding(12, 0))
+					})
+				})
+				ui.Column().Style(cardS, s.Padding(20), s.Gap(6)).Children(func() {
+					ui.Text(L.AboutTitle()).Style(tyH2, s.Margin(0, 0, 4, 0))
+					ui.Text(L.AboutLine(a.cfg.Version, a.cfg.CoreVersion)).Style(tyBody)
+					ui.Text(L.AboutUnofficial()).Style(tySmall)
+					ui.Row().Style(s.Gap(6), s.FontSize(13), s.TextColor(tTextMuted)).Children(func() {
+						ui.Link(L.LinkLicenses(), "https://github.com/Padomart/osmo-sync/blob/"+a.cfg.CoreVersion+"/THIRD_PARTY_LICENSES").Style(linkS)
+						ui.Text("·")
+						ui.Link(L.LinkSource(), "https://github.com/Padomart/offshoot").Style(linkS)
+					})
+				})
+			})
 		})
 	})
 }
