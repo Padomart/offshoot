@@ -26,6 +26,8 @@ type Options struct {
 	// BusyFor makes another osmo-sync hold the camera for this long from the
 	// start (0: nobody does).
 	BusyFor time.Duration
+	// LiveErr makes live view fail as it opens the datalink (tests).
+	LiveErr error
 }
 
 // Demo is a simulated camera and its config directory.
@@ -54,13 +56,8 @@ func New(o Options) (*Demo, error) {
 		d.Close()
 		return nil, fmt.Errorf("demo: %w", err)
 	}
-	if o.Approval > 0 {
-		d.Transport, err = withApproval(o.Scale, o.Approval)
-		if err != nil {
-			return fail(err)
-		}
-	} else {
-		d.Transport = osmotest.Demo(o.Scale)
+	if d.Transport, err = camera(o.Scale, o.Approval, o.LiveErr); err != nil {
+		return fail(err)
 	}
 	d.closers = append(d.closers, d.Transport.Close)
 	if o.Deny {
@@ -80,10 +77,12 @@ func New(o Options) (*Demo, error) {
 	return d, nil
 }
 
-// withApproval is the demo camera, but one that takes approval to accept a
-// remote. osmotest.Demo's files are only reachable by listing it, which a
-// client does in no time at scale 0.
-func withApproval(scale float64, wait time.Duration) (*osmotest.Transport, error) {
+// camera is osmotest.Demo's camera with what that one lacks: approval to accept
+// a remote, if wait is set, and a live preview paced as the A5P's (30 frames a
+// second, a keyframe every second, a photo pausing it about 2 s). osmotest.Demo's
+// files are only reachable by listing it, which a client does in no time at
+// scale 0.
+func camera(scale float64, wait time.Duration, liveErr error) (*osmotest.Transport, error) {
 	src := osmotest.Demo(0)
 	defer src.Close()
 	dir, err := os.MkdirTemp("", "offshoot-demo-list-")
@@ -105,7 +104,8 @@ func withApproval(scale float64, wait time.Duration) (*osmotest.Transport, error
 		ScanDelay: d(1.2), WakeDelay: d(1.6), JoinDelay: d(3.5), OpenDelay: d(0.8),
 		ListDelay: d(1.5), RestoreDelay: d(1.5), BytesPerSec: int64(float64(55<<20) / scale),
 		RemoteDelay: d(1.2), StatusEvery: d(0.5), ModeSwitchTime: d(1.2), PhotoTime: d(1),
-		ApprovalDelay: wait,
+		ApprovalDelay:  wait,
+		LiveFrameEvery: time.Second / 30, LiveKeyEvery: clipGOP, LivePhotoPause: d(1), LiveErr: liveErr,
 	}), nil
 }
 
