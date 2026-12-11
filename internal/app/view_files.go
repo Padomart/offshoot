@@ -70,7 +70,7 @@ func (a *App) filesPane() {
 	}
 	storage := func() {
 		ui.Show(func() bool { return a.listed.Get() && both.Get() }, func() {
-			segmented(a.showStore, L.StorageLabel(), []string{L.StorageAll(), L.StorageSD(), L.StorageInternal()}, segGroupS, segItemS)
+			segmented(a.showStore, L.StorageLabel(), []string{L.StorageAll(), L.StorageSD(), L.StorageInternal()}, segGroupS, segItemS, nil)
 		})
 	}
 	a.pageWith(L.TabFiles(), summary, storage, false, func() {
@@ -131,7 +131,7 @@ func (a *App) filesToolbar(can func() model.Button) {
 				Style(s.Grow(1), s.MinWidth(0), s.BorderWidth(0), s.Background(s.Transparent), s.Padding(0), s.FontSize(14),
 					s.TextColor(tText), s.Focused(s.Shadow([]s.BoxShadow(nil))))
 		})
-		segmented(a.showKind, L.ShowAll(), []string{L.ShowAll(), L.ShowVideos(), L.ShowPhotos()}, chipGroupS, chipS)
+		segmented(a.showKind, L.ShowAll(), []string{L.ShowAll(), L.ShowVideos(), L.ShowPhotos()}, chipGroupS, chipS, nil)
 		ui.Button(L.FilesReload()).Style(btnSecondary, s.Height(38)).
 			Disabled(func() bool { return !can().Enabled }).Tooltip(func() string { return can().Reason }).
 			OnClick(a.listFiles)

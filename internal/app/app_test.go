@@ -118,7 +118,7 @@ func TestControlSuspendedBySync(t *testing.T) {
 	a, tt := newTestApp(t, demo.Options{})
 	a.tab.Set(TabCamera)
 	waitFor(t, tt, "control", func() bool { return a.state.Peek().Control == osmo.ControlLive && a.state.Peek().Status != nil })
-	if !tt.HasText("Start recording") || !tt.HasText("Live") {
+	if _, ok := tt.AccessByRole(ui.RoleButton, "Start recording"); !ok || !tt.HasText("Bluetooth · ready") {
 		t.Fatalf("live control: %q", tt.Texts())
 	}
 	a.syncNow(false)
@@ -152,8 +152,20 @@ func TestShutterAndMode(t *testing.T) {
 	if err := tt.Click("Start recording"); err != nil {
 		t.Fatal(err)
 	}
+	// Until the camera's status confirms, the shutter says so and waits.
+	if !a.state.Peek().Status.Recording {
+		if el, ok := tt.AccessByRole(ui.RoleButton, "Starting…"); !ok || !el.Disabled || tt.HasText("Recording · press to stop") {
+			t.Errorf("before the camera confirms: %+v; texts %q", el, tt.Texts())
+		}
+	}
 	waitFor(t, tt, "recording", func() bool { s := a.state.Peek().Status; return s.Recording && !a.ctlPending.Peek() })
-	if !tt.HasText("● REC 0:00:0") || !tt.HasText("Stop recording to change the mode") {
+	if el, ok := tt.AccessByRole(ui.RoleRadio, "Photo"); !ok || !el.Disabled {
+		t.Errorf("modes while recording: %+v", el)
+	}
+	if b := model.CanSync(a.state.Peek(), a.busy.Peek(), a.now.Peek()); b.Enabled || b.Reason != "The camera is recording — stop it first" {
+		t.Errorf("sync while recording: %+v", b)
+	}
+	if !tt.HasText("REC 0:00:0") || !tt.HasText("Recording · press to stop") || !tt.HasText("Stop recording to change the mode") {
 		t.Errorf("recording: %q", tt.Texts())
 	}
 	if err := tt.Click("Stop recording"); err != nil {

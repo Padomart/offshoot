@@ -65,28 +65,29 @@ type App struct {
 	cleaned     bool
 
 	// Signals (main thread).
-	state      *ui.Signal[osmo.State]
-	now        *ui.Signal[time.Time]
-	busy       *ui.Signal[bool]   // the app runs an operation
-	inUse      *ui.Signal[string] // another osmo-sync holds the camera: its message
-	tab        *ui.Signal[int]
-	syncEnd    *ui.Signal[*model.Outcome]
-	filesEnd   *ui.Signal[*model.Outcome]
-	files      *ui.Signal[[]fileRow]
-	listed     *ui.Signal[bool]
-	sel        *ui.Set[string]
-	showKind   *ui.Signal[int]    // Files: all, videos, photos
-	showStore  *ui.Signal[int]    // Files: all storage, SD card, internal
-	query      *ui.Signal[string] // Files: the filter's text
-	ctlPending *ui.Signal[bool]
-	ctlProblem *ui.Signal[model.Problem]
-	modeSel    *ui.Signal[int]
-	dest       *ui.Signal[string]
-	known      *ui.Signal[[]osmo.KnownCamera]
-	cameraSel  *ui.Signal[string]
-	menuBar    *ui.Signal[bool]
-	atLogin    *ui.Signal[bool]
-	settingErr *ui.Signal[string]
+	state       *ui.Signal[osmo.State]
+	now         *ui.Signal[time.Time]
+	busy        *ui.Signal[bool]   // the app runs an operation
+	inUse       *ui.Signal[string] // another osmo-sync holds the camera: its message
+	tab         *ui.Signal[int]
+	syncEnd     *ui.Signal[*model.Outcome]
+	filesEnd    *ui.Signal[*model.Outcome]
+	files       *ui.Signal[[]fileRow]
+	listed      *ui.Signal[bool]
+	sel         *ui.Set[string]
+	showKind    *ui.Signal[int]    // Files: all, videos, photos
+	showStore   *ui.Signal[int]    // Files: all storage, SD card, internal
+	query       *ui.Signal[string] // Files: the filter's text
+	ctlPending  *ui.Signal[bool]
+	ctlShooting *ui.Signal[osmo.ShutterAction] // the shutter's action being sent
+	ctlProblem  *ui.Signal[model.Problem]
+	modeSel     *ui.Signal[int]
+	dest        *ui.Signal[string]
+	known       *ui.Signal[[]osmo.KnownCamera]
+	cameraSel   *ui.Signal[string]
+	menuBar     *ui.Signal[bool]
+	atLogin     *ui.Signal[bool]
+	settingErr  *ui.Signal[string]
 }
 
 // Tabs, in the order the window shows them.
@@ -144,6 +145,7 @@ func New(cfg Config, post func(func())) (*App, error) {
 	a.showStore = ui.NewSignal(model.StorageAll)
 	a.query = ui.NewSignal("")
 	a.ctlPending = ui.NewSignal(false)
+	a.ctlShooting = ui.NewSignal(osmo.ShutterAction(0))
 	a.ctlProblem = ui.NewSignal(model.Problem{})
 	a.modeSel = ui.NewSignal(-1)
 	a.dest = ui.NewSignal("")
@@ -524,13 +526,15 @@ func (a *App) closeControl() {
 	}
 }
 
-// command sends one control command.
-func (a *App) command(fn func(ctx context.Context, k *osmo.Control) error) {
+// command sends one control command; shooting is the shutter's action it
+// sends (0 for none).
+func (a *App) command(shooting osmo.ShutterAction, fn func(ctx context.Context, k *osmo.Control) error) {
 	k := a.ctl
 	if k == nil || a.ctlPending.Peek() {
 		return
 	}
 	a.ctlPending.Set(true)
+	a.ctlShooting.Set(shooting)
 	a.ctlProblem.Set(model.Problem{})
 	go func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -538,6 +542,7 @@ func (a *App) command(fn func(ctx context.Context, k *osmo.Control) error) {
 		err := fn(ctx, k)
 		a.post(func() {
 			a.ctlPending.Set(false)
+			a.ctlShooting.Set(0)
 			if err != nil {
 				a.ctlProblem.Set(model.Describe(err))
 			}
@@ -548,9 +553,24 @@ func (a *App) command(fn func(ctx context.Context, k *osmo.Control) error) {
 	}()
 }
 
+// shutter does what the camera's shutter button does in the state shown: the
+// view says "Starting…" until the core returns, which for a recording is once
+// the camera's status confirms it.
 func (a *App) shutter() {
-	a.command(func(ctx context.Context, k *osmo.Control) error {
-		_, _, err := k.Shutter(ctx)
+	act := osmo.ShutterStartRecording
+	if s := a.state.Peek().Status; s != nil {
+		act = s.ShutterAction()
+	}
+	a.command(act, func(ctx context.Context, k *osmo.Control) error {
+		var err error
+		switch act {
+		case osmo.ShutterTakePhoto:
+			_, err = k.Photo(ctx)
+		case osmo.ShutterStopRecording:
+			_, err = k.Record(ctx, osmo.RecordStop)
+		default:
+			_, err = k.Record(ctx, osmo.RecordStart)
+		}
 		return err
 	})
 }
@@ -559,7 +579,7 @@ func (a *App) setMode(m osmo.CameraMode) {
 	if s := a.state.Peek().Status; s != nil && s.Mode == m {
 		return
 	}
-	a.command(func(ctx context.Context, k *osmo.Control) error {
+	a.command(0, func(ctx context.Context, k *osmo.Control) error {
 		_, err := k.SetMode(ctx, m)
 		return err
 	})

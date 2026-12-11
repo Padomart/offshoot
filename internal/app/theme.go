@@ -195,12 +195,16 @@ var (
 )
 
 // segmented is the design's segmented control over sel: a track with the
-// chosen segment raised. Style the group (returned) to disable it.
-func segmented(sel *ui.Signal[int], label string, labels []string, group, item s.Attr) *ui.SegmentedParts {
+// chosen segment raised; disabled (nil for never) disables every segment.
+func segmented(sel *ui.Signal[int], label string, labels []string, group, item s.Attr, disabled func() bool) *ui.SegmentedParts {
 	seg := ui.SegmentedBase(sel)
 	seg.Group.Style(group).Label(label).Children(func() {
 		for _, l := range labels {
-			seg.Segment().Style(item).Label(l).Children(func() { ui.Text(l) })
+			it := seg.Segment().Style(item).Label(l)
+			if disabled != nil {
+				it.Disabled(disabled)
+			}
+			it.Children(func() { ui.Text(l) })
 		}
 	})
 	return seg

@@ -400,10 +400,10 @@
   },
   "modeVideo": "Video",
   "modePhoto": "Photo",
-  "modeSlowMotion": "Slow motion",
+  "modeSlowMotion": "Slow-mo",
   "modeTimelapse": "Timelapse",
   "modeHyperlapse": "Hyperlapse",
-  "modeSuperNight": "Low light",
+  "modeSuperNight": "SuperNight",
   "modeLive": "Live stream",
   "modeUvc": "Webcam",
   "modeTracking": "Tracking",
@@ -712,5 +712,59 @@
     }
   },
   "linkLicenses": "Licenses",
-  "linkSource": "Source on GitHub"
+  "linkSource": "Source on GitHub",
+  "shootRecord": "Record",
+  "shootStartHint": "Starts a recording on the camera",
+  "shootStopHint": "Recording · press to stop",
+  "shootPhotoHint": "Saves to the camera",
+  "shootStarting": "Starting…",
+  "shootStopping": "Stopping…",
+  "shootTaking": "Taking photo…",
+  "shootWaiting": "Waiting for the camera to confirm",
+  "photosLeft": "{n, plural, one {# photo} other {# photos}}",
+  "@photosLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutes": "{h} h {m} m",
+  "@hoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "minutes": "{m} m",
+  "@minutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "pillReady": "Bluetooth · ready",
+  "pillPaused": "Paused · Wi-Fi in use",
+  "pillApproval": "Waiting for approval",
+  "statBattery": "Battery",
+  "statSpace": "Space left",
+  "statMode": "Mode",
+  "statVideo": "Video",
+  "recBadge": "REC {time}",
+  "@recBadge": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveOffTitle": "Live view is off",
+  "liveOffBody": "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on.",
+  "liveStart": "Start live view",
+  "liveLater": "Live view is coming in a later version"
 }

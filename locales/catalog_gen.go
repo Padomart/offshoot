@@ -1811,13 +1811,13 @@ func (msgs Messages) ModePhoto() string {
 	return Catalog.Format(msgs.locale, "modePhoto", nil)
 }
 
-// ModeSlowMotion says "Slow motion"
+// ModeSlowMotion says "Slow-mo"
 // in the language the app shows.
 func ModeSlowMotion() string {
 	return i18n.Say(func(l string) string { return In(l).ModeSlowMotion() })
 }
 
-// ModeSlowMotion says "Slow motion"
+// ModeSlowMotion says "Slow-mo"
 // in the language of msgs.
 func (msgs Messages) ModeSlowMotion() string {
 	return Catalog.Format(msgs.locale, "modeSlowMotion", nil)
@@ -1847,13 +1847,13 @@ func (msgs Messages) ModeHyperlapse() string {
 	return Catalog.Format(msgs.locale, "modeHyperlapse", nil)
 }
 
-// ModeSuperNight says "Low light"
+// ModeSuperNight says "SuperNight"
 // in the language the app shows.
 func ModeSuperNight() string {
 	return i18n.Say(func(l string) string { return In(l).ModeSuperNight() })
 }
 
-// ModeSuperNight says "Low light"
+// ModeSuperNight says "SuperNight"
 // in the language of msgs.
 func (msgs Messages) ModeSuperNight() string {
 	return Catalog.Format(msgs.locale, "modeSuperNight", nil)
@@ -3297,4 +3297,280 @@ func LinkSource() string {
 // in the language of msgs.
 func (msgs Messages) LinkSource() string {
 	return Catalog.Format(msgs.locale, "linkSource", nil)
+}
+
+// ShootRecord says "Record"
+// in the language the app shows.
+func ShootRecord() string {
+	return i18n.Say(func(l string) string { return In(l).ShootRecord() })
+}
+
+// ShootRecord says "Record"
+// in the language of msgs.
+func (msgs Messages) ShootRecord() string {
+	return Catalog.Format(msgs.locale, "shootRecord", nil)
+}
+
+// ShootStartHint says "Starts a recording on the camera"
+// in the language the app shows.
+func ShootStartHint() string {
+	return i18n.Say(func(l string) string { return In(l).ShootStartHint() })
+}
+
+// ShootStartHint says "Starts a recording on the camera"
+// in the language of msgs.
+func (msgs Messages) ShootStartHint() string {
+	return Catalog.Format(msgs.locale, "shootStartHint", nil)
+}
+
+// ShootStopHint says "Recording · press to stop"
+// in the language the app shows.
+func ShootStopHint() string {
+	return i18n.Say(func(l string) string { return In(l).ShootStopHint() })
+}
+
+// ShootStopHint says "Recording · press to stop"
+// in the language of msgs.
+func (msgs Messages) ShootStopHint() string {
+	return Catalog.Format(msgs.locale, "shootStopHint", nil)
+}
+
+// ShootPhotoHint says "Saves to the camera"
+// in the language the app shows.
+func ShootPhotoHint() string {
+	return i18n.Say(func(l string) string { return In(l).ShootPhotoHint() })
+}
+
+// ShootPhotoHint says "Saves to the camera"
+// in the language of msgs.
+func (msgs Messages) ShootPhotoHint() string {
+	return Catalog.Format(msgs.locale, "shootPhotoHint", nil)
+}
+
+// ShootStarting says "Starting…"
+// in the language the app shows.
+func ShootStarting() string {
+	return i18n.Say(func(l string) string { return In(l).ShootStarting() })
+}
+
+// ShootStarting says "Starting…"
+// in the language of msgs.
+func (msgs Messages) ShootStarting() string {
+	return Catalog.Format(msgs.locale, "shootStarting", nil)
+}
+
+// ShootStopping says "Stopping…"
+// in the language the app shows.
+func ShootStopping() string {
+	return i18n.Say(func(l string) string { return In(l).ShootStopping() })
+}
+
+// ShootStopping says "Stopping…"
+// in the language of msgs.
+func (msgs Messages) ShootStopping() string {
+	return Catalog.Format(msgs.locale, "shootStopping", nil)
+}
+
+// ShootTaking says "Taking photo…"
+// in the language the app shows.
+func ShootTaking() string {
+	return i18n.Say(func(l string) string { return In(l).ShootTaking() })
+}
+
+// ShootTaking says "Taking photo…"
+// in the language of msgs.
+func (msgs Messages) ShootTaking() string {
+	return Catalog.Format(msgs.locale, "shootTaking", nil)
+}
+
+// ShootWaiting says "Waiting for the camera to confirm"
+// in the language the app shows.
+func ShootWaiting() string {
+	return i18n.Say(func(l string) string { return In(l).ShootWaiting() })
+}
+
+// ShootWaiting says "Waiting for the camera to confirm"
+// in the language of msgs.
+func (msgs Messages) ShootWaiting() string {
+	return Catalog.Format(msgs.locale, "shootWaiting", nil)
+}
+
+// PhotosLeft says "{n, plural, one {# photo} other {# photos}}"
+// in the language the app shows.
+func PhotosLeft(n int) string {
+	return i18n.Say(func(l string) string { return In(l).PhotosLeft(n) })
+}
+
+// PhotosLeft says "{n, plural, one {# photo} other {# photos}}"
+// in the language of msgs.
+func (msgs Messages) PhotosLeft(n int) string {
+	return Catalog.Format(msgs.locale, "photosLeft", map[string]any{"n": n})
+}
+
+// HoursMinutes says "{h} h {m} m"
+// in the language the app shows.
+func HoursMinutes(h int, m int) string {
+	return i18n.Say(func(l string) string { return In(l).HoursMinutes(h, m) })
+}
+
+// HoursMinutes says "{h} h {m} m"
+// in the language of msgs.
+func (msgs Messages) HoursMinutes(h int, m int) string {
+	return Catalog.Format(msgs.locale, "hoursMinutes", map[string]any{"h": h, "m": m})
+}
+
+// Minutes says "{m} m"
+// in the language the app shows.
+func Minutes(m int) string {
+	return i18n.Say(func(l string) string { return In(l).Minutes(m) })
+}
+
+// Minutes says "{m} m"
+// in the language of msgs.
+func (msgs Messages) Minutes(m int) string {
+	return Catalog.Format(msgs.locale, "minutes", map[string]any{"m": m})
+}
+
+// PillReady says "Bluetooth · ready"
+// in the language the app shows.
+func PillReady() string {
+	return i18n.Say(func(l string) string { return In(l).PillReady() })
+}
+
+// PillReady says "Bluetooth · ready"
+// in the language of msgs.
+func (msgs Messages) PillReady() string {
+	return Catalog.Format(msgs.locale, "pillReady", nil)
+}
+
+// PillPaused says "Paused · Wi-Fi in use"
+// in the language the app shows.
+func PillPaused() string {
+	return i18n.Say(func(l string) string { return In(l).PillPaused() })
+}
+
+// PillPaused says "Paused · Wi-Fi in use"
+// in the language of msgs.
+func (msgs Messages) PillPaused() string {
+	return Catalog.Format(msgs.locale, "pillPaused", nil)
+}
+
+// PillApproval says "Waiting for approval"
+// in the language the app shows.
+func PillApproval() string {
+	return i18n.Say(func(l string) string { return In(l).PillApproval() })
+}
+
+// PillApproval says "Waiting for approval"
+// in the language of msgs.
+func (msgs Messages) PillApproval() string {
+	return Catalog.Format(msgs.locale, "pillApproval", nil)
+}
+
+// StatBattery says "Battery"
+// in the language the app shows.
+func StatBattery() string {
+	return i18n.Say(func(l string) string { return In(l).StatBattery() })
+}
+
+// StatBattery says "Battery"
+// in the language of msgs.
+func (msgs Messages) StatBattery() string {
+	return Catalog.Format(msgs.locale, "statBattery", nil)
+}
+
+// StatSpace says "Space left"
+// in the language the app shows.
+func StatSpace() string {
+	return i18n.Say(func(l string) string { return In(l).StatSpace() })
+}
+
+// StatSpace says "Space left"
+// in the language of msgs.
+func (msgs Messages) StatSpace() string {
+	return Catalog.Format(msgs.locale, "statSpace", nil)
+}
+
+// StatMode says "Mode"
+// in the language the app shows.
+func StatMode() string {
+	return i18n.Say(func(l string) string { return In(l).StatMode() })
+}
+
+// StatMode says "Mode"
+// in the language of msgs.
+func (msgs Messages) StatMode() string {
+	return Catalog.Format(msgs.locale, "statMode", nil)
+}
+
+// StatVideo says "Video"
+// in the language the app shows.
+func StatVideo() string {
+	return i18n.Say(func(l string) string { return In(l).StatVideo() })
+}
+
+// StatVideo says "Video"
+// in the language of msgs.
+func (msgs Messages) StatVideo() string {
+	return Catalog.Format(msgs.locale, "statVideo", nil)
+}
+
+// RecBadge says "REC {time}"
+// in the language the app shows.
+func RecBadge(time_ string) string {
+	return i18n.Say(func(l string) string { return In(l).RecBadge(time_) })
+}
+
+// RecBadge says "REC {time}"
+// in the language of msgs.
+func (msgs Messages) RecBadge(time_ string) string {
+	return Catalog.Format(msgs.locale, "recBadge", map[string]any{"time": time_})
+}
+
+// LiveOffTitle says "Live view is off"
+// in the language the app shows.
+func LiveOffTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveOffTitle() })
+}
+
+// LiveOffTitle says "Live view is off"
+// in the language of msgs.
+func (msgs Messages) LiveOffTitle() string {
+	return Catalog.Format(msgs.locale, "liveOffTitle", nil)
+}
+
+// LiveOffBody says "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on."
+// in the language the app shows.
+func LiveOffBody() string {
+	return i18n.Say(func(l string) string { return In(l).LiveOffBody() })
+}
+
+// LiveOffBody says "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on."
+// in the language of msgs.
+func (msgs Messages) LiveOffBody() string {
+	return Catalog.Format(msgs.locale, "liveOffBody", nil)
+}
+
+// LiveStart says "Start live view"
+// in the language the app shows.
+func LiveStart() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStart() })
+}
+
+// LiveStart says "Start live view"
+// in the language of msgs.
+func (msgs Messages) LiveStart() string {
+	return Catalog.Format(msgs.locale, "liveStart", nil)
+}
+
+// LiveLater says "Live view is coming in a later version"
+// in the language the app shows.
+func LiveLater() string {
+	return i18n.Say(func(l string) string { return In(l).LiveLater() })
+}
+
+// LiveLater says "Live view is coming in a later version"
+// in the language of msgs.
+func (msgs Messages) LiveLater() string {
+	return Catalog.Format(msgs.locale, "liveLater", nil)
 }

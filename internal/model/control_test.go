@@ -208,3 +208,33 @@ func TestStatusLiveAfterResume(t *testing.T) {
 		t.Errorf("closed link: %q", h.BatteryAge)
 	}
 }
+
+// The shutter says "Starting…" and waits until the camera's status confirms
+// the recording; only then does it show the recording look and the timer.
+func TestShutterWaitsForTheCamera(t *testing.T) {
+	c := MakeControl(ControlInput{State: liveState(video), Now: now, Pending: true, Shooting: osmo.ShutterStartRecording})
+	if c.Shutter.Enabled || c.Shutter.Label != "Starting…" || c.ShootTitle != "Starting…" || c.Dot != DotRecord || c.Recording {
+		t.Errorf("starting: %+v", c)
+	}
+	s := video
+	s.State, s.Recording, s.RecordTime = osmo.StateCapturing, true, 12*time.Second
+	c = MakeControl(ControlInput{State: liveState(s), Now: now})
+	if c.Dot != DotRecording || c.ShootTitle != "0:00:15" || c.ShootHint != "Recording · press to stop" {
+		t.Errorf("recording: %+v", c)
+	}
+	c = MakeControl(ControlInput{State: liveState(s), Now: now, Pending: true, Shooting: osmo.ShutterStopRecording})
+	if c.ShootTitle != "Stopping…" || c.Shutter.Enabled {
+		t.Errorf("stopping: %+v", c)
+	}
+}
+
+func TestControlUnknownShowsDash(t *testing.T) {
+	c := MakeControl(ControlInput{State: osmo.State{Camera: cam()}, Now: now})
+	if c.BatteryText != "—" || c.SpaceLeft != "—" || c.ModeText != "—" || c.VideoText != "—" || c.Pill.Text != "Not connected" {
+		t.Errorf("no status: %+v", c)
+	}
+	c = MakeControl(ControlInput{State: liveState(video), Now: now})
+	if c.SpaceLeft != "1 h 0 m" || c.VideoText != "4K 60fps" || c.Pill.Text != "Bluetooth · ready" {
+		t.Errorf("live: %+v", c)
+	}
+}
