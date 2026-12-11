@@ -80,7 +80,7 @@ func (a *App) filesPane() {
 		ui.Show(a.listed, func() {
 			ui.Show(func() bool { return len(shown.Get()) > 0 }, func() {
 				ui.GridView(shown.Get, func(r fileRow) string { return r.Path }, a.fileCell).
-					CellSize(184, 174).ItemLabel(func(r fileRow) string { return r.Name }).Label(L.TabFiles()).
+					CellSize(184, 192).ItemLabel(func(r fileRow) string { return r.Name }).Label(L.TabFiles()).
 					Style(s.Grow(1), s.MinHeight(0), s.Gap(16))
 			}, func() {
 				ui.Column().Style(s.Grow(1), s.Align(s.Center), s.Padding(40)).Children(func() {
@@ -193,7 +193,7 @@ func (a *App) selectionBar(can func() model.Button) {
 		}).Style(tySmall)
 		ui.Button(L.ClearSelection()).Style(btnSecondary, s.Height(38)).
 			Disabled(func() bool { return a.sel.Len() == 0 }).OnClick(func() { a.sel.Clear() })
-		ui.Button(L.DownloadToMac()).Style(btnPrimary, s.Height(38), s.Padding(0, 18)).
+		ui.Button(L.DownloadSelected()).Style(btnPrimary, s.Height(38), s.Padding(0, 18)).
 			Disabled(func() bool { return !can().Enabled }).Tooltip(func() string { return can().Reason }).
 			OnClick(a.download)
 	})
@@ -201,7 +201,7 @@ func (a *App) selectionBar(can func() model.Button) {
 
 // fileCell is a file's card: a placeholder thumbnail (the core gives no
 // thumbnails yet) with its kind, the check box and the length or type, then
-// the name, size, date and whether it is on this Mac.
+// the name, size, date and whether it is on this computer.
 func (a *App) fileCell(r fileRow, _ ui.ListRow) {
 	on := func() bool { return a.sel.Has(r.Path) }
 	icon := icPhoto
@@ -221,10 +221,12 @@ func (a *App) fileCell(r fileRow, _ ui.ListRow) {
 		})
 		ui.Column().Style(s.Gap(3), s.Padding(10, 12, 12, 12)).Children(func() {
 			ui.Text(r.Name).Style(s.FontSize(13), tyStrong, oneLine)
-			ui.Row().Style(s.Gap(6), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
-				ui.Text(model.FileMeta(r.File)).Style(oneLine, s.Grow(1), s.MinWidth(0), fTabular).Tooltip(model.FileMeta(r.File))
+			// Downloaded ✓ goes under the size and date where both don't fit
+			// on one line (a 12-hour clock's date is longer): nothing is cut.
+			ui.Row().Style(s.Gap(4), s.Wrap(true), s.Justify(s.SpaceBetween), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
+				ui.Text(model.FileMeta(r.File)).Style(s.MinWidth(0), fTabular)
 				if r.Done {
-					ui.Text(L.OnMacMark()).Style(s.FontWeight(s.Semibold), noWrap).Label(L.Downloaded())
+					ui.Text(L.DownloadedMark()).Style(s.FontWeight(s.Semibold), noWrap).Label(L.Downloaded())
 				}
 			})
 		})

@@ -283,7 +283,7 @@
   "errGeneric": "Something went wrong",
   "filesConnect": "Connect and list files",
   "filesReload": "Reload list",
-  "filesIntro": "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass unused.",
+  "filesIntro": "Listing joins the camera's Wi-Fi: this computer has no internet until you leave Files, press Disconnect, or 2 minutes pass unused.",
   "kindPhoto": "Photo",
   "kindVideo": "Video",
   "kindPanorama": "Panorama",
@@ -412,7 +412,7 @@
   "setChoose": "Choose…",
   "setDestShared": "Shared with the osmo-sync command: it downloads here too.",
   "setCamera": "Camera",
-  "cameraAuto": "Automatic (the first Osmo Action 5 Pro found)",
+  "cameraAuto": "Automatic",
   "cameraChoice": "{name} ({id})",
   "@cameraChoice": {
     "placeholders": {
@@ -424,7 +424,7 @@
       }
     }
   },
-  "setCameraHint": "Cameras paired with osmo-sync on this computer.",
+  "setCameraHint": "Automatic uses the first paired Osmo Action 5 Pro it finds. The list holds the cameras paired with osmo-sync on this computer.",
   "cameraBusy": "Close camera control and wait for transfers to end to change the camera.",
   "setLogin": "Start at login",
   "setLoginDemo": "Start at login is not available in demo mode.",
@@ -443,8 +443,8 @@
   "showInExplorer": "Show in Explorer",
   "openFolder": "Open folder",
   "reasonNoFolder": "The folder is made at the first download",
-  "noticeSync": "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.",
-  "noticeFiles": "Your Mac stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minutes pass}}.",
+  "noticeSync": "This computer is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.",
+  "noticeFiles": "This computer stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minutes pass}}.",
   "@noticeFiles": {
     "placeholders": {
       "minutes": {
@@ -452,10 +452,10 @@
       }
     }
   },
-  "noticeJoining": "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network.",
-  "noticeRestoring": "Your Mac is going back to your Wi-Fi network…",
-  "noticeUnknown": "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu.",
-  "noticeOnCamera": "Your Mac is on the camera's Wi-Fi: no internet until it's back on your network.",
+  "noticeJoining": "This computer is joining the camera's Wi-Fi. No internet until it's back on your network.",
+  "noticeRestoring": "This computer is going back to your Wi-Fi network…",
+  "noticeUnknown": "This computer may still be on the camera's Wi-Fi. If there's no internet, pick your network in the system's Wi-Fi settings.",
+  "noticeOnCamera": "This computer is on the camera's Wi-Fi: no internet until it's back on your network.",
   "leaveCameraWifi": "Disconnect",
   "freeSpace": "{size} free",
   "@freeSpace": {
@@ -575,16 +575,16 @@
       }
     }
   },
-  "onMac": "{count} on this Mac",
-  "@onMac": {
+  "onThisComputer": "{count} on this computer",
+  "@onThisComputer": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "onMacMark": "On Mac ✓",
-  "downloadToMac": "Download to Mac",
+  "downloadedMark": "Downloaded ✓",
+  "downloadSelected": "Download",
   "clearSelection": "Clear",
   "reasonNothingChosen": "Choose files to download",
   "filterPlaceholder": "Filter by name or date",
@@ -681,7 +681,7 @@
     }
   },
   "liveOffTitle": "Live view is off",
-  "liveOffBody": "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on.",
+  "liveOffBody": "See what the camera sees. This computer joins the camera's Wi-Fi while it's on.",
   "liveStart": "Start live view",
   "liveLater": "Live view is coming in a later version",
   "pairTitle": "Confirm on your camera",
@@ -698,7 +698,7 @@
   "pairDeclined": "The camera declined",
   "pairDeclinedHint": "Nothing was changed. Try again and tap Accept on the camera screen.",
   "pairTimedOut": "The camera didn't answer",
-  "pairTimedOutHint": "Wake the camera, keep it close to your Mac and try again.",
+  "pairTimedOutHint": "Wake the camera, keep it close to this computer and try again.",
   "pairCodeLabel": "Code on the camera",
   "close": "Close",
   "trayRecTime": "Recording · {time}",

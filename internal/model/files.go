@@ -145,12 +145,12 @@ func SelectionText(files []osmo.File) (count, size string) {
 }
 
 // FilesSummary is the line beside the Files title: "49 on the camera · 12 on
-// this Mac".
-func FilesSummary(total, onMac int) string {
-	if onMac == 0 {
+// this computer".
+func FilesSummary(total, saved int) string {
+	if saved == 0 {
 		return L.OnCamera(total)
 	}
-	return L.OnCamera(total) + " · " + L.OnMac(onMac)
+	return L.OnCamera(total) + " · " + L.OnThisComputer(saved)
 }
 
 // CanList says whether the camera's files can be listed now, and why not.
@@ -168,7 +168,7 @@ func CanList(st osmo.State, busy bool, now time.Time) Button {
 // CanDownload says whether the chosen files can be downloaded now, and why
 // not.
 func CanDownload(st osmo.State, busy bool, chosen int, now time.Time) Button {
-	b := Button{Label: L.DownloadToMac(), Enabled: true}
+	b := Button{Label: L.DownloadSelected(), Enabled: true}
 	switch {
 	case busy || st.Op != nil && st.Op.Kind != osmo.OpControl:
 		b.Enabled, b.Reason = false, L.ReasonOpRunning()

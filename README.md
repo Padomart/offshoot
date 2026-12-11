@@ -43,7 +43,7 @@ The builds are not signed or notarized yet, so the system warns about them.
 The look follows the design in [docs/design](docs/design/) (DESIGN.md and the HTML mockups): a sidebar with Sync, Files, Camera and Settings, and the camera's card (battery, free space, link) at its foot.
 
 - **Sync**: one large Sync now, where files go (a friendly path with Show in Finder), and while syncing the files done of the total, the bytes, speed, time left and the current file. The end says either "Wi-Fi restored" or the error with a hint on what to do.
-- **Files**: the camera's files as cards (kind, duration, size, date, On Mac ✓), search, All / Videos / Photos, the storage when the camera has both, and a selection bar with Download to Mac. The camera's Wi-Fi is held while the view is open and released when you leave it.
+- **Files**: the camera's files as cards (kind, duration, size, date, Downloaded ✓), search, All / Videos / Photos, the storage when the camera has both, and a selection bar with Download. The camera's Wi-Fi is held while the view is open and released when you leave it.
 - **Camera**: control over Bluetooth: the shutter (Record, the REC timer from the camera, Take photo), six modes, battery, space left, mode and video format. Live view is not in this version: its frame shows that it is off.
 - **Recording rules**: the shutter says Starting… until the camera confirms; modes, Sync and downloads are disabled while it records; a red dot by Camera in the sidebar, a red tray icon and the time in the tray show it anywhere.
 - **Pairing sheet**: when the camera asks you to accept this computer, a sheet shows the code and a countdown, with Cancel; if the camera declines or does not answer, the sheet says so with Try again.

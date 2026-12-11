@@ -133,7 +133,7 @@ var (
 	btnLarge  = s.Of(s.Height(52), s.Padding(0, 28), s.Radius(12), s.FontSize(16))
 	btnMedium = s.Of(s.Height(40), s.Padding(0, 18), s.Radius(10))
 	btnDanger = s.Of(btnSecondary, s.TextColor(tDanger))
-	linkS     = s.Of(s.FontSize(13), s.TextColor(tAccentFg), s.Hover(s.TextColor(tAccentHover)))
+	linkS     = s.Of(s.FontSize(13), s.TextColor(tAccentFg), s.Underline(true), s.UnderlineOffset(2), s.Cursor(s.CursorPointer), s.Hover(s.TextColor(tAccentHover)))
 )
 
 // button is a plain button of the design.

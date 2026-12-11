@@ -7,7 +7,7 @@ Source of truth: the mockups in `mockups/` (HTML, one file per screen). Open any
 | File | Screen | States shown |
 |---|---|---|
 | `Main.dc.html` | Sync | idle (N new clips, big "Sync now", recent syncs) · syncing (overall + per-file progress, speed, ETA, queue, "no internet" notice, Cancel) |
-| `Files.dc.html` | Files | grid of cards with thumbnail, type badge (duration / JPG), size · date, New / On Mac ✓; multi-select with check box and ring; filters (All / Videos / Photos / New only); storage switch (All / SD card / Internal); bottom bar "N selected · size" + Clear + Download to Mac; Wi-Fi notice |
+| `Files.dc.html` | Files | grid of cards with thumbnail, type badge (duration / JPG), size · date, New / Downloaded ✓; multi-select with check box and ring; filters (All / Videos / Photos / New only); storage switch (All / SD card / Internal); bottom bar "N selected · size" + Clear + Download; Wi-Fi notice |
 | `Camera.dc.html` | Camera + live view | live view off (explainer + "Start live view") · on (dark frame, rule-of-thirds grid, REC badge, "Live · 720p · 115 ms", Stop) · mode segmented control (6 modes) · record button (circle → rounded square while recording; black "Take photo" in Photo mode) · status list (battery, space left, mode, video format) |
 | `Settings.dc.html` | Settings | Camera (select, pair another, forget), Downloads (destination, Change…), App (Menu bar only, Start at login switches), Live view (idle timeout), About (versions, "Unofficial, not affiliated with DJI", Licenses, Source) |
 | `Pairing.dc.html` | Pairing sheet over Sync | waiting (code, countdown bar, Cancel) · declined · timed out (with Try again) |
@@ -61,10 +61,13 @@ Numbers that change (progress, timers): tabular figures.
 
 ## Behaviour rules shown in the mockups
 - Disabled buttons: grey fill, muted text, not-allowed cursor, never just a dimmer accent.
-- Any state where the Mac is on the camera's Wi-Fi shows the amber notice (sync, Files tab, live view).
+- Any state where this computer is on the camera's Wi-Fi shows the amber notice (sync, Files tab, live view).
 - Live view never starts by itself: explicit "Start live view", auto-off after the idle timeout (default 2 min), hard cap 30 min.
-- Destination shown as a friendly path ("Videos › Osmo") with "Show in Finder", never a raw temp path.
+- Destination shown as a friendly path ("Videos › Osmo") with a reveal button named per system ("Show in Finder" on macOS, "Show in Explorer" on Windows, "Open folder" on Linux), never a raw temp path.
 - Unknown values (battery before the first status) show "—", not an empty bar with "unknown".
+
+## Wording across systems
+The app runs on macOS, Windows and Linux: the UI says "this computer", not "your Mac", and names system things per system (Finder / Explorer / folder). macOS-only wording stays where the feature is macOS-only (Menu bar only, the Dock). The mockups were drawn on a Mac and still say "On Mac ✓", "Download to Mac" and "Show in Finder": the shipped strings are "Downloaded ✓", "Download" and the per-system reveal button.
 
 ## Recording (not drawn in the mockups — follow these rules)
 - Press Record → the button is disabled with "Starting…" until the camera's status says it is recording; only then switch to the recording look (rounded square, timer). If the camera doesn't confirm, show the error with its hint. The UI never claims recording the camera didn't confirm.

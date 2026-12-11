@@ -1319,13 +1319,13 @@ func (msgs Messages) FilesReload() string {
 	return Catalog.Format(msgs.locale, "filesReload", nil)
 }
 
-// FilesIntro says "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass…"
+// FilesIntro says "Listing joins the camera's Wi-Fi: this computer has no internet until you leave Files, press Disconnect, or 2 minutes…"
 // in the language the app shows.
 func FilesIntro() string {
 	return i18n.Say(func(l string) string { return In(l).FilesIntro() })
 }
 
-// FilesIntro says "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass…"
+// FilesIntro says "Listing joins the camera's Wi-Fi: this computer has no internet until you leave Files, press Disconnect, or 2 minutes…"
 // in the language of msgs.
 func (msgs Messages) FilesIntro() string {
 	return Catalog.Format(msgs.locale, "filesIntro", nil)
@@ -2051,13 +2051,13 @@ func (msgs Messages) SetCamera() string {
 	return Catalog.Format(msgs.locale, "setCamera", nil)
 }
 
-// CameraAuto says "Automatic (the first Osmo Action 5 Pro found)"
+// CameraAuto says "Automatic"
 // in the language the app shows.
 func CameraAuto() string {
 	return i18n.Say(func(l string) string { return In(l).CameraAuto() })
 }
 
-// CameraAuto says "Automatic (the first Osmo Action 5 Pro found)"
+// CameraAuto says "Automatic"
 // in the language of msgs.
 func (msgs Messages) CameraAuto() string {
 	return Catalog.Format(msgs.locale, "cameraAuto", nil)
@@ -2075,13 +2075,13 @@ func (msgs Messages) CameraChoice(name string, id string) string {
 	return Catalog.Format(msgs.locale, "cameraChoice", map[string]any{"name": name, "id": id})
 }
 
-// SetCameraHint says "Cameras paired with osmo-sync on this computer."
+// SetCameraHint says "Automatic uses the first paired Osmo Action 5 Pro it finds. The list holds the cameras paired with osmo-sync on this …"
 // in the language the app shows.
 func SetCameraHint() string {
 	return i18n.Say(func(l string) string { return In(l).SetCameraHint() })
 }
 
-// SetCameraHint says "Cameras paired with osmo-sync on this computer."
+// SetCameraHint says "Automatic uses the first paired Osmo Action 5 Pro it finds. The list holds the cameras paired with osmo-sync on this …"
 // in the language of msgs.
 func (msgs Messages) SetCameraHint() string {
 	return Catalog.Format(msgs.locale, "setCameraHint", nil)
@@ -2219,73 +2219,73 @@ func (msgs Messages) ReasonNoFolder() string {
 	return Catalog.Format(msgs.locale, "reasonNoFolder", nil)
 }
 
-// NoticeSync says "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."
+// NoticeSync says "This computer is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."
 // in the language the app shows.
 func NoticeSync() string {
 	return i18n.Say(func(l string) string { return In(l).NoticeSync() })
 }
 
-// NoticeSync says "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."
+// NoticeSync says "This computer is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."
 // in the language of msgs.
 func (msgs Messages) NoticeSync() string {
 	return Catalog.Format(msgs.locale, "noticeSync", nil)
 }
 
-// NoticeFiles says "Your Mac stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minute…"
+// NoticeFiles says "This computer stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# m…"
 // in the language the app shows.
 func NoticeFiles(minutes int) string {
 	return i18n.Say(func(l string) string { return In(l).NoticeFiles(minutes) })
 }
 
-// NoticeFiles says "Your Mac stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minute…"
+// NoticeFiles says "This computer stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# m…"
 // in the language of msgs.
 func (msgs Messages) NoticeFiles(minutes int) string {
 	return Catalog.Format(msgs.locale, "noticeFiles", map[string]any{"minutes": minutes})
 }
 
-// NoticeJoining says "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network."
+// NoticeJoining says "This computer is joining the camera's Wi-Fi. No internet until it's back on your network."
 // in the language the app shows.
 func NoticeJoining() string {
 	return i18n.Say(func(l string) string { return In(l).NoticeJoining() })
 }
 
-// NoticeJoining says "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network."
+// NoticeJoining says "This computer is joining the camera's Wi-Fi. No internet until it's back on your network."
 // in the language of msgs.
 func (msgs Messages) NoticeJoining() string {
 	return Catalog.Format(msgs.locale, "noticeJoining", nil)
 }
 
-// NoticeRestoring says "Your Mac is going back to your Wi-Fi network…"
+// NoticeRestoring says "This computer is going back to your Wi-Fi network…"
 // in the language the app shows.
 func NoticeRestoring() string {
 	return i18n.Say(func(l string) string { return In(l).NoticeRestoring() })
 }
 
-// NoticeRestoring says "Your Mac is going back to your Wi-Fi network…"
+// NoticeRestoring says "This computer is going back to your Wi-Fi network…"
 // in the language of msgs.
 func (msgs Messages) NoticeRestoring() string {
 	return Catalog.Format(msgs.locale, "noticeRestoring", nil)
 }
 
-// NoticeUnknown says "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu."
+// NoticeUnknown says "This computer may still be on the camera's Wi-Fi. If there's no internet, pick your network in the system's Wi-Fi set…"
 // in the language the app shows.
 func NoticeUnknown() string {
 	return i18n.Say(func(l string) string { return In(l).NoticeUnknown() })
 }
 
-// NoticeUnknown says "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu."
+// NoticeUnknown says "This computer may still be on the camera's Wi-Fi. If there's no internet, pick your network in the system's Wi-Fi set…"
 // in the language of msgs.
 func (msgs Messages) NoticeUnknown() string {
 	return Catalog.Format(msgs.locale, "noticeUnknown", nil)
 }
 
-// NoticeOnCamera says "Your Mac is on the camera's Wi-Fi: no internet until it's back on your network."
+// NoticeOnCamera says "This computer is on the camera's Wi-Fi: no internet until it's back on your network."
 // in the language the app shows.
 func NoticeOnCamera() string {
 	return i18n.Say(func(l string) string { return In(l).NoticeOnCamera() })
 }
 
-// NoticeOnCamera says "Your Mac is on the camera's Wi-Fi: no internet until it's back on your network."
+// NoticeOnCamera says "This computer is on the camera's Wi-Fi: no internet until it's back on your network."
 // in the language of msgs.
 func (msgs Messages) NoticeOnCamera() string {
 	return Catalog.Format(msgs.locale, "noticeOnCamera", nil)
@@ -2603,40 +2603,40 @@ func (msgs Messages) OnCamera(count int) string {
 	return Catalog.Format(msgs.locale, "onCamera", map[string]any{"count": count})
 }
 
-// OnMac says "{count} on this Mac"
+// OnThisComputer says "{count} on this computer"
 // in the language the app shows.
-func OnMac(count int) string {
-	return i18n.Say(func(l string) string { return In(l).OnMac(count) })
+func OnThisComputer(count int) string {
+	return i18n.Say(func(l string) string { return In(l).OnThisComputer(count) })
 }
 
-// OnMac says "{count} on this Mac"
+// OnThisComputer says "{count} on this computer"
 // in the language of msgs.
-func (msgs Messages) OnMac(count int) string {
-	return Catalog.Format(msgs.locale, "onMac", map[string]any{"count": count})
+func (msgs Messages) OnThisComputer(count int) string {
+	return Catalog.Format(msgs.locale, "onThisComputer", map[string]any{"count": count})
 }
 
-// OnMacMark says "On Mac ✓"
+// DownloadedMark says "Downloaded ✓"
 // in the language the app shows.
-func OnMacMark() string {
-	return i18n.Say(func(l string) string { return In(l).OnMacMark() })
+func DownloadedMark() string {
+	return i18n.Say(func(l string) string { return In(l).DownloadedMark() })
 }
 
-// OnMacMark says "On Mac ✓"
+// DownloadedMark says "Downloaded ✓"
 // in the language of msgs.
-func (msgs Messages) OnMacMark() string {
-	return Catalog.Format(msgs.locale, "onMacMark", nil)
+func (msgs Messages) DownloadedMark() string {
+	return Catalog.Format(msgs.locale, "downloadedMark", nil)
 }
 
-// DownloadToMac says "Download to Mac"
+// DownloadSelected says "Download"
 // in the language the app shows.
-func DownloadToMac() string {
-	return i18n.Say(func(l string) string { return In(l).DownloadToMac() })
+func DownloadSelected() string {
+	return i18n.Say(func(l string) string { return In(l).DownloadSelected() })
 }
 
-// DownloadToMac says "Download to Mac"
+// DownloadSelected says "Download"
 // in the language of msgs.
-func (msgs Messages) DownloadToMac() string {
-	return Catalog.Format(msgs.locale, "downloadToMac", nil)
+func (msgs Messages) DownloadSelected() string {
+	return Catalog.Format(msgs.locale, "downloadSelected", nil)
 }
 
 // ClearSelection says "Clear"
@@ -3215,13 +3215,13 @@ func (msgs Messages) LiveOffTitle() string {
 	return Catalog.Format(msgs.locale, "liveOffTitle", nil)
 }
 
-// LiveOffBody says "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on."
+// LiveOffBody says "See what the camera sees. This computer joins the camera's Wi-Fi while it's on."
 // in the language the app shows.
 func LiveOffBody() string {
 	return i18n.Say(func(l string) string { return In(l).LiveOffBody() })
 }
 
-// LiveOffBody says "See what the camera sees. Your Mac joins the camera's Wi-Fi while it's on."
+// LiveOffBody says "See what the camera sees. This computer joins the camera's Wi-Fi while it's on."
 // in the language of msgs.
 func (msgs Messages) LiveOffBody() string {
 	return Catalog.Format(msgs.locale, "liveOffBody", nil)
@@ -3335,13 +3335,13 @@ func (msgs Messages) PairTimedOut() string {
 	return Catalog.Format(msgs.locale, "pairTimedOut", nil)
 }
 
-// PairTimedOutHint says "Wake the camera, keep it close to your Mac and try again."
+// PairTimedOutHint says "Wake the camera, keep it close to this computer and try again."
 // in the language the app shows.
 func PairTimedOutHint() string {
 	return i18n.Say(func(l string) string { return In(l).PairTimedOutHint() })
 }
 
-// PairTimedOutHint says "Wake the camera, keep it close to your Mac and try again."
+// PairTimedOutHint says "Wake the camera, keep it close to this computer and try again."
 // in the language of msgs.
 func (msgs Messages) PairTimedOutHint() string {
 	return Catalog.Format(msgs.locale, "pairTimedOutHint", nil)

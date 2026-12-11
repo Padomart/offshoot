@@ -31,11 +31,11 @@ func TestWiFiNotice(t *testing.T) {
 		want string
 	}{
 		{"usual", osmo.State{WiFi: osmo.WiFiStateUsual}, ""},
-		{"sync", osmo.State{WiFi: osmo.WiFiStateCamera, Link: osmo.LinkMedia, Op: sync}, "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."},
-		{"files", osmo.State{WiFi: osmo.WiFiStateCamera, Link: osmo.LinkMedia}, "Your Mac stays on the camera's Wi-Fi until you leave Files or 2 minutes pass."},
-		{"joining", osmo.State{WiFi: osmo.WiFiStateJoining, Op: sync}, "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network."},
-		{"restoring", osmo.State{WiFi: osmo.WiFiStateRestoring}, "Your Mac is going back to your Wi-Fi network…"},
-		{"unknown", osmo.State{WiFi: osmo.WiFiStateUnknown}, "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu."},
+		{"sync", osmo.State{WiFi: osmo.WiFiStateCamera, Link: osmo.LinkMedia, Op: sync}, "This computer is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."},
+		{"files", osmo.State{WiFi: osmo.WiFiStateCamera, Link: osmo.LinkMedia}, "This computer stays on the camera's Wi-Fi until you leave Files or 2 minutes pass."},
+		{"joining", osmo.State{WiFi: osmo.WiFiStateJoining, Op: sync}, "This computer is joining the camera's Wi-Fi. No internet until it's back on your network."},
+		{"restoring", osmo.State{WiFi: osmo.WiFiStateRestoring}, "This computer is going back to your Wi-Fi network…"},
+		{"unknown", osmo.State{WiFi: osmo.WiFiStateUnknown}, "This computer may still be on the camera's Wi-Fi. If there's no internet, pick your network in the system's Wi-Fi settings."},
 	} {
 		if got := WiFiNotice(c.st, 2*time.Minute); got != c.want {
 			t.Errorf("%s: %q, want %q", c.name, got, c.want)

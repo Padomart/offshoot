@@ -8,9 +8,9 @@ Each screen exists as `NAME-light.png` and `NAME-dark.png`.
 - `sync-done` - Sync tab after a full sync: "Saved 13 files" summary and "Wi-Fi restored".
 - `sync-canceled` - Sync tab after Cancel: "Canceled. Partial files resume next time."
 - `files-empty` - Files tab before listing: "See what's on the camera" and "Connect and list files".
-- `files-list` - Files tab with the camera's file list loaded and three files selected (selection bar with "Download to Mac").
+- `files-list` - Files tab with the camera's file list loaded and three files selected (selection bar with "Download").
 - `files-downloading` - Files tab while the selected files download, with the progress card.
-- `files-done` - Files tab after the download: "Saved 3 files" summary and "On Mac" check marks.
+- `files-done` - Files tab after the download: "Saved 3 files" summary and "Downloaded ✓" marks.
 - `camera-live` - Camera tab, Bluetooth control ready, video mode, not recording (live view frame is off).
 - `camera-recording` - Camera tab while recording (REC timer, stop button, red dot in the sidebar).
 - `camera-photo` - Camera tab in photo mode ("Take photo").

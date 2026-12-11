@@ -101,7 +101,7 @@ func TestWindowOpenedMidSync(t *testing.T) {
 	late := ui.NewTester(a.view, 780, 1000)
 	defer late.Close()
 	late.Frame()
-	for _, want := range []string{"SYNCING", "Wi-Fi session", "1 of 13 files", " MiB/s", " MiB of 214.7 MiB", "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.", "+ 12 more"} {
+	for _, want := range []string{"SYNCING", "Wi-Fi session", "1 of 13 files", " MiB/s", " MiB of 214.7 MiB", "This computer is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.", "+ 12 more"} {
 		if !late.HasText(want) {
 			t.Errorf("no %q in %q", want, late.Texts())
 		}
@@ -288,7 +288,7 @@ func TestDownloadSelected(t *testing.T) {
 	if !tt.HasText("2 selected") {
 		t.Errorf("selection: %q", tt.Texts())
 	}
-	if err := tt.Click("Download to Mac"); err != nil {
+	if err := tt.Click("Download"); err != nil {
 		t.Fatal(err)
 	}
 	waitFor(t, tt, "the download", func() bool { return a.filesEnd.Peek() != nil })
