@@ -90,7 +90,7 @@ func TestControlDisabledReasons(t *testing.T) {
 		{"suspended for a sync", ControlInput{State: suspended}, "Paused while Sync uses the camera's Wi-Fi", false},
 		{"held session", ControlInput{State: held}, "Paused while the Files view holds the camera's Wi-Fi", false},
 		{"opening", ControlInput{State: opening}, "Connecting to the camera…", false},
-		{"resuming", ControlInput{State: resuming}, "Reconnecting after the transfer…", false},
+		{"resuming", ControlInput{State: resuming}, "Reconnecting over Bluetooth…", false},
 		{"approval", ControlInput{State: approval}, "Confirm on the camera's screen to continue", false},
 		{"closed", ControlInput{State: osmo.State{Camera: cam(), Control: osmo.ControlClosed}}, "Camera control is not connected", true},
 		{"no camera", ControlInput{State: osmo.State{Control: osmo.ControlClosed}}, "No camera paired yet: run a sync first", true},

@@ -52,8 +52,9 @@ func within(path, dir string) bool {
 
 // WiFiNotice is the amber notice shown whenever this computer is, or may be,
 // on the camera's Wi-Fi; "" when it is on its own network. idle is how long a
-// session the Files view holds stays open unused.
-func WiFiNotice(st osmo.State, idle time.Duration) string {
+// session the Files view holds stays open unused, liveIdle how long a live
+// view does.
+func WiFiNotice(st osmo.State, idle, liveIdle time.Duration) string {
 	switch st.WiFi {
 	case osmo.WiFiStateJoining:
 		return L.NoticeJoining()
@@ -63,11 +64,13 @@ func WiFiNotice(st osmo.State, idle time.Duration) string {
 		return L.NoticeUnknown()
 	case osmo.WiFiStateCamera:
 	default:
-		if st.Link != osmo.LinkMedia {
+		if st.Link != osmo.LinkMedia && st.Link != osmo.LinkLive {
 			return ""
 		}
 	}
 	switch {
+	case st.Op != nil && st.Op.Kind == osmo.OpLiveView || st.Link == osmo.LinkLive:
+		return L.NoticeLive(max(int(liveIdle/time.Minute), 1))
 	case st.Op != nil && st.Op.Kind == osmo.OpSync:
 		return L.NoticeSync()
 	case st.Op == nil || st.Op.Kind == osmo.OpList || st.Op.Kind == osmo.OpPull || st.Op.Kind == osmo.OpControl:
@@ -106,6 +109,8 @@ func MakeCameraCard(st osmo.State, now time.Time) CameraCard {
 // CardLink names how this computer is connected to the camera, in a word or two.
 func CardLink(st osmo.State) string {
 	switch {
+	case st.Link == osmo.LinkLive || st.Op != nil && st.Op.Kind == osmo.OpLiveView && st.WiFi == osmo.WiFiStateCamera:
+		return L.CardLive()
 	case st.Link == osmo.LinkMedia || st.WiFi == osmo.WiFiStateCamera:
 		return L.CardWifi()
 	case st.Control == osmo.ControlLive:

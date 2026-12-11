@@ -37,7 +37,7 @@ func TestWiFiNotice(t *testing.T) {
 		{"restoring", osmo.State{WiFi: osmo.WiFiStateRestoring}, "This computer is going back to your Wi-Fi network…"},
 		{"unknown", osmo.State{WiFi: osmo.WiFiStateUnknown}, "This computer may still be on the camera's Wi-Fi. If there's no internet, pick your network in the system's Wi-Fi settings."},
 	} {
-		if got := WiFiNotice(c.st, 2*time.Minute); got != c.want {
+		if got := WiFiNotice(c.st, 2*time.Minute, 5*time.Minute); got != c.want {
 			t.Errorf("%s: %q, want %q", c.name, got, c.want)
 		}
 	}

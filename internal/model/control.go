@@ -67,6 +67,9 @@ type ControlInput struct {
 	Shooting osmo.ShutterAction
 	// InUse is the message of a current ErrInUse ("" if none).
 	InUse string
+	// LiveStatus: the running live view has reported the camera's status.
+	// Its commands are checked against that status, so they wait for it.
+	LiveStatus bool
 }
 
 // MakeControl maps the state to the control view.
@@ -78,7 +81,7 @@ func MakeControl(in ControlInput) Control {
 
 func makeControl(in ControlInput) Control {
 	st := in.State
-	c := Control{Battery: -1, Live: st.Control == osmo.ControlLive}
+	c := Control{Battery: -1, Live: st.Control == osmo.ControlLive || LiveControl(st)}
 	if s := st.Status; s != nil {
 		c.HaveStatus = true
 		c.Mode = s.Mode
@@ -116,7 +119,7 @@ func makeControl(in ControlInput) Control {
 	}
 	s := st.Status
 	switch {
-	case s == nil:
+	case s == nil || LiveControl(st) && !in.LiveStatus:
 		c.Shutter.Reason = L.ReasonNoStatus()
 		c.Modes.Reason = c.Shutter.Reason
 	case in.Pending || st.Op != nil && st.Op.Phase == osmo.PhaseCommand:
@@ -151,6 +154,9 @@ func controlNotice(in ControlInput) (Line, bool) {
 	st := in.State
 	if a := approvalOf(st); a != nil && st.Op.Kind == osmo.OpControl {
 		return Line{L.ReasonApproval(), Warn}, false
+	}
+	if LiveControl(st) { // over the live view's Wi-Fi datalink
+		return Line{}, false
 	}
 	switch st.Control {
 	case osmo.ControlLive:
@@ -251,6 +257,8 @@ func TrayStatus(st osmo.State, inUse string, now time.Time) string {
 		return L.TrayApproval()
 	case st.WiFi == osmo.WiFiStateUnknown:
 		return L.TrayWifiUnknown()
+	case st.Op != nil && st.Op.Kind == osmo.OpLiveView:
+		return L.TrayLive()
 	}
 	if op := st.Op; op != nil && !(op.Kind == osmo.OpControl && (op.Phase == osmo.PhaseLive || op.Phase == osmo.PhaseCommand)) {
 		if p := OverallProgress(op.Progress); p >= 0 && op.Phase == osmo.PhaseDownloading {
@@ -335,6 +343,10 @@ func controlPill(in ControlInput) Line {
 	switch {
 	case approvalOf(st) != nil && st.Op.Kind == osmo.OpControl:
 		return Line{L.PillApproval(), Warn}
+	case LiveControl(st):
+		return Line{L.PillLive(), Good}
+	case st.Op != nil && st.Op.Kind == osmo.OpLiveView:
+		return Line{L.CardConnecting(), Muted}
 	case st.Control == osmo.ControlLive:
 		return Line{L.PillReady(), Good}
 	case st.Control == osmo.ControlOpening:

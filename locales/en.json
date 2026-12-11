@@ -291,7 +291,7 @@
   "downloaded": "Downloaded",
   "dateUnknown": "Unknown",
   "controlConnect": "Connect",
-  "controlFootnote": "Control uses Bluetooth. It pauses while a sync or the Files view uses the camera's Wi-Fi, and resumes afterwards. Leaving this view never stops a recording.",
+  "controlFootnote": "Control uses Bluetooth, or the camera's Wi-Fi while live view is on. It pauses while a sync or the Files view uses the camera's Wi-Fi, and resumes afterwards. Leaving this view never stops a recording.",
   "modeLabel": "Mode",
   "modeWithParams": "{mode} · {params}",
   "@modeWithParams": {
@@ -359,7 +359,7 @@
   "shutterGeneric": "Shutter",
   "reasonApproval": "Confirm on the camera's screen to continue",
   "reasonOpening": "Connecting to the camera…",
-  "reasonResuming": "Reconnecting after the transfer…",
+  "reasonResuming": "Reconnecting over Bluetooth…",
   "reasonSuspendedFor": "Paused while {op} uses the camera's Wi-Fi",
   "@reasonSuspendedFor": {
     "placeholders": {
@@ -681,9 +681,86 @@
     }
   },
   "liveOffTitle": "Live view is off",
-  "liveOffBody": "See what the camera sees. This computer joins the camera's Wi-Fi while it's on.",
+  "liveOffBody": "See what the camera sees, with about a tenth of a second of delay. This computer joins the camera's Wi-Fi while it's on, so it has no internet.",
   "liveStart": "Start live view",
-  "liveLater": "Live view is coming in a later version",
+  "liveUnavailable": "Live view isn't available on this system yet",
+  "liveStop": "Stop live view",
+  "liveQuality": "Live · {height}p",
+  "@liveQuality": {
+    "description": "Over the live picture: its resolution, e.g. 'Live · 720p'.",
+    "placeholders": {
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "liveStarting": "Starting live view…",
+  "liveStartingPhase": "Starting live view: {phase}",
+  "@liveStartingPhase": {
+    "description": "Over the frame while live view starts: what the core does, e.g. 'Joining the camera's Wi-Fi…'.",
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWaiting": "Waiting for the picture…",
+  "liveSaving": "Saving photo…",
+  "liveChanging": "Changing mode…",
+  "liveStalled": "The picture stopped. Waiting for the camera…",
+  "liveEnding": "Stopping live view and going back to your Wi-Fi…",
+  "liveStartFailed": "Couldn't start live view",
+  "liveStoppedTitle": "Live view stopped",
+  "liveStoppedTab": "It stops when you leave the Camera tab, so this computer gets its internet back.",
+  "liveStoppedWindow": "It stops when the window closes, so this computer gets its internet back.",
+  "liveStoppedMedia": "It stopped so the camera could sync or list its files.",
+  "liveIdleTitle": "Live view turned off",
+  "liveIdleBody": "Nothing happened in the Camera tab for {minutes, plural, one {# minute} other {# minutes}}, so this computer went back to your Wi-Fi. Start it again when you need it; Settings sets how long it waits.",
+  "@liveIdleBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "liveMaxTitle": "Live view turned off after 30 minutes",
+  "liveMaxBody": "It never stays on longer, so this computer isn't kept off the internet. Start it again to keep watching.",
+  "liveLostTitle": "Lost the camera's picture",
+  "liveLostBody": "The camera stopped sending it. Check that the camera is on, awake and close by, then start live view again.",
+  "liveWifiLostTitle": "The camera's Wi-Fi dropped",
+  "liveWifiLostBody": "This computer left the camera's network. Move closer to the camera and start live view again.",
+  "liveErrorTitle": "Live view stopped because of an error",
+  "liveErrorBody": "Start it again. If it keeps happening, turn the camera off and on.",
+  "liveStillRecording": "The camera is still recording. Stop it with the shutter.",
+  "liveDismiss": "OK",
+  "noticeLive": "No internet while live view is on. It turns off after {minutes, plural, one {# minute} other {# minutes}} without use.",
+  "@noticeLive": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pillLive": "Wi-Fi · live view",
+  "cardLive": "Live view",
+  "trayLive": "Live view on",
+  "opKindLive": "Live view",
+  "confirmSyncTitle": "Stop live view and sync?",
+  "confirmFilesTitle": "Stop live view and list files?",
+  "confirmBody": "The camera does one of them at a time. Live view stops, and you can start it again afterwards.",
+  "confirmSync": "Stop and sync",
+  "confirmFiles": "Stop and list files",
+  "setLive": "Live view",
+  "setLiveIdle": "Turn off when unused for",
+  "setLiveIdleChoice": "{minutes, plural, one {# minute} other {# minutes}}",
+  "@setLiveIdleChoice": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "setLiveNote": "This computer has no internet while live view is on, so it never stays on longer than 30 minutes. A new idle time applies the next time live view starts.",
   "pairTitle": "Confirm on your camera",
   "pairBodyCode": "Check that the camera shows the same code, then tap Accept on the camera.",
   "pairBody": "The camera asks on its screen whether to pair with this computer. Tap Accept on the camera.",

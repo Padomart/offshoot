@@ -9,6 +9,8 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
+	"time"
 )
 
 // FileName is the settings file in the app's data directory.
@@ -22,6 +24,27 @@ type Prefs struct {
 	Camera string `json:"camera,omitempty"`
 	// MenuBarOnly hides the Dock icon on macOS.
 	MenuBarOnly bool `json:"menu_bar_only,omitempty"`
+	// LiveIdleMinutes ends a live view nobody used for this long: one of
+	// LiveIdleChoices, 0 for the default (2).
+	LiveIdleMinutes int `json:"live_idle_minutes,omitempty"`
+}
+
+// LiveIdleChoices are the idle timeouts Settings offers, in minutes; the first
+// is the default.
+var LiveIdleChoices = []int{2, 5, 10}
+
+// LiveIdle is the live view's idle timeout.
+func (p Prefs) LiveIdle() time.Duration {
+	return time.Duration(p.LiveIdleMins()) * time.Minute
+}
+
+// LiveIdleMins is the live view's idle timeout in minutes, the default for a
+// value Settings does not offer.
+func (p Prefs) LiveIdleMins() int {
+	if slices.Contains(LiveIdleChoices, p.LiveIdleMinutes) {
+		return p.LiveIdleMinutes
+	}
+	return LiveIdleChoices[0]
 }
 
 // Load reads the settings in dir; a missing file gives the defaults.

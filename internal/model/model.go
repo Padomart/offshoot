@@ -227,6 +227,8 @@ func OpKindName(k osmo.OpKind) string {
 		return L.OpKindProbe()
 	case osmo.OpDisconnect:
 		return L.OpKindDisconnect()
+	case osmo.OpLiveView:
+		return L.OpKindLive()
 	}
 	return L.OpKindOther(string(k))
 }
@@ -500,11 +502,12 @@ type Button struct {
 
 // CanSync says whether a sync can start now, and why not. busy: the app runs
 // an operation of its own. Another osmo-sync holding the camera does not
-// disable it: syncing is the way to try again.
+// disable it: syncing is the way to try again. A running live view does not
+// either: Sync now asks to end it (EndsLive).
 func CanSync(st osmo.State, busy bool, now time.Time) Button {
 	b := Button{Label: L.SyncNow(), Enabled: true}
 	switch {
-	case busy || st.Op != nil && st.Op.Kind != osmo.OpControl:
+	case busy || st.Op != nil && st.Op.Kind != osmo.OpControl && !LiveControl(st):
 		b.Enabled, b.Reason = false, L.ReasonOpRunning()
 	case st.Link == osmo.LinkMedia:
 		b.Enabled, b.Reason = false, L.ReasonSessionOpen()

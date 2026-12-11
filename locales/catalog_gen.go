@@ -1415,13 +1415,13 @@ func (msgs Messages) ControlConnect() string {
 	return Catalog.Format(msgs.locale, "controlConnect", nil)
 }
 
-// ControlFootnote says "Control uses Bluetooth. It pauses while a sync or the Files view uses the camera's Wi-Fi, and resumes afterwards. Lea…"
+// ControlFootnote says "Control uses Bluetooth, or the camera's Wi-Fi while live view is on. It pauses while a sync or the Files view uses th…"
 // in the language the app shows.
 func ControlFootnote() string {
 	return i18n.Say(func(l string) string { return In(l).ControlFootnote() })
 }
 
-// ControlFootnote says "Control uses Bluetooth. It pauses while a sync or the Files view uses the camera's Wi-Fi, and resumes afterwards. Lea…"
+// ControlFootnote says "Control uses Bluetooth, or the camera's Wi-Fi while live view is on. It pauses while a sync or the Files view uses th…"
 // in the language of msgs.
 func (msgs Messages) ControlFootnote() string {
 	return Catalog.Format(msgs.locale, "controlFootnote", nil)
@@ -1739,13 +1739,13 @@ func (msgs Messages) ReasonOpening() string {
 	return Catalog.Format(msgs.locale, "reasonOpening", nil)
 }
 
-// ReasonResuming says "Reconnecting after the transfer…"
+// ReasonResuming says "Reconnecting over Bluetooth…"
 // in the language the app shows.
 func ReasonResuming() string {
 	return i18n.Say(func(l string) string { return In(l).ReasonResuming() })
 }
 
-// ReasonResuming says "Reconnecting after the transfer…"
+// ReasonResuming says "Reconnecting over Bluetooth…"
 // in the language of msgs.
 func (msgs Messages) ReasonResuming() string {
 	return Catalog.Format(msgs.locale, "reasonResuming", nil)
@@ -3215,13 +3215,13 @@ func (msgs Messages) LiveOffTitle() string {
 	return Catalog.Format(msgs.locale, "liveOffTitle", nil)
 }
 
-// LiveOffBody says "See what the camera sees. This computer joins the camera's Wi-Fi while it's on."
+// LiveOffBody says "See what the camera sees, with about a tenth of a second of delay. This computer joins the camera's Wi-Fi while it's …"
 // in the language the app shows.
 func LiveOffBody() string {
 	return i18n.Say(func(l string) string { return In(l).LiveOffBody() })
 }
 
-// LiveOffBody says "See what the camera sees. This computer joins the camera's Wi-Fi while it's on."
+// LiveOffBody says "See what the camera sees, with about a tenth of a second of delay. This computer joins the camera's Wi-Fi while it's …"
 // in the language of msgs.
 func (msgs Messages) LiveOffBody() string {
 	return Catalog.Format(msgs.locale, "liveOffBody", nil)
@@ -3239,16 +3239,506 @@ func (msgs Messages) LiveStart() string {
 	return Catalog.Format(msgs.locale, "liveStart", nil)
 }
 
-// LiveLater says "Live view is coming in a later version"
+// LiveUnavailable says "Live view isn't available on this system yet"
 // in the language the app shows.
-func LiveLater() string {
-	return i18n.Say(func(l string) string { return In(l).LiveLater() })
+func LiveUnavailable() string {
+	return i18n.Say(func(l string) string { return In(l).LiveUnavailable() })
 }
 
-// LiveLater says "Live view is coming in a later version"
+// LiveUnavailable says "Live view isn't available on this system yet"
 // in the language of msgs.
-func (msgs Messages) LiveLater() string {
-	return Catalog.Format(msgs.locale, "liveLater", nil)
+func (msgs Messages) LiveUnavailable() string {
+	return Catalog.Format(msgs.locale, "liveUnavailable", nil)
+}
+
+// LiveStop says "Stop live view"
+// in the language the app shows.
+func LiveStop() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStop() })
+}
+
+// LiveStop says "Stop live view"
+// in the language of msgs.
+func (msgs Messages) LiveStop() string {
+	return Catalog.Format(msgs.locale, "liveStop", nil)
+}
+
+// LiveQuality says "Live · {height}p"
+// in the language the app shows.
+//
+// Over the live picture: its resolution, e.g. 'Live · 720p'.
+func LiveQuality(height int) string {
+	return i18n.Say(func(l string) string { return In(l).LiveQuality(height) })
+}
+
+// LiveQuality says "Live · {height}p"
+// in the language of msgs.
+//
+// Over the live picture: its resolution, e.g. 'Live · 720p'.
+func (msgs Messages) LiveQuality(height int) string {
+	return Catalog.Format(msgs.locale, "liveQuality", map[string]any{"height": height})
+}
+
+// LiveStarting says "Starting live view…"
+// in the language the app shows.
+func LiveStarting() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStarting() })
+}
+
+// LiveStarting says "Starting live view…"
+// in the language of msgs.
+func (msgs Messages) LiveStarting() string {
+	return Catalog.Format(msgs.locale, "liveStarting", nil)
+}
+
+// LiveStartingPhase says "Starting live view: {phase}"
+// in the language the app shows.
+//
+// Over the frame while live view starts: what the core does, e.g. 'Joining
+// the camera's Wi-Fi…'.
+func LiveStartingPhase(phase string) string {
+	return i18n.Say(func(l string) string { return In(l).LiveStartingPhase(phase) })
+}
+
+// LiveStartingPhase says "Starting live view: {phase}"
+// in the language of msgs.
+//
+// Over the frame while live view starts: what the core does, e.g. 'Joining
+// the camera's Wi-Fi…'.
+func (msgs Messages) LiveStartingPhase(phase string) string {
+	return Catalog.Format(msgs.locale, "liveStartingPhase", map[string]any{"phase": phase})
+}
+
+// LiveWaiting says "Waiting for the picture…"
+// in the language the app shows.
+func LiveWaiting() string {
+	return i18n.Say(func(l string) string { return In(l).LiveWaiting() })
+}
+
+// LiveWaiting says "Waiting for the picture…"
+// in the language of msgs.
+func (msgs Messages) LiveWaiting() string {
+	return Catalog.Format(msgs.locale, "liveWaiting", nil)
+}
+
+// LiveSaving says "Saving photo…"
+// in the language the app shows.
+func LiveSaving() string {
+	return i18n.Say(func(l string) string { return In(l).LiveSaving() })
+}
+
+// LiveSaving says "Saving photo…"
+// in the language of msgs.
+func (msgs Messages) LiveSaving() string {
+	return Catalog.Format(msgs.locale, "liveSaving", nil)
+}
+
+// LiveChanging says "Changing mode…"
+// in the language the app shows.
+func LiveChanging() string {
+	return i18n.Say(func(l string) string { return In(l).LiveChanging() })
+}
+
+// LiveChanging says "Changing mode…"
+// in the language of msgs.
+func (msgs Messages) LiveChanging() string {
+	return Catalog.Format(msgs.locale, "liveChanging", nil)
+}
+
+// LiveStalled says "The picture stopped. Waiting for the camera…"
+// in the language the app shows.
+func LiveStalled() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStalled() })
+}
+
+// LiveStalled says "The picture stopped. Waiting for the camera…"
+// in the language of msgs.
+func (msgs Messages) LiveStalled() string {
+	return Catalog.Format(msgs.locale, "liveStalled", nil)
+}
+
+// LiveEnding says "Stopping live view and going back to your Wi-Fi…"
+// in the language the app shows.
+func LiveEnding() string {
+	return i18n.Say(func(l string) string { return In(l).LiveEnding() })
+}
+
+// LiveEnding says "Stopping live view and going back to your Wi-Fi…"
+// in the language of msgs.
+func (msgs Messages) LiveEnding() string {
+	return Catalog.Format(msgs.locale, "liveEnding", nil)
+}
+
+// LiveStartFailed says "Couldn't start live view"
+// in the language the app shows.
+func LiveStartFailed() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStartFailed() })
+}
+
+// LiveStartFailed says "Couldn't start live view"
+// in the language of msgs.
+func (msgs Messages) LiveStartFailed() string {
+	return Catalog.Format(msgs.locale, "liveStartFailed", nil)
+}
+
+// LiveStoppedTitle says "Live view stopped"
+// in the language the app shows.
+func LiveStoppedTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStoppedTitle() })
+}
+
+// LiveStoppedTitle says "Live view stopped"
+// in the language of msgs.
+func (msgs Messages) LiveStoppedTitle() string {
+	return Catalog.Format(msgs.locale, "liveStoppedTitle", nil)
+}
+
+// LiveStoppedTab says "It stops when you leave the Camera tab, so this computer gets its internet back."
+// in the language the app shows.
+func LiveStoppedTab() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStoppedTab() })
+}
+
+// LiveStoppedTab says "It stops when you leave the Camera tab, so this computer gets its internet back."
+// in the language of msgs.
+func (msgs Messages) LiveStoppedTab() string {
+	return Catalog.Format(msgs.locale, "liveStoppedTab", nil)
+}
+
+// LiveStoppedWindow says "It stops when the window closes, so this computer gets its internet back."
+// in the language the app shows.
+func LiveStoppedWindow() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStoppedWindow() })
+}
+
+// LiveStoppedWindow says "It stops when the window closes, so this computer gets its internet back."
+// in the language of msgs.
+func (msgs Messages) LiveStoppedWindow() string {
+	return Catalog.Format(msgs.locale, "liveStoppedWindow", nil)
+}
+
+// LiveStoppedMedia says "It stopped so the camera could sync or list its files."
+// in the language the app shows.
+func LiveStoppedMedia() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStoppedMedia() })
+}
+
+// LiveStoppedMedia says "It stopped so the camera could sync or list its files."
+// in the language of msgs.
+func (msgs Messages) LiveStoppedMedia() string {
+	return Catalog.Format(msgs.locale, "liveStoppedMedia", nil)
+}
+
+// LiveIdleTitle says "Live view turned off"
+// in the language the app shows.
+func LiveIdleTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveIdleTitle() })
+}
+
+// LiveIdleTitle says "Live view turned off"
+// in the language of msgs.
+func (msgs Messages) LiveIdleTitle() string {
+	return Catalog.Format(msgs.locale, "liveIdleTitle", nil)
+}
+
+// LiveIdleBody says "Nothing happened in the Camera tab for {minutes, plural, one {# minute} other {# minutes}}, so this computer went bac…"
+// in the language the app shows.
+func LiveIdleBody(minutes int) string {
+	return i18n.Say(func(l string) string { return In(l).LiveIdleBody(minutes) })
+}
+
+// LiveIdleBody says "Nothing happened in the Camera tab for {minutes, plural, one {# minute} other {# minutes}}, so this computer went bac…"
+// in the language of msgs.
+func (msgs Messages) LiveIdleBody(minutes int) string {
+	return Catalog.Format(msgs.locale, "liveIdleBody", map[string]any{"minutes": minutes})
+}
+
+// LiveMaxTitle says "Live view turned off after 30 minutes"
+// in the language the app shows.
+func LiveMaxTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveMaxTitle() })
+}
+
+// LiveMaxTitle says "Live view turned off after 30 minutes"
+// in the language of msgs.
+func (msgs Messages) LiveMaxTitle() string {
+	return Catalog.Format(msgs.locale, "liveMaxTitle", nil)
+}
+
+// LiveMaxBody says "It never stays on longer, so this computer isn't kept off the internet. Start it again to keep watching."
+// in the language the app shows.
+func LiveMaxBody() string {
+	return i18n.Say(func(l string) string { return In(l).LiveMaxBody() })
+}
+
+// LiveMaxBody says "It never stays on longer, so this computer isn't kept off the internet. Start it again to keep watching."
+// in the language of msgs.
+func (msgs Messages) LiveMaxBody() string {
+	return Catalog.Format(msgs.locale, "liveMaxBody", nil)
+}
+
+// LiveLostTitle says "Lost the camera's picture"
+// in the language the app shows.
+func LiveLostTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveLostTitle() })
+}
+
+// LiveLostTitle says "Lost the camera's picture"
+// in the language of msgs.
+func (msgs Messages) LiveLostTitle() string {
+	return Catalog.Format(msgs.locale, "liveLostTitle", nil)
+}
+
+// LiveLostBody says "The camera stopped sending it. Check that the camera is on, awake and close by, then start live view again."
+// in the language the app shows.
+func LiveLostBody() string {
+	return i18n.Say(func(l string) string { return In(l).LiveLostBody() })
+}
+
+// LiveLostBody says "The camera stopped sending it. Check that the camera is on, awake and close by, then start live view again."
+// in the language of msgs.
+func (msgs Messages) LiveLostBody() string {
+	return Catalog.Format(msgs.locale, "liveLostBody", nil)
+}
+
+// LiveWifiLostTitle says "The camera's Wi-Fi dropped"
+// in the language the app shows.
+func LiveWifiLostTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveWifiLostTitle() })
+}
+
+// LiveWifiLostTitle says "The camera's Wi-Fi dropped"
+// in the language of msgs.
+func (msgs Messages) LiveWifiLostTitle() string {
+	return Catalog.Format(msgs.locale, "liveWifiLostTitle", nil)
+}
+
+// LiveWifiLostBody says "This computer left the camera's network. Move closer to the camera and start live view again."
+// in the language the app shows.
+func LiveWifiLostBody() string {
+	return i18n.Say(func(l string) string { return In(l).LiveWifiLostBody() })
+}
+
+// LiveWifiLostBody says "This computer left the camera's network. Move closer to the camera and start live view again."
+// in the language of msgs.
+func (msgs Messages) LiveWifiLostBody() string {
+	return Catalog.Format(msgs.locale, "liveWifiLostBody", nil)
+}
+
+// LiveErrorTitle says "Live view stopped because of an error"
+// in the language the app shows.
+func LiveErrorTitle() string {
+	return i18n.Say(func(l string) string { return In(l).LiveErrorTitle() })
+}
+
+// LiveErrorTitle says "Live view stopped because of an error"
+// in the language of msgs.
+func (msgs Messages) LiveErrorTitle() string {
+	return Catalog.Format(msgs.locale, "liveErrorTitle", nil)
+}
+
+// LiveErrorBody says "Start it again. If it keeps happening, turn the camera off and on."
+// in the language the app shows.
+func LiveErrorBody() string {
+	return i18n.Say(func(l string) string { return In(l).LiveErrorBody() })
+}
+
+// LiveErrorBody says "Start it again. If it keeps happening, turn the camera off and on."
+// in the language of msgs.
+func (msgs Messages) LiveErrorBody() string {
+	return Catalog.Format(msgs.locale, "liveErrorBody", nil)
+}
+
+// LiveStillRecording says "The camera is still recording. Stop it with the shutter."
+// in the language the app shows.
+func LiveStillRecording() string {
+	return i18n.Say(func(l string) string { return In(l).LiveStillRecording() })
+}
+
+// LiveStillRecording says "The camera is still recording. Stop it with the shutter."
+// in the language of msgs.
+func (msgs Messages) LiveStillRecording() string {
+	return Catalog.Format(msgs.locale, "liveStillRecording", nil)
+}
+
+// LiveDismiss says "OK"
+// in the language the app shows.
+func LiveDismiss() string {
+	return i18n.Say(func(l string) string { return In(l).LiveDismiss() })
+}
+
+// LiveDismiss says "OK"
+// in the language of msgs.
+func (msgs Messages) LiveDismiss() string {
+	return Catalog.Format(msgs.locale, "liveDismiss", nil)
+}
+
+// NoticeLive says "No internet while live view is on. It turns off after {minutes, plural, one {# minute} other {# minutes}} without use."
+// in the language the app shows.
+func NoticeLive(minutes int) string {
+	return i18n.Say(func(l string) string { return In(l).NoticeLive(minutes) })
+}
+
+// NoticeLive says "No internet while live view is on. It turns off after {minutes, plural, one {# minute} other {# minutes}} without use."
+// in the language of msgs.
+func (msgs Messages) NoticeLive(minutes int) string {
+	return Catalog.Format(msgs.locale, "noticeLive", map[string]any{"minutes": minutes})
+}
+
+// PillLive says "Wi-Fi · live view"
+// in the language the app shows.
+func PillLive() string {
+	return i18n.Say(func(l string) string { return In(l).PillLive() })
+}
+
+// PillLive says "Wi-Fi · live view"
+// in the language of msgs.
+func (msgs Messages) PillLive() string {
+	return Catalog.Format(msgs.locale, "pillLive", nil)
+}
+
+// CardLive says "Live view"
+// in the language the app shows.
+func CardLive() string {
+	return i18n.Say(func(l string) string { return In(l).CardLive() })
+}
+
+// CardLive says "Live view"
+// in the language of msgs.
+func (msgs Messages) CardLive() string {
+	return Catalog.Format(msgs.locale, "cardLive", nil)
+}
+
+// TrayLive says "Live view on"
+// in the language the app shows.
+func TrayLive() string {
+	return i18n.Say(func(l string) string { return In(l).TrayLive() })
+}
+
+// TrayLive says "Live view on"
+// in the language of msgs.
+func (msgs Messages) TrayLive() string {
+	return Catalog.Format(msgs.locale, "trayLive", nil)
+}
+
+// OpKindLive says "Live view"
+// in the language the app shows.
+func OpKindLive() string {
+	return i18n.Say(func(l string) string { return In(l).OpKindLive() })
+}
+
+// OpKindLive says "Live view"
+// in the language of msgs.
+func (msgs Messages) OpKindLive() string {
+	return Catalog.Format(msgs.locale, "opKindLive", nil)
+}
+
+// ConfirmSyncTitle says "Stop live view and sync?"
+// in the language the app shows.
+func ConfirmSyncTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ConfirmSyncTitle() })
+}
+
+// ConfirmSyncTitle says "Stop live view and sync?"
+// in the language of msgs.
+func (msgs Messages) ConfirmSyncTitle() string {
+	return Catalog.Format(msgs.locale, "confirmSyncTitle", nil)
+}
+
+// ConfirmFilesTitle says "Stop live view and list files?"
+// in the language the app shows.
+func ConfirmFilesTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ConfirmFilesTitle() })
+}
+
+// ConfirmFilesTitle says "Stop live view and list files?"
+// in the language of msgs.
+func (msgs Messages) ConfirmFilesTitle() string {
+	return Catalog.Format(msgs.locale, "confirmFilesTitle", nil)
+}
+
+// ConfirmBody says "The camera does one of them at a time. Live view stops, and you can start it again afterwards."
+// in the language the app shows.
+func ConfirmBody() string {
+	return i18n.Say(func(l string) string { return In(l).ConfirmBody() })
+}
+
+// ConfirmBody says "The camera does one of them at a time. Live view stops, and you can start it again afterwards."
+// in the language of msgs.
+func (msgs Messages) ConfirmBody() string {
+	return Catalog.Format(msgs.locale, "confirmBody", nil)
+}
+
+// ConfirmSync says "Stop and sync"
+// in the language the app shows.
+func ConfirmSync() string {
+	return i18n.Say(func(l string) string { return In(l).ConfirmSync() })
+}
+
+// ConfirmSync says "Stop and sync"
+// in the language of msgs.
+func (msgs Messages) ConfirmSync() string {
+	return Catalog.Format(msgs.locale, "confirmSync", nil)
+}
+
+// ConfirmFiles says "Stop and list files"
+// in the language the app shows.
+func ConfirmFiles() string {
+	return i18n.Say(func(l string) string { return In(l).ConfirmFiles() })
+}
+
+// ConfirmFiles says "Stop and list files"
+// in the language of msgs.
+func (msgs Messages) ConfirmFiles() string {
+	return Catalog.Format(msgs.locale, "confirmFiles", nil)
+}
+
+// SetLive says "Live view"
+// in the language the app shows.
+func SetLive() string {
+	return i18n.Say(func(l string) string { return In(l).SetLive() })
+}
+
+// SetLive says "Live view"
+// in the language of msgs.
+func (msgs Messages) SetLive() string {
+	return Catalog.Format(msgs.locale, "setLive", nil)
+}
+
+// SetLiveIdle says "Turn off when unused for"
+// in the language the app shows.
+func SetLiveIdle() string {
+	return i18n.Say(func(l string) string { return In(l).SetLiveIdle() })
+}
+
+// SetLiveIdle says "Turn off when unused for"
+// in the language of msgs.
+func (msgs Messages) SetLiveIdle() string {
+	return Catalog.Format(msgs.locale, "setLiveIdle", nil)
+}
+
+// SetLiveIdleChoice says "{minutes, plural, one {# minute} other {# minutes}}"
+// in the language the app shows.
+func SetLiveIdleChoice(minutes int) string {
+	return i18n.Say(func(l string) string { return In(l).SetLiveIdleChoice(minutes) })
+}
+
+// SetLiveIdleChoice says "{minutes, plural, one {# minute} other {# minutes}}"
+// in the language of msgs.
+func (msgs Messages) SetLiveIdleChoice(minutes int) string {
+	return Catalog.Format(msgs.locale, "setLiveIdleChoice", map[string]any{"minutes": minutes})
+}
+
+// SetLiveNote says "This computer has no internet while live view is on, so it never stays on longer than 30 minutes. A new idle time app…"
+// in the language the app shows.
+func SetLiveNote() string {
+	return i18n.Say(func(l string) string { return In(l).SetLiveNote() })
+}
+
+// SetLiveNote says "This computer has no internet while live view is on, so it never stays on longer than 30 minutes. A new idle time app…"
+// in the language of msgs.
+func (msgs Messages) SetLiveNote() string {
+	return Catalog.Format(msgs.locale, "setLiveNote", nil)
 }
 
 // PairTitle says "Confirm on your camera"
