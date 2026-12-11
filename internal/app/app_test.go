@@ -230,7 +230,7 @@ func TestFilesReleaseOnLeave(t *testing.T) {
 	if st := a.state.Peek(); st.Link != osmo.LinkMedia || st.WiFi != osmo.WiFiStateCamera {
 		t.Fatalf("held session: %+v", st)
 	}
-	if !tt.HasText("49 files on the camera") {
+	if !tt.HasText("49 on the camera") {
 		t.Errorf("list: %q", tt.Texts())
 	}
 	a.tab.Set(TabSync)
@@ -250,7 +250,10 @@ func TestDownloadSelected(t *testing.T) {
 		}
 	}
 	tt.Frame()
-	if err := tt.Click("Download 2 files"); err != nil {
+	if !tt.HasText("2 selected") {
+		t.Errorf("selection: %q", tt.Texts())
+	}
+	if err := tt.Click("Download to Mac"); err != nil {
 		t.Fatal(err)
 	}
 	waitFor(t, tt, "the download", func() bool { return a.filesEnd.Peek() != nil })
@@ -264,7 +267,7 @@ func TestDownloadSelected(t *testing.T) {
 			}
 		}
 	}
-	if n := len(a.sel.PeekKeys()); n != 0 || tt.HasText("Download 2 files") {
+	if n := len(a.sel.PeekKeys()); n != 0 || tt.HasText("2 selected") {
 		t.Errorf("saved files still selected: %d", n)
 	}
 	if st := a.state.Peek(); st.Link != osmo.LinkMedia {

@@ -98,3 +98,30 @@ func TestSyncHero(t *testing.T) {
 		t.Errorf("never synced: %+v", h)
 	}
 }
+
+func TestFileFilters(t *testing.T) {
+	v := osmo.File{Name: "DJI_1_D.MP4", Kind: osmo.KindVideo, Storage: osmo.StorageSD, Ext: "MP4", Duration: 42 * time.Second, Size: 3 << 20, Taken: now}
+	p := osmo.File{Name: "DJI_2_D.JPG", Kind: osmo.KindPhoto, Storage: osmo.StorageInternal, Ext: "JPG"}
+	if !FileMatches(v, ShowVideos, StorageSD, "dji_1") || FileMatches(v, ShowPhotos, StorageAll, "") || FileMatches(p, ShowAll, StorageSD, "") {
+		t.Error("filters")
+	}
+	if !FileMatches(v, ShowAll, StorageAll, "dec 10") {
+		t.Errorf("date filter: %q", FileDate(v))
+	}
+	if !BothStorages([]osmo.File{v, p}) || BothStorages([]osmo.File{v}) {
+		t.Error("both storages")
+	}
+	if FileBadge(v) != "0:42" || FileBadge(p) != "JPG" || FileSize(p) != "—" {
+		t.Errorf("badge %q %q size %q", FileBadge(v), FileBadge(p), FileSize(p))
+	}
+	if n, sz := SelectionText([]osmo.File{v, v}); n != "2 selected" || sz != "6.0 MiB" {
+		t.Errorf("selection %q %q", n, sz)
+	}
+	rec := osmo.State{Control: osmo.ControlLive, Status: &osmo.KnownStatus{CameraStatus: osmo.CameraStatus{Recording: true}, Seen: now, Live: true}}
+	if b := CanDownload(rec, false, 2, now); b.Enabled || b.Reason != "The camera is recording — stop it first" {
+		t.Errorf("download while recording: %+v", b)
+	}
+	if b := CanDownload(osmo.State{}, false, 0, now); b.Enabled || b.Reason == "" {
+		t.Errorf("nothing chosen: %+v", b)
+	}
+}

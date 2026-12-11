@@ -1475,13 +1475,13 @@ func (msgs Messages) FilesRelease() string {
 	return Catalog.Format(msgs.locale, "filesRelease", nil)
 }
 
-// FilesIntro says "Listing joins the camera's Wi-Fi: this computer has no internet until you leave this view or press Disconnect."
+// FilesIntro says "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass…"
 // in the language the app shows.
 func FilesIntro() string {
 	return i18n.Say(func(l string) string { return In(l).FilesIntro() })
 }
 
-// FilesIntro says "Listing joins the camera's Wi-Fi: this computer has no internet until you leave this view or press Disconnect."
+// FilesIntro says "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass…"
 // in the language of msgs.
 func (msgs Messages) FilesIntro() string {
 	return Catalog.Format(msgs.locale, "filesIntro", nil)
@@ -3021,4 +3021,256 @@ func FreeUnknown() string {
 // in the language of msgs.
 func (msgs Messages) FreeUnknown() string {
 	return Catalog.Format(msgs.locale, "freeUnknown", nil)
+}
+
+// TakenShort says "{t, date, ::MMMdjm}"
+// in the language the app shows.
+func TakenShort(t time.Time) string {
+	return i18n.Say(func(l string) string { return In(l).TakenShort(t) })
+}
+
+// TakenShort says "{t, date, ::MMMdjm}"
+// in the language of msgs.
+func (msgs Messages) TakenShort(t time.Time) string {
+	return Catalog.Format(msgs.locale, "takenShort", map[string]any{"t": t})
+}
+
+// Selected says "{count, plural, one {# selected} other {# selected}}"
+// in the language the app shows.
+func Selected(count int) string {
+	return i18n.Say(func(l string) string { return In(l).Selected(count) })
+}
+
+// Selected says "{count, plural, one {# selected} other {# selected}}"
+// in the language of msgs.
+func (msgs Messages) Selected(count int) string {
+	return Catalog.Format(msgs.locale, "selected", map[string]any{"count": count})
+}
+
+// OnCamera says "{count} on the camera"
+// in the language the app shows.
+func OnCamera(count int) string {
+	return i18n.Say(func(l string) string { return In(l).OnCamera(count) })
+}
+
+// OnCamera says "{count} on the camera"
+// in the language of msgs.
+func (msgs Messages) OnCamera(count int) string {
+	return Catalog.Format(msgs.locale, "onCamera", map[string]any{"count": count})
+}
+
+// OnMac says "{count} on this Mac"
+// in the language the app shows.
+func OnMac(count int) string {
+	return i18n.Say(func(l string) string { return In(l).OnMac(count) })
+}
+
+// OnMac says "{count} on this Mac"
+// in the language of msgs.
+func (msgs Messages) OnMac(count int) string {
+	return Catalog.Format(msgs.locale, "onMac", map[string]any{"count": count})
+}
+
+// OnMacMark says "On Mac ✓"
+// in the language the app shows.
+func OnMacMark() string {
+	return i18n.Say(func(l string) string { return In(l).OnMacMark() })
+}
+
+// OnMacMark says "On Mac ✓"
+// in the language of msgs.
+func (msgs Messages) OnMacMark() string {
+	return Catalog.Format(msgs.locale, "onMacMark", nil)
+}
+
+// DownloadToMac says "Download to Mac"
+// in the language the app shows.
+func DownloadToMac() string {
+	return i18n.Say(func(l string) string { return In(l).DownloadToMac() })
+}
+
+// DownloadToMac says "Download to Mac"
+// in the language of msgs.
+func (msgs Messages) DownloadToMac() string {
+	return Catalog.Format(msgs.locale, "downloadToMac", nil)
+}
+
+// ClearSelection says "Clear"
+// in the language the app shows.
+func ClearSelection() string {
+	return i18n.Say(func(l string) string { return In(l).ClearSelection() })
+}
+
+// ClearSelection says "Clear"
+// in the language of msgs.
+func (msgs Messages) ClearSelection() string {
+	return Catalog.Format(msgs.locale, "clearSelection", nil)
+}
+
+// ReasonNothingChosen says "Choose files to download"
+// in the language the app shows.
+func ReasonNothingChosen() string {
+	return i18n.Say(func(l string) string { return In(l).ReasonNothingChosen() })
+}
+
+// ReasonNothingChosen says "Choose files to download"
+// in the language of msgs.
+func (msgs Messages) ReasonNothingChosen() string {
+	return Catalog.Format(msgs.locale, "reasonNothingChosen", nil)
+}
+
+// FilterPlaceholder says "Filter by name or date"
+// in the language the app shows.
+func FilterPlaceholder() string {
+	return i18n.Say(func(l string) string { return In(l).FilterPlaceholder() })
+}
+
+// FilterPlaceholder says "Filter by name or date"
+// in the language of msgs.
+func (msgs Messages) FilterPlaceholder() string {
+	return Catalog.Format(msgs.locale, "filterPlaceholder", nil)
+}
+
+// FilterLabel says "Filter"
+// in the language the app shows.
+func FilterLabel() string {
+	return i18n.Say(func(l string) string { return In(l).FilterLabel() })
+}
+
+// FilterLabel says "Filter"
+// in the language of msgs.
+func (msgs Messages) FilterLabel() string {
+	return Catalog.Format(msgs.locale, "filterLabel", nil)
+}
+
+// ShowAll says "All"
+// in the language the app shows.
+func ShowAll() string {
+	return i18n.Say(func(l string) string { return In(l).ShowAll() })
+}
+
+// ShowAll says "All"
+// in the language of msgs.
+func (msgs Messages) ShowAll() string {
+	return Catalog.Format(msgs.locale, "showAll", nil)
+}
+
+// ShowVideos says "Videos"
+// in the language the app shows.
+func ShowVideos() string {
+	return i18n.Say(func(l string) string { return In(l).ShowVideos() })
+}
+
+// ShowVideos says "Videos"
+// in the language of msgs.
+func (msgs Messages) ShowVideos() string {
+	return Catalog.Format(msgs.locale, "showVideos", nil)
+}
+
+// ShowPhotos says "Photos"
+// in the language the app shows.
+func ShowPhotos() string {
+	return i18n.Say(func(l string) string { return In(l).ShowPhotos() })
+}
+
+// ShowPhotos says "Photos"
+// in the language of msgs.
+func (msgs Messages) ShowPhotos() string {
+	return Catalog.Format(msgs.locale, "showPhotos", nil)
+}
+
+// StorageLabel says "Storage"
+// in the language the app shows.
+func StorageLabel() string {
+	return i18n.Say(func(l string) string { return In(l).StorageLabel() })
+}
+
+// StorageLabel says "Storage"
+// in the language of msgs.
+func (msgs Messages) StorageLabel() string {
+	return Catalog.Format(msgs.locale, "storageLabel", nil)
+}
+
+// StorageAll says "All storage"
+// in the language the app shows.
+func StorageAll() string {
+	return i18n.Say(func(l string) string { return In(l).StorageAll() })
+}
+
+// StorageAll says "All storage"
+// in the language of msgs.
+func (msgs Messages) StorageAll() string {
+	return Catalog.Format(msgs.locale, "storageAll", nil)
+}
+
+// StorageSD says "SD card"
+// in the language the app shows.
+func StorageSD() string {
+	return i18n.Say(func(l string) string { return In(l).StorageSD() })
+}
+
+// StorageSD says "SD card"
+// in the language of msgs.
+func (msgs Messages) StorageSD() string {
+	return Catalog.Format(msgs.locale, "storageSD", nil)
+}
+
+// StorageInternal says "Internal"
+// in the language the app shows.
+func StorageInternal() string {
+	return i18n.Say(func(l string) string { return In(l).StorageInternal() })
+}
+
+// StorageInternal says "Internal"
+// in the language of msgs.
+func (msgs Messages) StorageInternal() string {
+	return Catalog.Format(msgs.locale, "storageInternal", nil)
+}
+
+// FilesEmptyTitle says "See what's on the camera"
+// in the language the app shows.
+func FilesEmptyTitle() string {
+	return i18n.Say(func(l string) string { return In(l).FilesEmptyTitle() })
+}
+
+// FilesEmptyTitle says "See what's on the camera"
+// in the language of msgs.
+func (msgs Messages) FilesEmptyTitle() string {
+	return Catalog.Format(msgs.locale, "filesEmptyTitle", nil)
+}
+
+// FilesNoMatch says "No files match the filter"
+// in the language the app shows.
+func FilesNoMatch() string {
+	return i18n.Say(func(l string) string { return In(l).FilesNoMatch() })
+}
+
+// FilesNoMatch says "No files match the filter"
+// in the language of msgs.
+func (msgs Messages) FilesNoMatch() string {
+	return Catalog.Format(msgs.locale, "filesNoMatch", nil)
+}
+
+// FilesNone says "The camera has no files"
+// in the language the app shows.
+func FilesNone() string {
+	return i18n.Say(func(l string) string { return In(l).FilesNone() })
+}
+
+// FilesNone says "The camera has no files"
+// in the language of msgs.
+func (msgs Messages) FilesNone() string {
+	return Catalog.Format(msgs.locale, "filesNone", nil)
+}
+
+// ChooseFile says "Choose {name}"
+// in the language the app shows.
+func ChooseFile(name string) string {
+	return i18n.Say(func(l string) string { return In(l).ChooseFile(name) })
+}
+
+// ChooseFile says "Choose {name}"
+// in the language of msgs.
+func (msgs Messages) ChooseFile(name string) string {
+	return Catalog.Format(msgs.locale, "chooseFile", map[string]any{"name": name})
 }

@@ -135,10 +135,20 @@ func cameraCard(c func() model.CameraCard) {
 // section shows, and its content. A section that scrolls as a whole puts its
 // content in a scroll view; Files scrolls its grid only.
 func (a *App) page(title string, trailing func(), scroll bool, body func()) {
-	content := func() {
-		ui.Column().Style(pageS).Children(func() {
+	a.pageWith(title, nil, trailing, scroll, body)
+}
+
+// pageWith is page with a line beside the title (sub, nil for none).
+func (a *App) pageWith(title string, sub func() string, trailing func(), scroll bool, body func()) {
+	content := func(grow bool) {
+		ui.Column().Style(pageS, s.When(grow, s.Grow(1), s.MinHeight(0))).Children(func() {
 			ui.Row().Style(s.Gap(12), s.Wrap(true), s.Justify(s.SpaceBetween), s.MinHeight(36)).Children(func() {
-				ui.Text(title).Style(tyH1).Role(ui.RoleHeading)
+				ui.Row().Style(s.Gap(12), s.Align(s.Baseline)).Children(func() {
+					ui.Text(title).Style(tyH1).Role(ui.RoleHeading)
+					if sub != nil {
+						ui.Text(sub).Style(s.FontSize(14), s.TextColor(tTextMuted))
+					}
+				})
 				if trailing != nil {
 					ui.Row().Style(s.Gap(10)).Children(trailing)
 				}
@@ -148,10 +158,10 @@ func (a *App) page(title string, trailing func(), scroll bool, body func()) {
 		})
 	}
 	if scroll {
-		ui.ScrollView().Style(s.Grow(1), s.Width(s.Fill)).Children(content)
+		ui.ScrollView().Style(s.Grow(1), s.Width(s.Fill)).Children(func() { content(false) })
 		return
 	}
-	ui.Column().Style(s.Grow(1), s.Width(s.Fill), s.Height(s.Fill), s.MinHeight(0)).Children(content)
+	ui.Column().Style(s.Grow(1), s.Width(s.Fill), s.Height(s.Fill), s.MinHeight(0)).Children(func() { content(true) })
 }
 
 // notices: the amber Wi-Fi notice whenever this computer is (or may be) on the

@@ -324,7 +324,7 @@
     }
   },
   "filesRelease": "Disconnect",
-  "filesIntro": "Listing joins the camera's Wi-Fi: this computer has no internet until you leave this view or press Disconnect.",
+  "filesIntro": "Listing joins the camera's Wi-Fi: your Mac has no internet until you leave Files, press Disconnect, or 2 minutes pass unused.",
   "filesListed": "{n, plural, one {# file on the camera} other {# files on the camera}}. The camera's Wi-Fi stays connected while this view is open.",
   "@filesListed": {
     "placeholders": {
@@ -658,5 +658,61 @@
     }
   },
   "navLabel": "Sections",
-  "freeUnknown": "— free"
+  "freeUnknown": "— free",
+  "takenShort": "{t, date, ::MMMdjm}",
+  "@takenShort": {
+    "placeholders": {
+      "t": {
+        "type": "DateTime"
+      }
+    }
+  },
+  "selected": "{count, plural, one {# selected} other {# selected}}",
+  "@selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onCamera": "{count} on the camera",
+  "@onCamera": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onMac": "{count} on this Mac",
+  "@onMac": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onMacMark": "On Mac ✓",
+  "downloadToMac": "Download to Mac",
+  "clearSelection": "Clear",
+  "reasonNothingChosen": "Choose files to download",
+  "filterPlaceholder": "Filter by name or date",
+  "filterLabel": "Filter",
+  "showAll": "All",
+  "showVideos": "Videos",
+  "showPhotos": "Photos",
+  "storageLabel": "Storage",
+  "storageAll": "All storage",
+  "storageSD": "SD card",
+  "storageInternal": "Internal",
+  "filesEmptyTitle": "See what's on the camera",
+  "filesNoMatch": "No files match the filter",
+  "filesNone": "The camera has no files",
+  "chooseFile": "Choose {name}",
+  "@chooseFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

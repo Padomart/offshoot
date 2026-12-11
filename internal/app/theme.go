@@ -177,3 +177,31 @@ func statRow(label string, value func() string, last bool) {
 		ui.Text(value).Style(tyStrong, fTabular, noWrap)
 	})
 }
+
+// Segmented controls and chips.
+var (
+	segGroupS = s.Of(s.Direction(s.Horizontal), s.Padding(3), s.Radius(10), s.Background(tBgSegmented), s.Gap(0))
+	segItemS  = s.Of(s.Height(30), s.Padding(0, 12), s.Radius(8), s.FontSize(13), s.TextColor(tText2), s.Cursor(s.CursorPointer),
+		s.Justify(s.Center), s.NoWrap(true),
+		s.Hover(s.TextColor(tText)),
+		s.Checked(s.Background(tSegChosen), s.FontWeight(s.Semibold), s.TextColor(tText),
+			s.Shadow(s.BoxShadow{Y: 1, Blur: 2, Color: s.RGBA(0, 0, 0, 0.08)})),
+		s.Disabled(s.TextColor(tDisabledFg), s.Cursor(s.CursorNotAllowed)))
+	chipGroupS = s.Of(s.Direction(s.Horizontal), s.Gap(10))
+	chipS      = s.Of(s.Height(38), s.Padding(0, 14), s.Radius(9), s.BorderWidth(1), s.BorderColor(tBorderCtl), s.Background(tBgSurface),
+		s.FontSize(13), s.TextColor(tText), s.Cursor(s.CursorPointer), s.Justify(s.Center), s.NoWrap(true),
+		s.Hover(s.Background(tBgHover)),
+		s.Checked(s.Background(tChipOn), s.BorderColor(tChipOn), s.TextColor(tChipOnFg), s.FontWeight(s.Medium)))
+)
+
+// segmented is the design's segmented control over sel: a track with the
+// chosen segment raised. Style the group (returned) to disable it.
+func segmented(sel *ui.Signal[int], label string, labels []string, group, item s.Attr) *ui.SegmentedParts {
+	seg := ui.SegmentedBase(sel)
+	seg.Group.Style(group).Label(label).Children(func() {
+		for _, l := range labels {
+			seg.Segment().Style(item).Label(l).Children(func() { ui.Text(l) })
+		}
+	})
+	return seg
+}

@@ -75,6 +75,9 @@ type App struct {
 	files      *ui.Signal[[]fileRow]
 	listed     *ui.Signal[bool]
 	sel        *ui.Set[string]
+	showKind   *ui.Signal[int]    // Files: all, videos, photos
+	showStore  *ui.Signal[int]    // Files: all storage, SD card, internal
+	query      *ui.Signal[string] // Files: the filter's text
 	ctlPending *ui.Signal[bool]
 	ctlProblem *ui.Signal[model.Problem]
 	modeSel    *ui.Signal[int]
@@ -137,6 +140,9 @@ func New(cfg Config, post func(func())) (*App, error) {
 	a.files = ui.NewSignalFunc([]fileRow(nil), nil)
 	a.listed = ui.NewSignal(false)
 	a.sel = ui.NewSet[string]()
+	a.showKind = ui.NewSignal(model.ShowAll)
+	a.showStore = ui.NewSignal(model.StorageAll)
+	a.query = ui.NewSignal("")
 	a.ctlPending = ui.NewSignal(false)
 	a.ctlProblem = ui.NewSignal(model.Problem{})
 	a.modeSel = ui.NewSignal(-1)
