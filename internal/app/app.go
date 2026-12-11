@@ -316,8 +316,9 @@ func (a *App) finish(d opDone) {
 		a.listed.Set(true)
 		a.keepSelection(res)
 	}
-	a.noteInUse(d.err, a.retry)
-	a.pairEnded(d.err, a.retry)
+	retry := a.retry // noteInUse forgets it after other errors
+	a.noteInUse(d.err, retry)
+	a.pairEnded(d.err, retry)
 	switch r.kind {
 	case osmo.OpSync:
 		a.syncEnd.Set(o)

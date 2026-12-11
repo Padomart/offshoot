@@ -1,6 +1,7 @@
 package app
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -353,5 +354,25 @@ func TestTrayPanel(t *testing.T) {
 	pt.Frame()
 	if el, ok := pt.AccessByRole(ui.RoleButton, "Sync now"); !ok || !el.Disabled || !pt.HasText("Sync: ") {
 		t.Errorf("syncing panel: %+v %q", el, pt.Texts())
+	}
+}
+
+// A sync the camera declined after asking: the sheet's Try again syncs again.
+func TestPairTryAgainRepeats(t *testing.T) {
+	a, tt := newTestApp(t, demo.Options{})
+	again := false
+	r := &running{kind: osmo.OpSync, done: make(chan struct{}), outcome: &model.Outcome{}}
+	a.op, a.retry, a.apSeen = r, func() { again = true }, true
+	a.busy.Set(true)
+	a.finish(opDone{r: r, err: fmt.Errorf("pairing: %w", osmo.ErrRemoteRejected)})
+	tt.Frame()
+	if !a.sheetOpen.Peek() || !tt.HasText("The camera declined") {
+		t.Fatalf("no sheet: %q", tt.Texts())
+	}
+	if err := tt.Click("Try again"); err != nil {
+		t.Fatal(err)
+	}
+	if !again || a.sheetOpen.Peek() {
+		t.Errorf("Try again: repeated %v, sheet open %v", again, a.sheetOpen.Peek())
 	}
 }
