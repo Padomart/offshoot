@@ -109,6 +109,8 @@ CGO_ENABLED=0 go tool mygo build -platform linux/amd64,linux/arm64
 
 Pushing a tag that starts with `v` runs the release workflow (`.github/workflows/release.yml`). It tests, builds for all three systems and creates a draft GitHub release with the files and a `checksums.txt` (SHA-256).
 
+The macOS app is one universal build (Apple silicon and Intel) made on GitHub's Intel macOS runner, because the Apple-silicon runners are often unavailable. To try the Apple-silicon runner without a release: `gh workflow run release.yml -f macos=arm64` (the files are the run's artifacts). GitHub shows the `~` of a pre-release deb or rpm name as `.` (`offshoot_0.1.0.rc.2_amd64.deb`); the package's own version is `0.1.0~rc.2`, so it upgrades to 0.1.0.
+
 ### Developing against a local core
 
 To work against a checkout of the core, create a `go.work` next to `go.mod`:
