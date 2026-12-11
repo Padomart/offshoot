@@ -1,5 +1,5 @@
-github.com/Padomart/osmo-sync v0.3.0 h1:djlU6Eb+jYKX7xFDWodSouiogsdy/K6bU8+29ljZ2mo=
-github.com/Padomart/osmo-sync v0.3.0/go.mod h1:nfM/OyD6WssNvNKz6nF2Kc4ZkBONruFs0EXtwud7HaM=
+github.com/Padomart/osmo-sync v0.4.0 h1:PegbgjwZx1YXHwbjC9/C/tmdY94TFZvFlz5yY3iPcTs=
+github.com/Padomart/osmo-sync v0.4.0/go.mod h1:Lp0ebSNadm7ykpWwKH2Dh/d4h1vQgbI8KUhXKQ7QVtw=
 github.com/ProtonMail/go-crypto v1.4.1 h1:9RfcZHqEQUvP8RzecWEUafnZVtEvrBVL9BiF67IQOfM=
 github.com/ProtonMail/go-crypto v1.4.1/go.mod h1:e1OaTyu5SYVrO9gKOEhTc+5UcXtTUa+P3uLudwcgPqo=
 github.com/cloudflare/circl v1.6.2 h1:hL7VBpHHKzrV5WTfHCaBsgx/HGbBYlgrwvNXEVDYYsQ=

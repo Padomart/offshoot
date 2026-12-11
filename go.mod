@@ -5,9 +5,10 @@ go 1.27.3
 tool github.com/egoist/mygo/cmd/mygo
 
 require (
-	github.com/Padomart/osmo-sync v0.3.0
+	github.com/Padomart/osmo-sync v0.4.0
 	github.com/egoist/mygo v1.0.0-beta.10
 	golang.org/x/image v0.46.0
+	golang.org/x/sys v0.50.0
 )
 
 require (
@@ -30,7 +31,6 @@ require (
 	golang.org/x/crypto v0.57.0 // indirect
 	golang.org/x/exp v0.0.0-20260727155853-b88d891fe743 // indirect
 	golang.org/x/net v0.59.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.43.0 // indirect
 	tinygo.org/x/bluetooth v0.17.0 // indirect
 	tinygo.org/x/espradio v0.5.0 // indirect

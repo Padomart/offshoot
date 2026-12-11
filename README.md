@@ -4,7 +4,7 @@ Offshoot is a desktop app (macOS, Windows, Linux) for wireless footage transfer 
 
 Unofficial, not affiliated with DJI.
 
-It is built with the [MyGo](https://github.com/egoist/mygo) native UI framework, pinned at exactly `v1.0.0-beta.10`, on the [osmo-sync](https://github.com/Padomart/osmo-sync) core, pinned at `v0.3.0`. osmo-sync is the open-source library and CLI/TUI that talks to the camera over Bluetooth LE and the camera's Wi-Fi.
+It is built with the [MyGo](https://github.com/egoist/mygo) native UI framework, pinned at exactly `v1.0.0-beta.10`, on the [osmo-sync](https://github.com/Padomart/osmo-sync) core, pinned at `v0.4.0`. osmo-sync is the open-source library and CLI/TUI that talks to the camera over Bluetooth LE and the camera's Wi-Fi.
 
 MyGo is a pre-1.0 framework, so the version is pinned on purpose: a beta upgrade can change the API and is done deliberately, not by a routine `go get -u`.
 
@@ -148,7 +148,7 @@ What the core is missing for Offshoot is listed in [CORE_GAPS.md](CORE_GAPS.md).
 
 Offshoot is MIT licensed, see [LICENSE](LICENSE).
 
-Offshoot is built on [osmo-sync](https://github.com/Padomart/osmo-sync), which does the real work of talking to the camera: Bluetooth LE, the camera's Wi-Fi, pairing, downloads and camera control. The licenses of osmo-sync and the libraries it uses are in its [THIRD_PARTY_LICENSES](https://github.com/Padomart/osmo-sync/blob/v0.3.0/THIRD_PARTY_LICENSES) file.
+Offshoot is built on [osmo-sync](https://github.com/Padomart/osmo-sync), which does the real work of talking to the camera: Bluetooth LE, the camera's Wi-Fi, pairing, downloads and camera control. The licenses of osmo-sync and the libraries it uses are in its [THIRD_PARTY_LICENSES](https://github.com/Padomart/osmo-sync/blob/v0.4.0/THIRD_PARTY_LICENSES) file.
 
 The UI is built with [MyGo](https://github.com/egoist/mygo) (MIT).
 

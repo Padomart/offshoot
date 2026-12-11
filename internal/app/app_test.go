@@ -31,7 +31,7 @@ func newTestApp(t *testing.T, o demo.Options) (*App, *ui.Tester) {
 	post := func(fn func()) { ctx.Post(fn) }
 	a, err = New(Config{
 		Options:  osmo.Options{Transport: d.Transport, ConfigDir: d.ConfigDir},
-		PrefsDir: d.PrefsDir, Demo: true, Version: "test", CoreVersion: "v0.3.0",
+		PrefsDir: d.PrefsDir, Demo: true, Version: "test", CoreVersion: "v0.4.0",
 		IdleDisconnect: time.Minute,
 	}, post)
 	if err != nil {

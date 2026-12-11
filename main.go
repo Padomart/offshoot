@@ -29,7 +29,7 @@ var version = "0.1.0-dev"
 // test), shown when the build info has none (a go.work build).
 const (
 	coreModule  = "github.com/Padomart/osmo-sync"
-	coreVersion = "v0.3.0"
+	coreVersion = "v0.4.0"
 )
 
 // idleDisconnect ends a media session the Files view left open.
