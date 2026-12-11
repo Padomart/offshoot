@@ -292,7 +292,7 @@
   },
   "reasonOpRunning": "A transfer is running",
   "reasonSessionOpen": "The Files view holds the camera's Wi-Fi",
-  "reasonRecording": "The camera is recording",
+  "reasonRecording": "The camera is recording — stop it first",
   "errBusy": "Another operation is running",
   "errCameraNotFound": "Camera not found",
   "errSeveralCameras": "Several cameras found",
@@ -536,5 +536,127 @@
   "aboutLicenses": "The licenses of osmo-sync and the libraries it uses are listed in its THIRD_PARTY_LICENSES file.",
   "aboutLicensesLink": "Third-party licenses",
   "aboutLicense": "Offshoot is free software under the MIT License.",
-  "aboutSource": "Offshoot on GitHub"
+  "aboutSource": "Offshoot on GitHub",
+  "destTemp": "Temporary demo folder",
+  "savingTo": "Saving to",
+  "showInFinder": "Show in Finder",
+  "showInExplorer": "Show in Explorer",
+  "openFolder": "Open folder",
+  "reasonNoFolder": "The folder is made at the first download",
+  "noticeSync": "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.",
+  "noticeFiles": "Your Mac stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minutes pass}}.",
+  "@noticeFiles": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "noticeJoining": "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network.",
+  "noticeRestoring": "Your Mac is going back to your Wi-Fi network…",
+  "noticeUnknown": "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu.",
+  "noticeOnCamera": "Your Mac is on the camera's Wi-Fi: no internet until it's back on your network.",
+  "leaveCameraWifi": "Disconnect",
+  "freeSpace": "{size} free",
+  "@freeSpace": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "cardWifi": "Wi-Fi session",
+  "cardBluetooth": "Bluetooth",
+  "cardPaused": "Bluetooth paused",
+  "cardConnecting": "Connecting…",
+  "cardNone": "Not connected",
+  "cardStale": "As of {age}",
+  "@cardStale": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "demoBadge": "Demo camera",
+  "heroNoCamera": "No camera paired yet",
+  "heroNoCameraSub": "Sync finds your camera and pairs with it. Keep it on and close by.",
+  "heroReady": "Sync new clips",
+  "heroLastSync": "Last sync {when, date, medium}, {age}",
+  "@heroLastSync": {
+    "placeholders": {
+      "when": {
+        "type": "DateTime"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "heroNeverSynced": "Not synced from this computer yet",
+  "syncing": "Syncing",
+  "heroFiles": "{n} of {total, plural, one {# file} other {# files}}",
+  "@heroFiles": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ofTotal": "of {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "fileDownloading": "Downloading {percent}%",
+  "@fileDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moreFiles": "+ {n} more",
+  "@moreFiles": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "etaSeconds": "About {n} s left",
+  "@etaSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "etaMinutes": "About {n} min left",
+  "@etaMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "etaHours": "About {h} h {m} min left",
+  "@etaHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "navLabel": "Sections",
+  "freeUnknown": "— free"
 }

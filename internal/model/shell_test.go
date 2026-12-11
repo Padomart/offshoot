@@ -1,0 +1,100 @@
+package model
+
+import (
+	"testing"
+	"time"
+
+	"github.com/Padomart/osmo-sync/pkg/osmo"
+)
+
+func TestFriendlyPath(t *testing.T) {
+	for _, c := range []struct{ path, want string }{
+		{"~/Movies/Osmo", "Movies › Osmo"},
+		{"/Users/ann/Movies/Osmo", "Movies › Osmo"},
+		{"/Users/ann", "ann"},
+		{"/Users/ann/a/b/c/d", "a › … › c › d"},
+		{"/Volumes/SSD/Footage/Osmo", "Footage › Osmo"},
+		{"/tmp/x/offshoot-demo-1/dest", "Temporary demo folder"},
+		{"", "—"},
+	} {
+		if got := FriendlyPath(c.path, "/Users/ann", "/tmp/x"); got != c.want {
+			t.Errorf("FriendlyPath(%q) = %q, want %q", c.path, got, c.want)
+		}
+	}
+}
+
+func TestWiFiNotice(t *testing.T) {
+	sync := &osmo.Operation{Kind: osmo.OpSync, Phase: osmo.PhaseDownloading}
+	for _, c := range []struct {
+		name string
+		st   osmo.State
+		want string
+	}{
+		{"usual", osmo.State{WiFi: osmo.WiFiStateUsual}, ""},
+		{"sync", osmo.State{WiFi: osmo.WiFiStateCamera, Link: osmo.LinkMedia, Op: sync}, "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."},
+		{"files", osmo.State{WiFi: osmo.WiFiStateCamera, Link: osmo.LinkMedia}, "Your Mac stays on the camera's Wi-Fi until you leave Files or 2 minutes pass."},
+		{"joining", osmo.State{WiFi: osmo.WiFiStateJoining, Op: sync}, "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network."},
+		{"restoring", osmo.State{WiFi: osmo.WiFiStateRestoring}, "Your Mac is going back to your Wi-Fi network…"},
+		{"unknown", osmo.State{WiFi: osmo.WiFiStateUnknown}, "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu."},
+	} {
+		if got := WiFiNotice(c.st, 2*time.Minute); got != c.want {
+			t.Errorf("%s: %q, want %q", c.name, got, c.want)
+		}
+	}
+}
+
+func TestCameraCardUnknownShowsDash(t *testing.T) {
+	c := MakeCameraCard(osmo.State{Camera: cam()}, now)
+	if c.BatteryText != "—" || c.Battery != -1 || c.Free != "— free" || c.Link != "Not connected" {
+		t.Errorf("no status: %+v", c)
+	}
+	st := osmo.State{Camera: cam(), Control: osmo.ControlLive, Status: &osmo.KnownStatus{
+		CameraStatus: osmo.CameraStatus{Battery: 78, StorageFreeMB: 42189, Recording: true}, Seen: now, Live: true}}
+	c = MakeCameraCard(st, now)
+	if c.BatteryText != "78%" || c.Free != "41.2 GiB free" || c.Link != "Bluetooth" || !c.Recording || c.Stale {
+		t.Errorf("live: %+v", c)
+	}
+}
+
+func TestSyncCard(t *testing.T) {
+	st := osmo.State{Op: &osmo.Operation{Kind: osmo.OpSync, Phase: osmo.PhaseJoiningWiFi}}
+	if c := MakeSyncCard(st, osmo.OpSync); c.Downloading || c.Hero == "" || c.Overall != -1 {
+		t.Errorf("joining: %+v", c)
+	}
+	st.Op = &osmo.Operation{Kind: osmo.OpSync, Phase: osmo.PhaseDownloading, Progress: &osmo.Progress{
+		FilesDone: 0, FilesTotal: 13, BytesDone: 33 << 20, BytesTotal: 214 << 20,
+		File: "DJI_0133_D.MP4", FileDone: 30 << 20, FileSize: 150 << 20, BytesPerSec: 27 << 20,
+	}}
+	c := MakeSyncCard(st, osmo.OpSync)
+	if c.Hero != "1 of 13 files" || c.Done != "33.0 MiB" || c.Total != "214.0 MiB" || c.Speed != "27.0 MiB/s" ||
+		c.ETA != "About 7 s left" || c.FileState != "Downloading 20%" || c.More != 12 || c.FileSize != "150.0 MiB" {
+		t.Errorf("downloading: %+v", c)
+	}
+	if c := MakeSyncCard(osmo.State{}, osmo.OpSync); c.Hero != "" {
+		t.Errorf("idle: %+v", c)
+	}
+}
+
+func TestETA(t *testing.T) {
+	for d, want := range map[time.Duration]string{
+		200 * time.Millisecond:         "About 1 s left",
+		42 * time.Second:               "About 42 s left",
+		3*time.Minute + 20*time.Second: "About 3 min left",
+		2*time.Hour + 5*time.Minute:    "About 2 h 5 min left",
+	} {
+		if got := ETA(d); got != want {
+			t.Errorf("ETA(%v) = %q, want %q", d, got, want)
+		}
+	}
+}
+
+func TestSyncHero(t *testing.T) {
+	if h := MakeSyncHero(osmo.State{}, now); h.Title != "No camera paired yet" {
+		t.Errorf("no camera: %+v", h)
+	}
+	c := cam()
+	c.LastSync = time.Time{}
+	if h := MakeSyncHero(osmo.State{Camera: c}, now); h.Title != "Sync new clips" || h.Sub != "Not synced from this computer yet" {
+		t.Errorf("never synced: %+v", h)
+	}
+}

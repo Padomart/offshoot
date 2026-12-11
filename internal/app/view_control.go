@@ -23,6 +23,7 @@ func (a *App) controlPane() {
 		labels[i] = model.ModeName(m)
 	}
 	ui.Column().Style(pane).Children(func() {
+		a.approvalBanner()
 		ui.Column().Style(card).Children(func() {
 			ui.Row().Style(row).Children(func() {
 				ui.Badge(func() string {

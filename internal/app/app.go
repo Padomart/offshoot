@@ -92,7 +92,6 @@ const (
 	TabFiles
 	TabCamera
 	TabSettings
-	TabAbout
 )
 
 // fileRow is a line of the file list; Path is its key.

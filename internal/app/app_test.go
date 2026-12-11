@@ -76,7 +76,7 @@ func TestSyncShowsTheEnd(t *testing.T) {
 		t.Fatal(err)
 	}
 	waitFor(t, tt, "the sync", func() bool { return a.syncEnd.Peek() != nil })
-	for _, want := range []string{"Saved 13 files (214.7 MiB)", "Wi-Fi restored", "Wi-Fi: your network", "Not connected"} {
+	for _, want := range []string{"Saved 13 files (214.7 MiB)", "Wi-Fi restored", "Not connected", "Sync new clips"} {
 		if !tt.HasText(want) {
 			t.Errorf("no %q in %q", want, tt.Texts())
 		}
@@ -100,7 +100,7 @@ func TestWindowOpenedMidSync(t *testing.T) {
 	late := ui.NewTester(a.view, 780, 1000)
 	defer late.Close()
 	late.Frame()
-	for _, want := range []string{"Sync: downloading", "Wi-Fi session", "File 1 of 13", "MiB/s", "of 214.7 MiB"} {
+	for _, want := range []string{"SYNCING", "Wi-Fi session", "1 of 13 files", " MiB/s", " MiB of 214.7 MiB", "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends.", "+ 12 more"} {
 		if !late.HasText(want) {
 			t.Errorf("no %q in %q", want, late.Texts())
 		}

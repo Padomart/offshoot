@@ -163,6 +163,7 @@ func (a *App) settingsPane() {
 			ui.Show(func() bool { return a.cfg.Demo }, func() { ui.Text(L.SetLoginDemo()).Style(muted) })
 		})
 		ui.Text(a.settingErr).Style(small, s.TextColor(s.Palette.Danger))
+		a.aboutPane()
 	})
 }
 

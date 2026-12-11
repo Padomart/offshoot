@@ -2,7 +2,9 @@ package app
 
 import (
 	"os"
+	"runtime"
 
+	"github.com/Padomart/osmo-sync/pkg/osmo"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
@@ -10,41 +12,19 @@ import (
 	L "github.com/Padomart/offshoot/locales"
 )
 
-var (
-	page    = s.Of(s.Width(s.Fill), s.Height(s.Fill), s.Padding(16), s.Gap(12))
-	card    = s.Of(s.Width(s.Fill), s.Padding(14), s.Gap(8), s.Radius(10), s.Background(s.Palette.Surface), s.BorderWidth(1), s.BorderStyle(s.Solid), s.BorderColor(s.Palette.Border))
-	banner  = s.Of(s.Width(s.Fill), s.Padding(12, 14), s.Gap(6), s.Radius(10), s.BorderWidth(1), s.BorderStyle(s.Solid))
-	row     = s.Of(s.Direction(s.Horizontal), s.Gap(10), s.Align(s.Center))
-	pane    = s.Of(s.Width(s.Fill), s.Grow(1), s.Gap(12))
-	title   = s.Of(s.FontSize(18), s.FontWeight(s.Bold))
-	strong  = s.Of(s.FontWeight(s.Bold))
-	small   = s.Of(s.FontSize(12))
-	muted   = s.Of(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-	noWrap  = s.Of(s.NoWrap(true))
-	oneLine = s.Of(s.MaxLines(1), s.Grow(1), s.Width(0)) // cut with "…" where the row has no room
-	reasonS = s.Of(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-
-	// A disabled button must read as disabled in both themes, not as a dimmer
-	// accent: a primary one turns into a plain outlined button (its border
-	// inside the padding, so it keeps its size), with muted text, and the
-	// pointer says it can't be clicked.
-	notAllowed = s.Disabled(s.Cursor(s.CursorNotAllowed), s.TextColor(s.Palette.TextMuted))
-	primaryS   = s.Of(notAllowed, s.Disabled(s.Background(s.Palette.Surface), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Padding(5, 13)))
-)
-
 // toneColor colors text by its tone.
 func toneColor(t model.Tone) s.Color {
 	switch t {
 	case model.Muted:
-		return s.Palette.TextMuted
+		return tTextMuted
 	case model.Good:
-		return s.Palette.Success
+		return tAccentFg
 	case model.Warn:
-		return s.Palette.Warning
+		return tNoticeFg
 	case model.Bad:
-		return s.Palette.Danger
+		return tDanger
 	}
-	return s.Palette.Text
+	return tText
 }
 
 // lineText shows a line that changes, in its tone.
@@ -52,123 +32,169 @@ func lineText(line func() model.Line, base s.Attr) ui.Element {
 	return ui.Text(func() string { return line().Text }).Style(base, s.TextColor(func() s.Color { return toneColor(line().Tone) }))
 }
 
-// view is the window's content. It runs once; signals do the rest.
+// view is the window's content: the sidebar and the chosen section. It runs
+// once; signals do the rest.
 func (a *App) view() {
 	c := ui.Current()
 	a.ui = c
+	light, dark := themes()
 	switch os.Getenv("OFFSHOOT_THEME") { // screenshots only; unset: follow the system
 	case "light":
-		c.SetTheme(ui.LightTheme())
+		c.SetTheme(light)
 	case "dark":
-		c.SetTheme(ui.DarkTheme())
+		c.SetTheme(dark)
+	default:
+		c.SetThemes(light, dark)
 	}
 	ui.Watch(a.tab.Get, func(to, from int) { a.tabChanged(from, to) })
-	ui.Column().Style(page).Children(func() {
-		a.header()
-		a.approvalBanner()
-		a.inUseBanner()
-		ui.Tabs(a.tab, L.TabSync(), L.TabFiles(), L.TabCamera(), L.TabSettings(), L.TabAbout())
-		ui.TabPanels(a.tab, a.syncPane, a.filesPane, a.controlPane, a.settingsPane, a.aboutPane)
+	ui.Row().Style(s.Width(s.Fill), s.Height(s.Fill), s.Align(s.Stretch), s.Gap(0), s.Background(tBgWindow)).Children(func() {
+		a.sidebar()
+		ui.TabPanels(a.tab, a.syncPane, a.filesPane, a.controlPane, a.settingsPane).
+			Style(s.Grow(1), s.MinWidth(0), s.Height(s.Fill))
 	})
+	a.pairingSheet()
 }
 
-// header is the camera card: name and model, battery, link, Wi-Fi, what runs,
-// the last sync. Everything comes from the state.
-func (a *App) header() {
-	h := ui.NewMemo(func() model.Header { return model.MakeHeader(a.state.Get(), a.now.Get()) })
-	ui.Column().Style(card).Children(func() {
-		ui.Row().Style(row).Children(func() {
-			ui.Text(func() string { return h.Get().Name }).Style(title)
-			ui.Text(func() string { return h.Get().Model }).Style(muted)
-			ui.Spacer()
-			ui.Text(L.Battery()).Style(muted)
-			ui.Meter(func() float64 { return float64(max(h.Get().Battery, 0)) }, 0, 100, &ui.MeterLevels{Warning: 20, Critical: 10}).
-				Label(L.Battery()).Style(s.Width(80))
-			ui.Text(func() string { return h.Get().BatteryText }).Style(strong)
-			ui.Text(func() string { return h.Get().BatteryAge }).Style(muted)
-		})
-		ui.Row().Style(row).Children(func() {
-			ui.Badge(func() string { return h.Get().Link.Text })
-			lineText(func() model.Line { return h.Get().WiFi }, small)
-			ui.Spacer()
-			ui.Text(func() string { return h.Get().LastSync }).Style(muted)
-		})
-		ui.Row().Style(row).Children(func() {
-			ui.Show(func() bool { return a.busyOrOp() }, func() { ui.Spinner() })
-			lineText(func() model.Line { return h.Get().Op }, small)
-			ui.Spacer()
-			ui.Show(func() bool { return h.Get().Progress >= 0 }, func() {
-				ui.ProgressBar(func() float64 { return h.Get().Progress }).Label(L.OperationProgress()).Style(s.Width(200))
-			})
-		})
-		ui.Show(func() bool { return a.cfg.Demo }, func() {
-			ui.Text(L.DemoNote()).Style(muted)
-		})
-	})
+// navItem is a section of the sidebar.
+type navItem struct {
+	icon  *ui.SVG
+	label string
 }
 
-// busyOrOp: something runs that the user waits for.
-func (a *App) busyOrOp() bool {
-	line, _ := model.OpLine(a.state.Get().Op)
-	return a.busy.Get() || line.Text != L.OpIdle()
-}
+var (
+	sidebarS = s.Of(s.Width(232), s.NoShrink(true), s.Height(s.Fill), s.Padding(20, 14), s.Gap(4),
+		s.Background(tBgSidebar), s.BorderWidth(0, 1, 0, 0), s.BorderColor(tBorder))
+	navS = s.Of(s.Direction(s.Horizontal), s.Align(s.Center), s.Gap(10), s.Height(40), s.Padding(0, 10), s.Radius(8),
+		s.FontSize(14), s.TextColor(tText2), s.Cursor(s.CursorPointer),
+		s.Hover(s.Background(tBgHover)),
+		s.Checked(s.Background(tBgSurface), s.FontWeight(s.Semibold), s.TextColor(tText),
+			s.Shadow(s.BoxShadow{Spread: 1, Color: tBorder})))
+	recDotS = s.Of(s.Width(8), s.Height(8), s.Radius(4), s.Background(tRecord), s.NoShrink(true))
+)
 
-// approvalBanner shows the code the camera shows, and how long it waits.
-func (a *App) approvalBanner() {
-	ap := ui.NewMemo(func() model.Approval { return model.MakeApproval(a.state.Get(), a.now.Get()) })
-	ui.Show(func() bool { return ap.Get().Shown }, func() {
-		ui.Column().Style(banner, s.BorderColor(s.Palette.Warning), s.Background(s.Palette.Surface)).Children(func() {
-			ui.Row().Style(row).Children(func() {
-				ui.Text(L.ApprovalTitle()).Style(title)
-				ui.Spacer()
-				ui.Text(func() string { return ap.Get().LeftText }).Style(strong)
-			})
-			ui.Show(func() bool { return ap.Get().Code != "" }, func() {
-				ui.Row().Style(row).Children(func() {
-					ui.Text(L.ApprovalCodeLabel()).Style(muted)
-					ui.Text(func() string { return ap.Get().Code }).Style(s.FontSize(32), s.FontWeight(s.Bold)).Label(L.ApprovalCodeLabel())
-				})
-				ui.Text(L.ApprovalBodyCode()).Style(small)
-			}, func() {
-				ui.Text(L.ApprovalBody()).Style(small)
-			})
-			ui.Text(func() string { return L.ApprovalFor(ap.Get().For) }).Style(muted)
+// sidebar: the logo, the sections, and the camera at the bottom.
+func (a *App) sidebar() {
+	items := []navItem{{icSync, L.TabSync()}, {icFiles, L.TabFiles()}, {icCamera, L.TabCamera()}, {icSettings, L.TabSettings()}}
+	card := ui.NewMemo(func() model.CameraCard { return model.MakeCameraCard(a.state.Get(), a.now.Get()) })
+	ui.Column().Style(sidebarS).Children(func() {
+		ui.Row().Style(s.Gap(10), s.Padding(0, 8, 18, 8)).Children(func() {
+			ui.Icon(icLogo).Style(s.Width(28), s.Height(28), s.TextColor(tAccentFg))
+			ui.Text(L.AppName()).Style(s.FontSize(17), s.FontWeight(s.Bold), s.TextColor(tText))
 		})
-	})
-}
-
-// inUseBanner: another osmo-sync (the command or its terminal UI) holds the
-// camera. Not an error: the app waits until the user tries again.
-func (a *App) inUseBanner() {
-	ui.Show(func() bool { return a.inUse.Get() != "" }, func() {
-		ui.Column().Style(banner, s.BorderColor(s.Palette.Border), s.Background(s.Palette.Surface)).Children(func() {
-			ui.Row().Style(row).Children(func() {
-				ui.Text(L.ErrInUse()).Style(strong)
-				ui.Spacer()
-				button(L.TryAgain()).Disabled(a.busy).OnClick(func() {
-					if f := a.retry; f != nil {
-						f()
+		nav := ui.TabsBase(a.tab)
+		nav.List.Style(s.Direction(s.Vertical), s.Align(s.Stretch), s.Gap(4)).Label(L.NavLabel()).Children(func() {
+			for i, it := range items {
+				nav.Tab().Style(navS).Label(it.label).Children(func() {
+					ui.Icon(it.icon).Style(s.Width(18), s.Height(18))
+					ui.Text(it.label).Style(s.Grow(1))
+					if i == TabCamera { // recording shows everywhere
+						ui.Show(func() bool { return card.Get().Recording }, func() {
+							ui.Box().Style(recDotS).Label(L.TrayRecording())
+						})
 					}
 				})
+			}
+		})
+		ui.Spacer()
+		ui.Show(func() bool { return a.cfg.Demo }, func() {
+			ui.Text(L.DemoBadge()).Style(tyCap, s.Padding(0, 8, 6, 8)).Tooltip(L.DemoNote())
+		})
+		cameraCard(card.Get)
+	})
+}
+
+// cameraCard is the camera in the sidebar: name, model, battery, free space and
+// how this computer is connected to it. Unknown values show "—".
+func cameraCard(c func() model.CameraCard) {
+	ui.Column().Style(s.Background(tBgSurface), s.BorderWidth(1), s.BorderColor(tBorder), s.Radius(10), s.Padding(14), s.Gap(10)).Children(func() {
+		ui.Column().Style(s.Gap(2)).Children(func() {
+			ui.Text(func() string { return c().Name }).Style(s.FontSize(14), tyStrong, oneLine)
+			ui.Show(func() bool { return c().Model != "" }, func() {
+				ui.Text(func() string { return c().Model }).Style(tyCap, oneLine)
 			})
-			ui.Text(func() string { return L.InUseBody(a.inUse.Get()) }).Style(small)
+		})
+		ui.Row().Style(s.Gap(8)).Children(func() {
+			bar(func() float64 { return float64(max(c().Battery, 0)) / 100 }, 6, tAccent).Style(s.Grow(1), s.Width(s.Auto)).
+				Label(L.Battery())
+			ui.Text(func() string { return c().BatteryText }).Style(s.FontSize(12), tyStrong, fTabular, noWrap)
+		})
+		ui.Row().Style(s.Gap(8), s.FontSize(12), s.TextColor(tTextMuted)).Children(func() {
+			ui.Text(func() string { return c().Free }).Style(s.Grow(1), oneLine)
+			ui.Text(func() string { return c().Link }).Style(noWrap)
+		})
+		ui.Show(func() bool { return c().Recording }, func() {
+			ui.Row().Style(s.Gap(6), s.FontSize(12), s.TextColor(tRecord), s.FontWeight(s.Semibold)).Children(func() {
+				ui.Box().Style(recDotS)
+				ui.Text(L.TrayRecording())
+			})
+		})
+	})
+}
+
+// page is a section: its title with what goes beside it, the notices every
+// section shows, and its content. A section that scrolls as a whole puts its
+// content in a scroll view; Files scrolls its grid only.
+func (a *App) page(title string, trailing func(), scroll bool, body func()) {
+	content := func() {
+		ui.Column().Style(pageS).Children(func() {
+			ui.Row().Style(s.Gap(12), s.Wrap(true), s.Justify(s.SpaceBetween), s.MinHeight(36)).Children(func() {
+				ui.Text(title).Style(tyH1).Role(ui.RoleHeading)
+				if trailing != nil {
+					ui.Row().Style(s.Gap(10)).Children(trailing)
+				}
+			})
+			a.notices()
+			body()
+		})
+	}
+	if scroll {
+		ui.ScrollView().Style(s.Grow(1), s.Width(s.Fill)).Children(content)
+		return
+	}
+	ui.Column().Style(s.Grow(1), s.Width(s.Fill), s.Height(s.Fill), s.MinHeight(0)).Children(content)
+}
+
+// notices: the amber Wi-Fi notice whenever this computer is (or may be) on the
+// camera's Wi-Fi, and the one saying another osmo-sync holds the camera.
+func (a *App) notices() {
+	a.approvalBanner()
+	wifi := ui.NewMemo(func() string { return model.WiFiNotice(a.state.Get(), a.cfg.IdleDisconnect) })
+	ui.Show(func() bool { return wifi.Get() != "" }, func() {
+		notice(wifi.Get, func() {
+			// The Files view's session can be ended from anywhere it shows.
+			ui.Show(func() bool { st := a.state.Get(); return st.Link == osmo.LinkMedia && !a.busy.Get() }, func() {
+				ui.Button(L.LeaveCameraWifi()).Style(btnSecondary, s.Height(28), s.FontSize(13)).OnClick(a.release)
+			})
+		})
+	})
+	ui.Show(func() bool { return a.inUse.Get() != "" }, func() {
+		ui.Row().Style(infoS).Children(func() {
+			ui.Icon(icInfo).Style(s.Width(16), s.Height(16), s.TextColor(tTextMuted), s.NoShrink(true))
+			ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(2)).Children(func() {
+				ui.Text(L.ErrInUse()).Style(tyStrong, s.FontSize(14))
+				ui.Text(func() string { return L.InUseBody(a.inUse.Get()) }).Style(tySmall)
+			})
+			button(L.TryAgain()).Disabled(a.busy).OnClick(func() {
+				if f := a.retry; f != nil {
+					f()
+				}
+			})
 		})
 	})
 }
 
 // problemView shows a Problem: its title (unless the caller shows it), the
-// core's message and the hint.
+// hint, and the core's message for the record.
 func problemView(p func() model.Problem, tone model.Tone, withTitle bool) {
 	ui.Show(func() bool { return p().Detail != "" }, func() {
 		ui.Column().Style(s.Gap(4)).Children(func() {
 			if withTitle {
-				ui.Text(func() string { return p().Title }).Style(strong, s.TextColor(toneColor(tone)))
+				ui.Text(func() string { return p().Title }).Style(tyStrong, s.FontSize(14), s.TextColor(toneColor(tone)))
 			}
 			ui.Show(func() bool { return p().Hint != "" }, func() {
-				ui.Text(func() string { return L.HintLine(p().Hint) }).Style(small)
+				ui.Text(func() string { return L.HintLine(p().Hint) }).Style(tyBody2, s.FontSize(13))
 			})
-			// What the core said: for the record, under the plain words.
-			ui.Text(func() string { return p().Detail }).Style(muted, s.FontSize(12))
+			ui.Text(func() string { return p().Detail }).Style(tyCap)
 		})
 	})
 }
@@ -181,12 +207,16 @@ func reason(b func() model.Button, notice func() string) ui.Element {
 			return bt.Reason
 		}
 		return ""
-	}).Style(reasonS, noWrap)
+	}).Style(tySmall)
 }
 
-// primaryButton and button are MyGo's, with the disabled look above.
-func primaryButton[V ui.StringValue](label V) ui.Element {
-	return ui.PrimaryButton(label).Style(primaryS)
+// revealLabel is what the system's file manager is called.
+func revealLabel() string {
+	switch runtime.GOOS {
+	case "darwin":
+		return L.ShowInFinder()
+	case "windows":
+		return L.ShowInExplorer()
+	}
+	return L.OpenFolder()
 }
-
-func button[V ui.StringValue](label V) ui.Element { return ui.Button(label).Style(notAllowed) }

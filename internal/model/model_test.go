@@ -212,7 +212,7 @@ func TestCanSync(t *testing.T) {
 	}
 	rec := idle
 	rec.Status = &osmo.KnownStatus{CameraStatus: osmo.CameraStatus{Recording: true}, Seen: now, Live: true}
-	if b := CanSync(rec, false, now); b.Enabled || b.Reason != "The camera is recording" {
+	if b := CanSync(rec, false, now); b.Enabled || b.Reason != "The camera is recording — stop it first" {
 		t.Errorf("recording: %+v", b)
 	}
 	old := osmo.State{Camera: cam(), Control: osmo.ControlClosed}

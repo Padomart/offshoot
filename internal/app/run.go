@@ -75,10 +75,10 @@ func Run(cfg Config) error {
 func (a *App) openWindow() {
 	o := mygo.WindowOptions{
 		Title:     L.AppName(),
-		Width:     780,
-		Height:    700,
-		MinWidth:  660,
-		MinHeight: 560,
+		Width:     1040,
+		Height:    740,
+		MinWidth:  860,
+		MinHeight: 600,
 		Content:   ui.View(a.view),
 	}
 	if b := a.lastBounds; b.Width > 0 {

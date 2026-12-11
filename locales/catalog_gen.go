@@ -1175,13 +1175,13 @@ func (msgs Messages) ReasonSessionOpen() string {
 	return Catalog.Format(msgs.locale, "reasonSessionOpen", nil)
 }
 
-// ReasonRecording says "The camera is recording"
+// ReasonRecording says "The camera is recording — stop it first"
 // in the language the app shows.
 func ReasonRecording() string {
 	return i18n.Say(func(l string) string { return In(l).ReasonRecording() })
 }
 
-// ReasonRecording says "The camera is recording"
+// ReasonRecording says "The camera is recording — stop it first"
 // in the language of msgs.
 func (msgs Messages) ReasonRecording() string {
 	return Catalog.Format(msgs.locale, "reasonRecording", nil)
@@ -2589,4 +2589,436 @@ func AboutSource() string {
 // in the language of msgs.
 func (msgs Messages) AboutSource() string {
 	return Catalog.Format(msgs.locale, "aboutSource", nil)
+}
+
+// DestTemp says "Temporary demo folder"
+// in the language the app shows.
+func DestTemp() string {
+	return i18n.Say(func(l string) string { return In(l).DestTemp() })
+}
+
+// DestTemp says "Temporary demo folder"
+// in the language of msgs.
+func (msgs Messages) DestTemp() string {
+	return Catalog.Format(msgs.locale, "destTemp", nil)
+}
+
+// SavingTo says "Saving to"
+// in the language the app shows.
+func SavingTo() string {
+	return i18n.Say(func(l string) string { return In(l).SavingTo() })
+}
+
+// SavingTo says "Saving to"
+// in the language of msgs.
+func (msgs Messages) SavingTo() string {
+	return Catalog.Format(msgs.locale, "savingTo", nil)
+}
+
+// ShowInFinder says "Show in Finder"
+// in the language the app shows.
+func ShowInFinder() string {
+	return i18n.Say(func(l string) string { return In(l).ShowInFinder() })
+}
+
+// ShowInFinder says "Show in Finder"
+// in the language of msgs.
+func (msgs Messages) ShowInFinder() string {
+	return Catalog.Format(msgs.locale, "showInFinder", nil)
+}
+
+// ShowInExplorer says "Show in Explorer"
+// in the language the app shows.
+func ShowInExplorer() string {
+	return i18n.Say(func(l string) string { return In(l).ShowInExplorer() })
+}
+
+// ShowInExplorer says "Show in Explorer"
+// in the language of msgs.
+func (msgs Messages) ShowInExplorer() string {
+	return Catalog.Format(msgs.locale, "showInExplorer", nil)
+}
+
+// OpenFolder says "Open folder"
+// in the language the app shows.
+func OpenFolder() string {
+	return i18n.Say(func(l string) string { return In(l).OpenFolder() })
+}
+
+// OpenFolder says "Open folder"
+// in the language of msgs.
+func (msgs Messages) OpenFolder() string {
+	return Catalog.Format(msgs.locale, "openFolder", nil)
+}
+
+// ReasonNoFolder says "The folder is made at the first download"
+// in the language the app shows.
+func ReasonNoFolder() string {
+	return i18n.Say(func(l string) string { return In(l).ReasonNoFolder() })
+}
+
+// ReasonNoFolder says "The folder is made at the first download"
+// in the language of msgs.
+func (msgs Messages) ReasonNoFolder() string {
+	return Catalog.Format(msgs.locale, "reasonNoFolder", nil)
+}
+
+// NoticeSync says "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."
+// in the language the app shows.
+func NoticeSync() string {
+	return i18n.Say(func(l string) string { return In(l).NoticeSync() })
+}
+
+// NoticeSync says "Your Mac is on the camera's Wi-Fi. Internet comes back as soon as the sync ends."
+// in the language of msgs.
+func (msgs Messages) NoticeSync() string {
+	return Catalog.Format(msgs.locale, "noticeSync", nil)
+}
+
+// NoticeFiles says "Your Mac stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minute…"
+// in the language the app shows.
+func NoticeFiles(minutes int) string {
+	return i18n.Say(func(l string) string { return In(l).NoticeFiles(minutes) })
+}
+
+// NoticeFiles says "Your Mac stays on the camera's Wi-Fi until you leave Files or {minutes, plural, one {# minute passes} other {# minute…"
+// in the language of msgs.
+func (msgs Messages) NoticeFiles(minutes int) string {
+	return Catalog.Format(msgs.locale, "noticeFiles", map[string]any{"minutes": minutes})
+}
+
+// NoticeJoining says "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network."
+// in the language the app shows.
+func NoticeJoining() string {
+	return i18n.Say(func(l string) string { return In(l).NoticeJoining() })
+}
+
+// NoticeJoining says "Your Mac is joining the camera's Wi-Fi. No internet until it's back on your network."
+// in the language of msgs.
+func (msgs Messages) NoticeJoining() string {
+	return Catalog.Format(msgs.locale, "noticeJoining", nil)
+}
+
+// NoticeRestoring says "Your Mac is going back to your Wi-Fi network…"
+// in the language the app shows.
+func NoticeRestoring() string {
+	return i18n.Say(func(l string) string { return In(l).NoticeRestoring() })
+}
+
+// NoticeRestoring says "Your Mac is going back to your Wi-Fi network…"
+// in the language of msgs.
+func (msgs Messages) NoticeRestoring() string {
+	return Catalog.Format(msgs.locale, "noticeRestoring", nil)
+}
+
+// NoticeUnknown says "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu."
+// in the language the app shows.
+func NoticeUnknown() string {
+	return i18n.Say(func(l string) string { return In(l).NoticeUnknown() })
+}
+
+// NoticeUnknown says "Your Mac may still be on the camera's Wi-Fi. If there's no internet, pick your network in the Wi-Fi menu."
+// in the language of msgs.
+func (msgs Messages) NoticeUnknown() string {
+	return Catalog.Format(msgs.locale, "noticeUnknown", nil)
+}
+
+// NoticeOnCamera says "Your Mac is on the camera's Wi-Fi: no internet until it's back on your network."
+// in the language the app shows.
+func NoticeOnCamera() string {
+	return i18n.Say(func(l string) string { return In(l).NoticeOnCamera() })
+}
+
+// NoticeOnCamera says "Your Mac is on the camera's Wi-Fi: no internet until it's back on your network."
+// in the language of msgs.
+func (msgs Messages) NoticeOnCamera() string {
+	return Catalog.Format(msgs.locale, "noticeOnCamera", nil)
+}
+
+// LeaveCameraWifi says "Disconnect"
+// in the language the app shows.
+func LeaveCameraWifi() string {
+	return i18n.Say(func(l string) string { return In(l).LeaveCameraWifi() })
+}
+
+// LeaveCameraWifi says "Disconnect"
+// in the language of msgs.
+func (msgs Messages) LeaveCameraWifi() string {
+	return Catalog.Format(msgs.locale, "leaveCameraWifi", nil)
+}
+
+// FreeSpace says "{size} free"
+// in the language the app shows.
+func FreeSpace(size string) string {
+	return i18n.Say(func(l string) string { return In(l).FreeSpace(size) })
+}
+
+// FreeSpace says "{size} free"
+// in the language of msgs.
+func (msgs Messages) FreeSpace(size string) string {
+	return Catalog.Format(msgs.locale, "freeSpace", map[string]any{"size": size})
+}
+
+// CardWifi says "Wi-Fi session"
+// in the language the app shows.
+func CardWifi() string {
+	return i18n.Say(func(l string) string { return In(l).CardWifi() })
+}
+
+// CardWifi says "Wi-Fi session"
+// in the language of msgs.
+func (msgs Messages) CardWifi() string {
+	return Catalog.Format(msgs.locale, "cardWifi", nil)
+}
+
+// CardBluetooth says "Bluetooth"
+// in the language the app shows.
+func CardBluetooth() string {
+	return i18n.Say(func(l string) string { return In(l).CardBluetooth() })
+}
+
+// CardBluetooth says "Bluetooth"
+// in the language of msgs.
+func (msgs Messages) CardBluetooth() string {
+	return Catalog.Format(msgs.locale, "cardBluetooth", nil)
+}
+
+// CardPaused says "Bluetooth paused"
+// in the language the app shows.
+func CardPaused() string {
+	return i18n.Say(func(l string) string { return In(l).CardPaused() })
+}
+
+// CardPaused says "Bluetooth paused"
+// in the language of msgs.
+func (msgs Messages) CardPaused() string {
+	return Catalog.Format(msgs.locale, "cardPaused", nil)
+}
+
+// CardConnecting says "Connecting…"
+// in the language the app shows.
+func CardConnecting() string {
+	return i18n.Say(func(l string) string { return In(l).CardConnecting() })
+}
+
+// CardConnecting says "Connecting…"
+// in the language of msgs.
+func (msgs Messages) CardConnecting() string {
+	return Catalog.Format(msgs.locale, "cardConnecting", nil)
+}
+
+// CardNone says "Not connected"
+// in the language the app shows.
+func CardNone() string {
+	return i18n.Say(func(l string) string { return In(l).CardNone() })
+}
+
+// CardNone says "Not connected"
+// in the language of msgs.
+func (msgs Messages) CardNone() string {
+	return Catalog.Format(msgs.locale, "cardNone", nil)
+}
+
+// CardStale says "As of {age}"
+// in the language the app shows.
+func CardStale(age string) string {
+	return i18n.Say(func(l string) string { return In(l).CardStale(age) })
+}
+
+// CardStale says "As of {age}"
+// in the language of msgs.
+func (msgs Messages) CardStale(age string) string {
+	return Catalog.Format(msgs.locale, "cardStale", map[string]any{"age": age})
+}
+
+// DemoBadge says "Demo camera"
+// in the language the app shows.
+func DemoBadge() string {
+	return i18n.Say(func(l string) string { return In(l).DemoBadge() })
+}
+
+// DemoBadge says "Demo camera"
+// in the language of msgs.
+func (msgs Messages) DemoBadge() string {
+	return Catalog.Format(msgs.locale, "demoBadge", nil)
+}
+
+// HeroNoCamera says "No camera paired yet"
+// in the language the app shows.
+func HeroNoCamera() string {
+	return i18n.Say(func(l string) string { return In(l).HeroNoCamera() })
+}
+
+// HeroNoCamera says "No camera paired yet"
+// in the language of msgs.
+func (msgs Messages) HeroNoCamera() string {
+	return Catalog.Format(msgs.locale, "heroNoCamera", nil)
+}
+
+// HeroNoCameraSub says "Sync finds your camera and pairs with it. Keep it on and close by."
+// in the language the app shows.
+func HeroNoCameraSub() string {
+	return i18n.Say(func(l string) string { return In(l).HeroNoCameraSub() })
+}
+
+// HeroNoCameraSub says "Sync finds your camera and pairs with it. Keep it on and close by."
+// in the language of msgs.
+func (msgs Messages) HeroNoCameraSub() string {
+	return Catalog.Format(msgs.locale, "heroNoCameraSub", nil)
+}
+
+// HeroReady says "Sync new clips"
+// in the language the app shows.
+func HeroReady() string {
+	return i18n.Say(func(l string) string { return In(l).HeroReady() })
+}
+
+// HeroReady says "Sync new clips"
+// in the language of msgs.
+func (msgs Messages) HeroReady() string {
+	return Catalog.Format(msgs.locale, "heroReady", nil)
+}
+
+// HeroLastSync says "Last sync {when, date, medium}, {age}"
+// in the language the app shows.
+func HeroLastSync(when time.Time, age string) string {
+	return i18n.Say(func(l string) string { return In(l).HeroLastSync(when, age) })
+}
+
+// HeroLastSync says "Last sync {when, date, medium}, {age}"
+// in the language of msgs.
+func (msgs Messages) HeroLastSync(when time.Time, age string) string {
+	return Catalog.Format(msgs.locale, "heroLastSync", map[string]any{"when": when, "age": age})
+}
+
+// HeroNeverSynced says "Not synced from this computer yet"
+// in the language the app shows.
+func HeroNeverSynced() string {
+	return i18n.Say(func(l string) string { return In(l).HeroNeverSynced() })
+}
+
+// HeroNeverSynced says "Not synced from this computer yet"
+// in the language of msgs.
+func (msgs Messages) HeroNeverSynced() string {
+	return Catalog.Format(msgs.locale, "heroNeverSynced", nil)
+}
+
+// Syncing says "Syncing"
+// in the language the app shows.
+func Syncing() string {
+	return i18n.Say(func(l string) string { return In(l).Syncing() })
+}
+
+// Syncing says "Syncing"
+// in the language of msgs.
+func (msgs Messages) Syncing() string {
+	return Catalog.Format(msgs.locale, "syncing", nil)
+}
+
+// HeroFiles says "{n} of {total, plural, one {# file} other {# files}}"
+// in the language the app shows.
+func HeroFiles(n int, total int) string {
+	return i18n.Say(func(l string) string { return In(l).HeroFiles(n, total) })
+}
+
+// HeroFiles says "{n} of {total, plural, one {# file} other {# files}}"
+// in the language of msgs.
+func (msgs Messages) HeroFiles(n int, total int) string {
+	return Catalog.Format(msgs.locale, "heroFiles", map[string]any{"n": n, "total": total})
+}
+
+// OfTotal says "of {total}"
+// in the language the app shows.
+func OfTotal(total string) string {
+	return i18n.Say(func(l string) string { return In(l).OfTotal(total) })
+}
+
+// OfTotal says "of {total}"
+// in the language of msgs.
+func (msgs Messages) OfTotal(total string) string {
+	return Catalog.Format(msgs.locale, "ofTotal", map[string]any{"total": total})
+}
+
+// FileDownloading says "Downloading {percent}%"
+// in the language the app shows.
+func FileDownloading(percent int) string {
+	return i18n.Say(func(l string) string { return In(l).FileDownloading(percent) })
+}
+
+// FileDownloading says "Downloading {percent}%"
+// in the language of msgs.
+func (msgs Messages) FileDownloading(percent int) string {
+	return Catalog.Format(msgs.locale, "fileDownloading", map[string]any{"percent": percent})
+}
+
+// MoreFiles says "+ {n} more"
+// in the language the app shows.
+func MoreFiles(n int) string {
+	return i18n.Say(func(l string) string { return In(l).MoreFiles(n) })
+}
+
+// MoreFiles says "+ {n} more"
+// in the language of msgs.
+func (msgs Messages) MoreFiles(n int) string {
+	return Catalog.Format(msgs.locale, "moreFiles", map[string]any{"n": n})
+}
+
+// EtaSeconds says "About {n} s left"
+// in the language the app shows.
+func EtaSeconds(n int) string {
+	return i18n.Say(func(l string) string { return In(l).EtaSeconds(n) })
+}
+
+// EtaSeconds says "About {n} s left"
+// in the language of msgs.
+func (msgs Messages) EtaSeconds(n int) string {
+	return Catalog.Format(msgs.locale, "etaSeconds", map[string]any{"n": n})
+}
+
+// EtaMinutes says "About {n} min left"
+// in the language the app shows.
+func EtaMinutes(n int) string {
+	return i18n.Say(func(l string) string { return In(l).EtaMinutes(n) })
+}
+
+// EtaMinutes says "About {n} min left"
+// in the language of msgs.
+func (msgs Messages) EtaMinutes(n int) string {
+	return Catalog.Format(msgs.locale, "etaMinutes", map[string]any{"n": n})
+}
+
+// EtaHours says "About {h} h {m} min left"
+// in the language the app shows.
+func EtaHours(h int, m int) string {
+	return i18n.Say(func(l string) string { return In(l).EtaHours(h, m) })
+}
+
+// EtaHours says "About {h} h {m} min left"
+// in the language of msgs.
+func (msgs Messages) EtaHours(h int, m int) string {
+	return Catalog.Format(msgs.locale, "etaHours", map[string]any{"h": h, "m": m})
+}
+
+// NavLabel says "Sections"
+// in the language the app shows.
+func NavLabel() string {
+	return i18n.Say(func(l string) string { return In(l).NavLabel() })
+}
+
+// NavLabel says "Sections"
+// in the language of msgs.
+func (msgs Messages) NavLabel() string {
+	return Catalog.Format(msgs.locale, "navLabel", nil)
+}
+
+// FreeUnknown says "— free"
+// in the language the app shows.
+func FreeUnknown() string {
+	return i18n.Say(func(l string) string { return In(l).FreeUnknown() })
+}
+
+// FreeUnknown says "— free"
+// in the language of msgs.
+func (msgs Messages) FreeUnknown() string {
+	return Catalog.Format(msgs.locale, "freeUnknown", nil)
 }
